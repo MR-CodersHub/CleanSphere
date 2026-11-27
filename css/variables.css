@@ -1,0 +1,166 @@
+/* ============================================
+   CLEANSPHERE — CSS VARIABLES & DESIGN TOKENS
+   ============================================ */
+
+:root {
+  /* ── Brand Colors ── */
+  --color-forest:    #174C3C;
+  --color-emerald:   #26966F;
+  --color-mint:      #8CCFB2;
+  --color-sage:      #DCECE3;
+  --color-white:     #FFFFFF;
+  --color-offwhite:  #F7F9F6;
+  --color-lightgray: #EEF2EF;
+  --color-charcoal:  #29352F;
+  --color-lime:      #C4D96B;
+
+  /* ── Semantic Tokens ── */
+  --bg-primary:      var(--color-white);
+  --bg-secondary:    var(--color-offwhite);
+  --bg-tertiary:     var(--color-lightgray);
+  --bg-dark:         var(--color-charcoal);
+  --bg-brand:        var(--color-forest);
+
+  --text-primary:    var(--color-charcoal);
+  --text-secondary:  #4A5E55;
+  --text-muted:      #677B71;
+  --text-inverse:    var(--color-white);
+  --text-on-dark:    var(--color-white);
+  --text-brand:      var(--color-forest);
+  --text-accent:     var(--color-emerald);
+
+  --border-light:    #D8E6DE;
+  --border-medium:   #BDD3C6;
+  --border-brand:    var(--color-emerald);
+
+  /* ── Button Colors ── */
+  --btn-primary-bg:    var(--color-emerald);
+  --btn-primary-text:  var(--color-white);
+  --btn-primary-hover: var(--color-forest);
+  --btn-secondary-bg:  transparent;
+  --btn-secondary-border: var(--color-emerald);
+  --btn-secondary-text: var(--color-forest);
+  --btn-secondary-hover-bg: var(--color-emerald);
+  --btn-secondary-hover-text: var(--color-white);
+
+  /* ── Shadows ── */
+  --shadow-xs:  0 1px 3px rgba(23, 76, 60, 0.06);
+  --shadow-sm:  0 2px 8px rgba(23, 76, 60, 0.08);
+  --shadow-md:  0 4px 20px rgba(23, 76, 60, 0.10);
+  --shadow-lg:  0 8px 40px rgba(23, 76, 60, 0.13);
+  --shadow-xl:  0 16px 60px rgba(23, 76, 60, 0.16);
+
+  /* ── Spacing ── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* ── Typography ── */
+  --font-display: 'Plus Jakarta Sans', 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-body:    'Inter', 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  --text-xs:   0.75rem;
+  --text-sm:   0.875rem;
+  --text-base: 1rem;
+  --text-lg:   1.125rem;
+  --text-xl:   1.25rem;
+  --text-2xl:  1.5rem;
+  --text-3xl:  1.875rem;
+  --text-4xl:  2.25rem;
+  --text-5xl:  3rem;
+  --text-6xl:  3.75rem;
+  --text-7xl:  4.5rem;
+  --text-8xl:  6rem;
+
+  --leading-tight:  1.2;
+  --leading-snug:   1.35;
+  --leading-normal: 1.6;
+  --leading-relaxed:1.75;
+
+  --weight-regular:   400;
+  --weight-medium:    500;
+  --weight-semibold:  600;
+  --weight-bold:      700;
+  --weight-extrabold: 800;
+
+  /* ── Radius ── */
+  --radius-sm:   6px;
+  --radius-md:   12px;
+  --radius-lg:   20px;
+  --radius-xl:   28px;
+  --radius-full: 9999px;
+
+  /* ── Transitions ── */
+  --transition-fast:   150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow:   500ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── Layout ── */
+  --container-max: 1320px;
+  --container-pad: clamp(16px, 4vw, 64px);
+  --nav-height:    80px;
+
+  /* ── Z-Index ── */
+  --z-below:    -1;
+  --z-base:      0;
+  --z-above:     1;
+  --z-dropdown: 100;
+  --z-sticky:   200;
+  --z-overlay:  300;
+  --z-modal:    400;
+  --z-toast:    500;
+}
+
+/* ── Dark Mode Overrides ── */
+[data-theme="dark"] {
+  --bg-primary:      #0D1B16;
+  --bg-secondary:    #13241E;
+  --bg-tertiary:     #1A2F27;
+  --bg-dark:         #08120E;
+  --bg-brand:        #0B211A;
+
+  --text-primary:    #EAF3EE;
+  --text-secondary:  #A8C2B7;
+  --text-muted:      #7E9D90;
+  --text-inverse:    #0D1B16;
+  --text-on-dark:    #FFFFFF;
+  --text-brand:      var(--color-mint);
+  --text-accent:     var(--color-mint);
+
+  --border-light:    #20382E;
+  --border-medium:   #2B4B3E;
+  --border-brand:    var(--color-mint);
+
+  --shadow-xs:  0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-sm:  0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md:  0 4px 20px rgba(0, 0, 0, 0.4);
+  --shadow-lg:  0 8px 40px rgba(0, 0, 0, 0.45);
+  --shadow-xl:  0 16px 60px rgba(0, 0, 0, 0.5);
+
+  --btn-secondary-border:     var(--color-mint);
+  --btn-secondary-text:       var(--color-mint);
+  --btn-secondary-hover-bg:   var(--color-mint);
+  --btn-secondary-hover-text: var(--color-charcoal);
+}
+
+/* ── RTL Support ── */
+[dir="rtl"] {
+  --text-align-start: right;
+  --text-align-end:   left;
+}
+[dir="ltr"] {
+  --text-align-start: left;
+  --text-align-end:   right;
+}

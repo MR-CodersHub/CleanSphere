@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Authentication â€“ Login &amp; Register | CleanSphere</title>
+  <meta name="description" content="CleanSphere customer authentication demonstration interface featuring sign-in, registration, password visibility toggles, and client-side validation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Ccircle cx='21' cy='21' r='20' fill='%23174C3C'/%3E%3Ccircle cx='21' cy='21' r='8' fill='%2326966F'/%3E%3Ccircle cx='21' cy='21' r='3' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <style>
+    .auth-shell {
+      min-height: calc(100vh - var(--nav-height));
+      margin-top: var(--nav-height);
+      background: var(--bg-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(32px, 5vw, 64px) var(--container-pad);
+    }
+    .auth-grid {
+      width: 100%;
+      max-width: 1040px;
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-xl);
+    }
+    .auth-side-panel {
+      background: linear-gradient(155deg, var(--color-forest) 0%, #0E2F26 100%);
+      padding: clamp(32px, 4vw, 56px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      color: #FFFFFF;
+    }
+    .auth-main-panel {
+      padding: clamp(28px, 4vw, 52px);
+    }
+    .forgot-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 20, 16, 0.65);
+      z-index: var(--z-modal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-normal);
+      backdrop-filter: blur(4px);
+    }
+    .forgot-modal.active { opacity: 1; pointer-events: auto; }
+    .forgot-box {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: var(--space-8);
+      max-width: 440px;
+      width: 100%;
+      box-shadow: var(--shadow-xl);
+    }
+    @media (max-width: 880px) {
+      .auth-grid { grid-template-columns: 1fr; }
+      .auth-side-panel { padding: var(--space-8); }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar--light" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="CleanSphere Home"><div class="nav-logo-mark"><svg width="40" height="40" viewBox="0 0 42 42" fill="none"><circle cx="21" cy="21" r="19" stroke="#8CCFB2" stroke-width="1.5"/><circle cx="21" cy="21" r="12" fill="#26966F" opacity="0.18"/><circle cx="21" cy="21" r="6.5" fill="#26966F"/><path d="M21 9V13.5M21 28.5V33M9 21H13.5M28.5 21H33" stroke="#8CCFB2" stroke-width="1.6" stroke-linecap="round"/><circle cx="21" cy="21" r="2.8" fill="#FFFFFF"/></svg></div><span class="nav-logo-text">Clean<span>Sphere</span></span></a>
+    <ul class="nav-menu" role="list">
+      <li class="nav-item nav-item--dropdown"><a href="index.html" class="nav-link" aria-haspopup="true">Home <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></a><div class="dropdown" role="menu"><a href="index.html" class="dropdown-link" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home 1 â€“ General Cleaning</a><a href="home2.html" class="dropdown-link" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>Home 2 â€“ Facility Solutions</a></div></li>
+      <li class="nav-item"><a href="about.html" class="nav-link">About Us</a></li>
+      <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+      <li class="nav-item"><a href="home2.html#industries" class="nav-link">Industries</a></li>
+      <li class="nav-item"><a href="pricing.html" class="nav-link">Packages</a></li>
+      <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+      <li class="nav-item"><a href="contact.html" class="nav-link">Contact Us</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="nav-toggle-group">
+        <button class="nav-toggle-btn" data-theme-toggle aria-label="Toggle theme"><span data-theme-icon><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button>
+        <button class="nav-toggle-btn" data-dir-toggle aria-label="Toggle RTL/LTR">RTL</button>
+      </div>
+      <a href="contact.html#visit" class="btn btn--nav-secondary btn--sm">Schedule a Site Visit</a>
+      <a href="contact.html#quote" class="btn btn--primary btn--sm">Request a Quote</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="nav-drawer-backdrop" aria-hidden="true"></div>
+<nav class="nav-drawer" aria-label="Mobile navigation">
+  <div class="nav-drawer-header"><a href="index.html" class="nav-logo"><svg width="34" height="34" viewBox="0 0 42 42" fill="none"><circle cx="21" cy="21" r="19" stroke="#8CCFB2" stroke-width="1.5"/><circle cx="21" cy="21" r="6.5" fill="#26966F"/><circle cx="21" cy="21" r="2.8" fill="#FFFFFF"/></svg><span class="nav-logo-text" style="color:var(--text-primary)">Clean<span>Sphere</span></span></a><button class="nav-drawer-close" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+  <div class="nav-drawer-body"><a href="index.html" class="nav-drawer-link">Home 1 â€“ General Cleaning</a><a href="home2.html" class="nav-drawer-link">Home 2 â€“ Facility Solutions</a><a href="about.html" class="nav-drawer-link">About Us</a><a href="services.html" class="nav-drawer-link">Services</a><a href="home2.html#industries" class="nav-drawer-link">Industries</a><a href="pricing.html" class="nav-drawer-link">Packages</a><a href="blog.html" class="nav-drawer-link">Blog</a><a href="contact.html" class="nav-drawer-link">Contact Us</a></div>
+  <div class="nav-drawer-footer"><div style="display:flex;gap:12px;margin-bottom:8px"><button class="nav-toggle-btn" data-theme-toggle style="width:auto;padding:8px 16px;border-radius:var(--radius-full);font-size:var(--text-xs)"><span data-theme-icon><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>&nbsp;Theme</button><button class="nav-toggle-btn" data-dir-toggle style="width:auto;padding:8px 16px;border-radius:var(--radius-full);font-size:var(--text-xs)">RTL</button></div><a href="contact.html#quote" class="btn btn--primary" style="width:100%;justify-content:center">Request a Quote</a><a href="contact.html#visit" class="btn btn--secondary" style="width:100%;justify-content:center">Schedule a Site Visit</a></div>
+</nav>
+
+<main class="auth-shell">
+  <div class="auth-grid">
+    <div class="auth-side-panel">
+      <div class="geo-circle" style="width:360px;height:360px;top:-140px;right:-140px;border-color:rgba(140,207,178,0.14)"></div>
+      <div style="position:relative;z-index:1">
+        <span class="section-label section-label--light">Customer Access</span>
+        <h1 style="font-size:clamp(1.75rem,3vw,2.4rem);color:#FFFFFF;margin-bottom:var(--space-4)">CleanSphere Client Access</h1>
+        <p style="color:rgba(255,255,255,0.78);font-size:var(--text-sm);margin-bottom:var(--space-8)">
+          Sign in or register for facility communication access. This front-end interface demonstrates form switching, password toggles, and client-side validation.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:var(--space-4)">
+          <div style="display:flex;align-items:center;gap:var(--space-3);font-size:var(--text-sm);color:rgba(255,255,255,0.86)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8CCFB2" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Clear field-level validation
+          </div>
+          <div style="display:flex;align-items:center;gap:var(--space-3);font-size:var(--text-sm);color:rgba(255,255,255,0.86)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8CCFB2" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Accessible password visibility toggle
+          </div>
+          <div style="display:flex;align-items:center;gap:var(--space-3);font-size:var(--text-sm);color:rgba(255,255,255,0.86)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8CCFB2" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Password reset demonstration dialog
+          </div>
+        </div>
+      </div>
+
+      <div style="position:relative;z-index:1;margin-top:var(--space-8);padding-top:var(--space-6);border-top:1px solid rgba(255,255,255,0.14)">
+        <a href="contact.html#quote" style="font-size:var(--text-xs);color:var(--color-mint);font-weight:600">Looking to request a cleaning quote instead? Go to Contact Us â†’</a>
+      </div>
+    </div>
+
+    <div class="auth-main-panel">
+      <div class="demo-notice" style="margin-bottom:var(--space-6)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div><strong>Front-End Demonstration Only:</strong> Not connected to an authentication backend. No live accounts are created and no actual login session is initiated.</div>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-tab="login" role="tab" aria-selected="true">Login</button>
+        <button type="button" class="auth-tab" data-tab="register" role="tab" aria-selected="false">Register</button>
+      </div>
+
+      <!-- Login Panel -->
+      <div class="auth-panel active" data-panel="login">
+        <form data-validate-form data-demo-mode="login" novalidate>
+          <div class="form-group" style="margin-bottom:var(--space-4)">
+            <label class="form-label" for="login-email">Email Address <span class="required">*</span></label>
+            <input type="email" id="login-email" class="form-control" placeholder="name@company.example" data-validate="required|email" autocomplete="email" />
+            <div class="form-error">Please enter a valid email address.</div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:var(--space-4)">
+            <label class="form-label" for="login-password">Password <span class="required">*</span></label>
+            <div class="password-field">
+              <input type="password" id="login-password" class="form-control" placeholder="Enter your password" data-validate="required|password" autocomplete="current-password" style="padding-inline-end:48px" />
+              <button type="button" class="password-toggle" aria-label="Show password"></button>
+            </div>
+            <div class="form-error">Password must be at least 8 characters.</div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-5)">
+            <label style="display:flex;align-items:center;gap:var(--space-2);font-size:var(--text-sm);color:var(--text-secondary);cursor:pointer">
+              <input type="checkbox" style="accent-color:var(--color-emerald)" /> Keep session note
+            </label>
+            <button type="button" class="auth-forgot" onclick="document.getElementById('forgot-modal').classList.add('active')">Forgot Password?</button>
+          </div>
+
+          <button type="submit" class="btn btn--primary" style="width:100%">Validate Sign In (Demo)</button>
+          <div class="form-feedback-banner" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <!-- Register Panel -->
+      <div class="auth-panel" data-panel="register">
+        <form data-validate-form data-demo-mode="register" novalidate>
+          <div class="form-grid-2" style="margin-bottom:var(--space-4)">
+            <div class="form-group">
+              <label class="form-label" for="reg-name">Full Name <span class="required">*</span></label>
+              <input type="text" id="reg-name" class="form-control" placeholder="Your full name" data-validate="required|minlen:2" autocomplete="name" />
+              <div class="form-error">Please enter your full name.</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-company">Company Name (optional)</label>
+              <input type="text" id="reg-company" class="form-control" placeholder="Optional" autocomplete="organization" />
+            </div>
+          </div>
+
+          <div class="form-grid-2" style="margin-bottom:var(--space-4)">
+            <div class="form-group">
+              <label class="form-label" for="reg-email">Email Address <span class="required">*</span></label>
+              <input type="email" id="reg-email" class="form-control" placeholder="name@company.example" data-validate="required|email" autocomplete="email" />
+              <div class="form-error">Please enter a valid email address.</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-phone">Phone Number (optional)</label>
+              <input type="tel" id="reg-phone" class="form-control" placeholder="+00 000 000 0000" data-validate="phone" autocomplete="tel" />
+              <div class="form-error">Please enter a valid phone number.</div>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:var(--space-4)">
+            <label class="form-label" for="reg-password">Password <span class="required">*</span></label>
+            <div class="password-field">
+              <input type="password" id="reg-password" class="form-control" placeholder="Minimum 8 characters" data-validate="required|password" autocomplete="new-password" style="padding-inline-end:48px" />
+              <button type="button" class="password-toggle" aria-label="Show password"></button>
+            </div>
+            <div class="form-error">Password must be at least 8 characters.</div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:var(--space-4)">
+            <label class="form-label" for="reg-confirm">Confirm Password <span class="required">*</span></label>
+            <div class="password-field">
+              <input type="password" id="reg-confirm" class="form-control" placeholder="Re-enter password" data-validate="required|match:reg-password" autocomplete="new-password" style="padding-inline-end:48px" />
+              <button type="button" class="password-toggle" aria-label="Show password"></button>
+            </div>
+            <div class="form-error">Passwords must match.</div>
+          </div>
+
+          <label style="display:flex;align-items:flex-start;gap:var(--space-2);font-size:var(--text-xs);color:var(--text-secondary);margin-bottom:var(--space-5);cursor:pointer">
+            <input type="checkbox" data-required-check style="accent-color:var(--color-emerald);margin-top:2px" />
+            <span>I acknowledge this registration form is a front-end demonstration without backend account storage.</span>
+          </label>
+
+          <button type="submit" class="btn btn--primary" style="width:100%">Validate Registration (Demo)</button>
+          <div class="form-feedback-banner" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Forgot Password Modal -->
+<div class="forgot-modal" id="forgot-modal" role="dialog" aria-modal="true" aria-labelledby="forgot-title">
+  <div class="forgot-box">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-4)">
+      <h2 id="forgot-title" style="font-size:var(--text-xl)">Forgot Password</h2>
+      <button type="button" onclick="document.getElementById('forgot-modal').classList.remove('active')" aria-label="Close dialog" style="width:34px;height:34px;border-radius:50%;background:var(--bg-secondary);display:flex;align-items:center;justify-content:center;color:var(--text-primary)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <p style="font-size:var(--text-sm);margin-bottom:var(--space-4)">Enter the email associated with your account to test password recovery validation.</p>
+    <div class="demo-notice" style="margin-bottom:var(--space-5)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/></svg>
+      <span>Front-end demonstration â€” no password reset email is dispatched without a connected backend.</span>
+    </div>
+    <form onsubmit="event.preventDefault();const inp=document.getElementById('forgot-email');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value.trim())){CleanSphere.Toast.show({type:'error',title:'Invalid Email',message:'Enter a valid email address.'});return;}CleanSphere.Toast.show({type:'info',title:'Reset Request Validated (Demo)',message:'Password reset email delivery requires backend integration.'});inp.value='';document.getElementById('forgot-modal').classList.remove('active');">
+      <div class="form-group" style="margin-bottom:var(--space-5)">
+        <label class="form-label" for="forgot-email">Email Address</label>
+        <input type="email" id="forgot-email" class="form-control" placeholder="name@company.example" />
+      </div>
+      <button type="submit" class="btn btn--primary" style="width:100%">Validate Reset Request</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast-container" aria-live="polite"></div>
+<script src="js/main.js"></script>
+<script>
+  document.getElementById('forgot-modal').addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('active');
+  });
+</script>
+</body>
+</html>
