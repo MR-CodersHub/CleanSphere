@@ -11,10 +11,10 @@
 
 const ThemeManager = (() => {
   const THEME_KEY = 'cs-theme';
-  const DIR_KEY   = 'cs-dir';
+  const DIR_KEY = 'cs-dir';
 
   let currentTheme = localStorage.getItem(THEME_KEY) || 'light';
-  let currentDir   = localStorage.getItem(DIR_KEY)   || 'ltr';
+  let currentDir = localStorage.getItem(DIR_KEY) || 'ltr';
 
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
@@ -64,7 +64,7 @@ const ThemeManager = (() => {
 
     document.addEventListener('click', e => {
       if (e.target.closest('[data-theme-toggle]')) toggleTheme();
-      if (e.target.closest('[data-dir-toggle]'))   toggleDir();
+      if (e.target.closest('[data-dir-toggle]')) toggleDir();
     });
   }
 
@@ -92,9 +92,9 @@ const Navbar = (() => {
     handleScroll();
 
     const hamburger = document.querySelector('.nav-hamburger');
-    const drawer    = document.querySelector('.nav-drawer');
-    const backdrop  = document.querySelector('.nav-drawer-backdrop');
-    const closeBtn  = document.querySelector('.nav-drawer-close');
+    const drawer = document.querySelector('.nav-drawer');
+    const backdrop = document.querySelector('.nav-drawer-backdrop');
+    const closeBtn = document.querySelector('.nav-drawer-close');
 
     function openDrawer() {
       hamburger?.classList.add('open');
@@ -227,8 +227,8 @@ const Toast = (() => {
 
     const icons = {
       success: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`,
-      error:   `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`,
-      info:    `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`
+      error: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`,
+      info: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`
     };
 
     const toast = document.createElement('div');
@@ -272,7 +272,7 @@ const Accordion = (() => {
     document.querySelectorAll('.accordion-trigger').forEach(trigger => {
       trigger.addEventListener('click', () => {
         const expanded = trigger.getAttribute('aria-expanded') === 'true';
-        const content  = trigger.nextElementSibling;
+        const content = trigger.nextElementSibling;
 
         const group = trigger.closest('[data-accordion-group]');
         if (group) {
@@ -300,11 +300,11 @@ const Accordion = (() => {
 const FormValidator = (() => {
   const rules = {
     required: (val) => val.trim() !== '' || 'This field is required.',
-    email:    (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim()) || 'Please enter a valid email address.',
-    phone:    (val) => val.trim() === '' || /^[+\d\s\-()]{7,20}$/.test(val.trim()) || 'Please enter a valid phone number.',
-    minlen:   (val, len) => val.trim().length >= +len || `Minimum ${len} characters required.`,
+    email: (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim()) || 'Please enter a valid email address.',
+    phone: (val) => val.trim() === '' || /^[+\d\s\-()]{7,20}$/.test(val.trim()) || 'Please enter a valid phone number.',
+    minlen: (val, len) => val.trim().length >= +len || `Minimum ${len} characters required.`,
     password: (val) => val.length >= 8 || 'Password must be at least 8 characters.',
-    match:    (val, field) => {
+    match: (val, field) => {
       const other = document.getElementById(field);
       return !other || val === other.value || 'Passwords do not match.';
     }
@@ -447,7 +447,7 @@ const FormValidator = (() => {
 const EnquirySwitcher = (() => {
   function init() {
     const selector = document.querySelector('.enquiry-selector');
-    const panels   = document.querySelectorAll('[data-enquiry-panel]');
+    const panels = document.querySelectorAll('[data-enquiry-panel]');
     if (!selector || !panels.length) return;
 
     const btns = selector.querySelectorAll('[data-enquiry]');
@@ -509,7 +509,7 @@ const EnquirySwitcher = (() => {
 
 const AuthTabs = (() => {
   function init() {
-    const tabs   = document.querySelectorAll('.auth-tab');
+    const tabs = document.querySelectorAll('.auth-tab');
     const panels = document.querySelectorAll('.auth-panel');
     if (!tabs.length) return;
 
@@ -536,7 +536,7 @@ const AuthTabs = (() => {
 // ═══════════════════════════════════════════════
 
 const PasswordToggle = (() => {
-  const eyeOpen   = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`;
+  const eyeOpen = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`;
   const eyeClosed = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>`;
 
   function init() {
@@ -684,7 +684,7 @@ const Countdown = (() => {
     target.setDate(target.getDate() + 14);
 
     function update() {
-      const now  = new Date();
+      const now = new Date();
       const diff = target - now;
       if (diff <= 0) {
         el.textContent = 'Scheduled window complete';
