@@ -145,13 +145,14 @@ const Navbar = (() => {
     document.querySelectorAll('.nav-link, .nav-drawer-link').forEach(link => {
       const href = link.getAttribute('href') || '';
       const hrefFile = href.split('#')[0];
-      if (!hrefFile) return;
+      const hrefName = hrefFile.split('/').pop();
+      if (!hrefName) return;
 
-      const isHome = (currentFile === 'index.html' || currentFile === '') && hrefFile === 'index.html';
-      const isExact = hrefFile === currentFile && !href.includes('#');
-      const isServiceMatch = currentFile === 'service-details.html' && hrefFile === 'services.html';
-      const isBlogMatch = currentFile === 'blog-details.html' && hrefFile === 'blog.html';
-      const isHome2Industries = currentFile === 'home2.html' && href === 'home2.html#industries';
+      const isHome = (currentFile === 'index.html' || currentFile === '') && hrefName === 'index.html';
+      const isExact = hrefName === currentFile && !href.includes('#');
+      const isServiceMatch = currentFile === 'service-details.html' && hrefName === 'services.html';
+      const isBlogMatch = currentFile === 'blog-details.html' && hrefName === 'blog.html';
+      const isHome2Industries = currentFile === 'home2.html' && hrefName === 'home2.html' && href.endsWith('#industries');
 
       if (isHome || isExact || isServiceMatch || isBlogMatch || isHome2Industries) {
         link.classList.add('active');
@@ -745,13 +746,15 @@ const BlogFilter = (() => {
 // 16. DYNAMIC SERVICE DETAILS LOADER
 // ═══════════════════════════════════════════════
 
+const assetPrefix = window.location.pathname.replace(/\\/g, '/').includes('/pages/') ? '../' : '';
+
 const ServiceDetailsController = (() => {
   const catalog = {
     office: {
       badge: 'Office Cleaning',
       title: 'Professional Office Cleaning Services',
       subtitle: 'Routine daily and scheduled workplace care designed to keep offices, meeting rooms, and shared workstations fresh, organized, and hygienic.',
-      heroImg: 'images/hero-office-cleaning.jpg',
+      heroImg: `${assetPrefix}images/hero-office-cleaning.jpg`,
       overviewImg: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&q=80',
       overviewTitle: 'Structured Care for Productive Workplaces',
       overviewP1: 'A consistently clean office directly supports employee comfort, workplace hygiene, and the impression your business creates for visiting clients. CleanSphere builds routine office cleaning programs tailored to your building layout, team size, and working hours.',
@@ -809,7 +812,7 @@ const ServiceDetailsController = (() => {
       badge: 'Industrial Cleaning',
       title: 'Industrial & Warehouse Cleaning',
       subtitle: 'Site-assessed cleaning support for factories, warehouses, and production facilities adapted to operational schedules and safety conditions.',
-      heroImg: 'images/industrial-floor-care.jpg',
+      heroImg: `${assetPrefix}images/industrial-floor-care.jpg`,
       overviewImg: 'https://images.unsplash.com/photo-1553413077-190dd305871c?w=900&q=80',
       overviewTitle: 'Operational Discipline for Industrial Environments',
       overviewP1: 'Industrial facilities require cleaning teams who respect floor traffic lanes, shift schedules, and site-specific access rules. Every industrial cleaning program begins with an on-site assessment to establish clear boundaries, safety protocols, and scheduling windows.',
@@ -837,7 +840,7 @@ const ServiceDetailsController = (() => {
       badge: 'Housekeeping Services',
       title: 'Professional Housekeeping & Upkeep',
       subtitle: 'Attentive daily housekeeping, washroom maintenance, and shared-space care that keep busy buildings comfortable and orderly.',
-      heroImg: 'images/housekeeping-lounge.jpg',
+      heroImg: `${assetPrefix}images/housekeeping-lounge.jpg`,
       overviewImg: 'https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=900&q=80',
       overviewTitle: 'Consistent Everyday Care for Shared Environments',
       overviewP1: 'High-occupancy properties benefit from dedicated housekeeping attention throughout the day. CleanSphere provides trained personnel to maintain washrooms, lounges, kitchens, and common corridors so spaces stay tidy between full cleaning shifts.',
@@ -1011,7 +1014,7 @@ const BlogDetailsController = (() => {
       category: 'Office Cleaning',
       readTime: '6 min read',
       title: 'Creating a Cleaner, More Organized Workplace Environment',
-      img: 'images/hero-office-cleaning.jpg',
+      img: `${assetPrefix}images/hero-office-cleaning.jpg`,
       intro: 'Maintaining an inviting workplace requires practical routines that balance clear desk practices, accessible waste stations, and dependable professional cleaning support.',
       leadP2: 'When shared zones like kitchens, printer alcoves, and conference rooms stay orderly, teams transition smoothly between meetings and collaborative sessions.',
       quote: 'Clear workspace zones and predictable daily reset routines keep high-traffic offices looking crisp from Monday morning through Friday close.',
@@ -1041,7 +1044,7 @@ const BlogDetailsController = (() => {
       category: 'Industrial',
       readTime: '7 min read',
       title: 'Industrial Facility Cleaning: Key Considerations for Factories & Warehouses',
-      img: 'images/industrial-floor-care.jpg',
+      img: `${assetPrefix}images/industrial-floor-care.jpg`,
       intro: 'Factories, warehouses, and logistics hubs require structured cleaning programs built around operational safety, floor conditions, and active shift patterns.',
       leadP2: 'Unlike standard offices, industrial premises contain racking aisles, loading docks, and equipment surroundings that must always be assessed on-site before work begins.',
       quote: 'Every industrial cleaning plan should start with an on-site walkthrough to align cleaning scope with active safety zones and shift schedules.',
@@ -1071,7 +1074,7 @@ const BlogDetailsController = (() => {
       category: 'Housekeeping',
       readTime: '4 min read',
       title: 'Maintaining Clean Shared Spaces: A Practical Guide for Facility Managers',
-      img: 'images/housekeeping-lounge.jpg',
+      img: `${assetPrefix}images/housekeeping-lounge.jpg`,
       intro: 'Common lounges, breakrooms, corridors, and washrooms experience the highest wear in any commercial building and benefit most from structured housekeeping attention.',
       leadP2: 'Because shared areas are used by everyone on-site, small gaps in upkeep are noticed immediately. Clear task checklists keep shared amenities welcoming all day.',
       quote: 'Well-maintained shared areas raise comfort across the entire building and reduce wear on flooring and fixtures.',
