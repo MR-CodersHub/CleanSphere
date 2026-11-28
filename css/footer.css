@@ -41,15 +41,41 @@
   text-decoration: none;
 }
 
+.footer-logo-mark {
+  width: 40px;
+  height: 40px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.footer-logo-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
 .footer-logo-text {
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   font-weight: var(--weight-extrabold);
   letter-spacing: -0.03em;
+  line-height: 1.05;
   color: #FFFFFF;
 }
 
 .footer-logo-text span { color: var(--color-mint); }
+
+.footer-logo-tagline {
+  font-family: var(--font-sans);
+  font-size: clamp(0.58rem, 0.95vw, 0.65rem);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  color: rgba(255, 255, 255, 0.72);
+  white-space: nowrap;
+}
 
 .footer-desc {
   color: rgba(255, 255, 255, 0.65);

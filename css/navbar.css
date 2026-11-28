@@ -45,9 +45,19 @@
   color: var(--color-emerald);
 }
 
+.navbar.scrolled .nav-logo-tagline,
+.navbar--light .nav-logo-tagline,
+.nav-drawer-header .nav-logo-tagline {
+  color: var(--text-muted);
+}
+
 .navbar--transparent .nav-logo-text,
 .navbar--transparent .nav-link {
   color: rgba(255, 255, 255, 0.92);
+}
+
+.navbar--transparent .nav-logo-tagline {
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .navbar--transparent .nav-link:hover {
@@ -87,17 +97,37 @@
   flex-shrink: 0;
 }
 
+.nav-logo-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
 .nav-logo-text {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: var(--weight-extrabold);
   letter-spacing: -0.03em;
+  line-height: 1.05;
   color: white;
   transition: color var(--transition-fast);
 }
 
 .nav-logo-text span {
   color: var(--color-mint);
+}
+
+.nav-logo-tagline {
+  font-family: var(--font-sans);
+  font-size: clamp(0.58rem, 0.95vw, 0.65rem);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: color var(--transition-fast);
 }
 
 /* ── Desktop Nav ── */
