@@ -97,6 +97,16 @@
   flex-shrink: 0;
 }
 
+.nav-logo-mark svg {
+  display: block;
+  transition: transform var(--transition-normal), filter var(--transition-normal);
+}
+
+.nav-logo:hover .nav-logo-mark svg {
+  transform: scale(1.06) rotate(6deg);
+  filter: drop-shadow(0 4px 12px rgba(38, 150, 111, 0.34));
+}
+
 .nav-logo-brand {
   display: flex;
   flex-direction: column;

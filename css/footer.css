@@ -48,6 +48,16 @@
   flex-shrink: 0;
 }
 
+.footer-logo-mark svg {
+  display: block;
+  transition: transform var(--transition-normal), filter var(--transition-normal);
+}
+
+.footer-logo:hover .footer-logo-mark svg {
+  transform: scale(1.06) rotate(6deg);
+  filter: drop-shadow(0 4px 12px rgba(140, 207, 178, 0.28));
+}
+
 .footer-logo-brand {
   display: flex;
   flex-direction: column;
