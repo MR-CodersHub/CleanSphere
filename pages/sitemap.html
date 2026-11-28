@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sitemap – CleanSphere</title>
+  <meta name="description" content="Complete HTML sitemap of all CleanSphere commercial cleaning pages, service details, industry sections, blog articles, and policy pages." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Ccircle cx='21' cy='21' r='20' fill='%23174C3C'/%3E%3Ccircle cx='21' cy='21' r='8' fill='%2326966F'/%3E%3Ccircle cx='21' cy='21' r='3' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/navbar.css" />
+  <link rel="stylesheet" href="../css/footer.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <style>
+    .sitemap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-6);
+    }
+    .sitemap-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: var(--space-8);
+      box-shadow: var(--shadow-sm);
+    }
+    .sitemap-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      margin-top: var(--space-5);
+    }
+    .sitemap-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: all var(--transition-fast);
+    }
+    .sitemap-link:hover {
+      border-color: var(--color-emerald);
+      color: var(--color-emerald);
+      transform: translateX(3px);
+    }
+    [dir="rtl"] .sitemap-link:hover { transform: translateX(-3px); }
+    @media (max-width: 960px) { .sitemap-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar--transparent" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo" aria-label="CleanSphere Home"><div class="nav-logo-mark"><svg width="40" height="40" viewBox="0 0 42 42" fill="none"><circle cx="21" cy="21" r="19" stroke="#8CCFB2" stroke-width="1.5"/><circle cx="21" cy="21" r="12" fill="#26966F" opacity="0.18"/><circle cx="21" cy="21" r="6.5" fill="#26966F"/><path d="M21 9V13.5M21 28.5V33M9 21H13.5M28.5 21H33" stroke="#8CCFB2" stroke-width="1.6" stroke-linecap="round"/><circle cx="21" cy="21" r="2.8" fill="#FFFFFF"/></svg></div><span class="nav-logo-text">Clean<span>Sphere</span></span></a>
+    <ul class="nav-menu" role="list">
+      <li class="nav-item nav-item--dropdown"><a href="../index.html" class="nav-link" aria-haspopup="true">Home <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></a><div class="dropdown" role="menu"><a href="../index.html" class="dropdown-link" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home 1 – General Cleaning</a><a href="home2.html" class="dropdown-link" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>Home 2 – Facility Solutions</a></div></li>
+      <li class="nav-item"><a href="about.html" class="nav-link">About Us</a></li>
+      <li class="nav-item nav-item--dropdown"><a href="services.html" class="nav-link" aria-haspopup="true">Services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></a><div class="dropdown" role="menu"><a href="services.html#office" class="dropdown-link" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/></svg>Office Cleaning</a><a href="services.html#office" class="dropdown-link" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Commercial Cleaning</a><a href="services.html#industrial" class="dropdown-link" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/></svg>Industrial Cleaning</a><a href="services.html#housekeeping" class="dropdown-link" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Housekeeping &amp; Deep Clean</a><a href="service-details.html" class="dropdown-link" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>Service Details Explorer</a></div></li>
+      <li class="nav-item"><a href="home2.html#industries" class="nav-link">Industries</a></li>
+      <li class="nav-item"><a href="pricing.html" class="nav-link">Packages</a></li>
+      <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+      <li class="nav-item"><a href="contact.html" class="nav-link">Contact Us</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="nav-toggle-group">
+        <button type="button" class="nav-toggle-btn" data-theme-toggle aria-label="Toggle theme"><span data-theme-icon><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button>
+        <button type="button" class="nav-toggle-btn" data-dir-toggle aria-label="Toggle RTL/LTR">RTL</button>
+      </div>
+      <a href="contact.html#visit" class="btn btn--nav-secondary btn--sm">Schedule a Site Visit</a>
+      <a href="contact.html#quote" class="btn btn--primary btn--sm">Request a Quote</a>
+    </div>
+    <button type="button" class="nav-hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="nav-drawer-backdrop" aria-hidden="true"></div>
+<nav class="nav-drawer" aria-label="Mobile navigation">
+  <div class="nav-drawer-header"><a href="../index.html" class="nav-logo"><svg width="34" height="34" viewBox="0 0 42 42" fill="none"><circle cx="21" cy="21" r="19" stroke="#8CCFB2" stroke-width="1.5"/><circle cx="21" cy="21" r="6.5" fill="#26966F"/><circle cx="21" cy="21" r="2.8" fill="#FFFFFF"/></svg><span class="nav-logo-text" style="color:var(--text-primary)">Clean<span>Sphere</span></span></a><button type="button" class="nav-drawer-close" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+  <div class="nav-drawer-body"><a href="../index.html" class="nav-drawer-link">Home 1 – General Cleaning</a><a href="home2.html" class="nav-drawer-link">Home 2 – Facility Solutions</a><a href="about.html" class="nav-drawer-link">About Us</a><a href="services.html" class="nav-drawer-link">Services</a><a href="home2.html#industries" class="nav-drawer-link">Industries</a><a href="pricing.html" class="nav-drawer-link">Packages</a><a href="blog.html" class="nav-drawer-link">Blog</a><a href="contact.html" class="nav-drawer-link">Contact Us</a></div>
+  <div class="nav-drawer-footer"><div style="display:flex;gap:12px;margin-bottom:8px"><button type="button" class="nav-toggle-btn" data-theme-toggle style="width:auto;padding:8px 16px;border-radius:var(--radius-full);font-size:var(--text-xs)"><span data-theme-icon><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>&nbsp;Theme</button><button type="button" class="nav-toggle-btn" data-dir-toggle style="width:auto;padding:8px 16px;border-radius:var(--radius-full);font-size:var(--text-xs)">RTL</button></div><a href="contact.html#quote" class="btn btn--primary" style="width:100%;justify-content:center">Request a Quote</a><a href="contact.html#visit" class="btn btn--secondary" style="width:100%;justify-content:center">Schedule a Site Visit</a></div>
+</nav>
+
+<main>
+<section class="page-hero" aria-label="Sitemap Hero">
+  <div class="geo-circle" style="width:520px;height:520px;top:-160px;right:-100px;border-color:rgba(140,207,178,0.1)"></div>
+  <div class="container" style="position:relative;z-index:2">
+    <div style="max-width:740px">
+      <div class="hero-eyebrow reveal"><span class="hero-eyebrow-dot"></span>Site Directory</div>
+      <h1 class="hero-title reveal reveal--delay-1" style="font-size:clamp(2.2rem,4.5vw,4rem)">CleanSphere Sitemap</h1>
+      <p class="hero-subtitle reveal reveal--delay-2">Browse every page, service overview, industry section, insight guide, and policy document across CleanSphere.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-secondary" aria-label="Sitemap Directory">
+  <div class="container">
+    <div class="sitemap-grid">
+      <div class="sitemap-card">
+        <span class="section-label">Core Pages</span>
+        <h2 class="heading-sm">Main Navigation</h2>
+        <div class="sitemap-list">
+          <a href="../index.html" class="sitemap-link"><span>Home 1 – General Cleaning</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="home2.html" class="sitemap-link"><span>Home 2 – Facility Solutions</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="home2.html#industries" class="sitemap-link"><span>Industries We Serve</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="about.html" class="sitemap-link"><span>About Us</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="services.html" class="sitemap-link"><span>Services Catalogue</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="pricing.html" class="sitemap-link"><span>Pricing &amp; Packages</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="contact.html" class="sitemap-link"><span>Contact &amp; Enquiries</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </div>
+
+      <div class="sitemap-card">
+        <span class="section-label">Services &amp; Insights</span>
+        <h2 class="heading-sm">Service Details &amp; Blog</h2>
+        <div class="sitemap-list">
+          <a href="service-details.html?service=office" class="sitemap-link"><span>Office Cleaning Details</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="service-details.html?service=commercial" class="sitemap-link"><span>Commercial Cleaning Details</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="service-details.html?service=industrial" class="sitemap-link"><span>Industrial Cleaning Details</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="service-details.html?service=housekeeping" class="sitemap-link"><span>Housekeeping Details</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="service-details.html?service=deep-cleaning" class="sitemap-link"><span>Deep Cleaning Details</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="blog.html" class="sitemap-link"><span>Cleaning Tips &amp; Blog</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="blog-details.html" class="sitemap-link"><span>Featured Article Details</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </div>
+
+      <div class="sitemap-card">
+        <span class="section-label">Utility &amp; Policies</span>
+        <h2 class="heading-sm">Account, Legal &amp; Status</h2>
+        <div class="sitemap-list">
+          <a href="contact.html#quote" class="sitemap-link"><span>Quotation Enquiry Form</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="contact.html#visit" class="sitemap-link"><span>Site Visit Request Form</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="login.html" class="sitemap-link"><span>Customer Login &amp; Register</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="maintenance.html" class="sitemap-link"><span>Scheduled Maintenance Page</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="terms.html" class="sitemap-link"><span>Terms of Service</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="privacy.html" class="sitemap-link"><span>Privacy Policy</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="404.html" class="sitemap-link"><span>Custom 404 Error Page</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer" aria-label="Site footer">
+  <div class="container">
+    <div class="footer-newsletter"><div class="footer-newsletter-inner"><div><div class="footer-newsletter-title">Stay Updated with CleanSphere Insights</div><div class="footer-newsletter-desc">Practical guidance on workplace hygiene, cleaning schedules, and facility upkeep.</div></div><form class="footer-newsletter-form" aria-label="Newsletter subscription"><input type="email" class="footer-newsletter-input" placeholder="Your business email address" aria-label="Email address" /><button type="submit" class="btn btn--primary">Subscribe</button></form></div></div>
+    <div class="footer-top">
+      <div class="footer-brand"><a href="../index.html" class="footer-logo"><svg width="36" height="36" viewBox="0 0 42 42" fill="none"><circle cx="21" cy="21" r="19" stroke="#8CCFB2" stroke-width="1.5"/><circle cx="21" cy="21" r="6.5" fill="#26966F"/><circle cx="21" cy="21" r="2.8" fill="#FFFFFF"/></svg><span class="footer-logo-text">Clean<span>Sphere</span></span></a><p class="footer-desc">Commercial cleaning and facility maintenance tailored to workplaces, retail venues, hospitality properties, and industrial premises.</p><div class="footer-social">
+          <button type="button" class="social-btn" aria-label="LinkedIn" data-info-modal data-info-title="LinkedIn Profile Placeholder" data-info-body="Connect your organization's official LinkedIn profile URL here when deploying CleanSphere."><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></button>
+          <button type="button" class="social-btn" aria-label="Instagram" data-info-modal data-info-title="Instagram Profile Placeholder" data-info-body="Connect your organization's official Instagram profile URL here when deploying CleanSphere."><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></button>
+          <button type="button" class="social-btn" aria-label="WhatsApp" data-info-modal data-info-title="WhatsApp Contact Placeholder" data-info-body="Add your verified WhatsApp business number link here when configuring contact details."><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
+        </div></div>
+      <div><div class="footer-col-title">Quick Links</div><ul class="footer-links"><li><a href="../index.html" class="footer-link">Home 1</a></li><li><a href="home2.html" class="footer-link">Home 2 (Solutions)</a></li><li><a href="about.html" class="footer-link">About Us</a></li><li><a href="services.html" class="footer-link">Services</a></li><li><a href="blog.html" class="footer-link">Blog</a></li><li><a href="contact.html" class="footer-link">Contact Us</a></li></ul></div>
+      <div><div class="footer-col-title">Cleaning Services</div><ul class="footer-links"><li><a href="service-details.html?service=office" class="footer-link">Office Cleaning</a></li><li><a href="service-details.html?service=commercial" class="footer-link">Commercial Cleaning</a></li><li><a href="service-details.html?service=industrial" class="footer-link">Industrial Cleaning</a></li><li><a href="service-details.html?service=housekeeping" class="footer-link">Housekeeping</a></li><li><a href="service-details.html?service=deep-cleaning" class="footer-link">Deep Cleaning</a></li><li><a href="service-details.html?service=maintenance" class="footer-link">Facility Maintenance</a></li></ul></div>
+      <div><div class="footer-col-title">Industries &amp; Packages</div><ul class="footer-links"><li><a href="home2.html#industries" class="footer-link">Corporate &amp; Offices</a></li><li><a href="home2.html#commercial-hospitality" class="footer-link">Retail &amp; Hospitality</a></li><li><a href="home2.html#industrial" class="footer-link">Factories &amp; Warehouses</a></li><li><a href="pricing.html#essential" class="footer-link">Essential Package</a></li><li><a href="pricing.html#professional" class="footer-link">Professional Package</a></li><li><a href="pricing.html#comprehensive" class="footer-link">Comprehensive Package</a></li></ul></div>
+      <div><div class="footer-col-title">Contact Info</div><div class="footer-contact-item"><div class="footer-contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="footer-contact-label">Office Address</div><div class="footer-contact-value">[Editable Office Address]<br>[City, Country]</div></div></div><div class="footer-contact-item"><div class="footer-contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12"/></svg></div><div><div class="footer-contact-label">Phone</div><div class="footer-contact-value">[+00 000 000 0000]</div></div></div><div class="footer-contact-item"><div class="footer-contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><div class="footer-contact-label">Email</div><div class="footer-contact-value">[contact@cleansphere.example]</div></div></div></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 CleanSphere. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="login.html" class="footer-bottom-link">Customer Login</a>
+        <a href="maintenance.html" class="footer-bottom-link">Maintenance</a>
+        <a href="sitemap.html" class="footer-bottom-link">Sitemap</a>
+        <a href="terms.html" class="footer-bottom-link">Terms of Service</a>
+        <a href="privacy.html" class="footer-bottom-link">Privacy Policy</a>
+        <a href="404.html" class="footer-bottom-link">404 Page</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="info-modal" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-title"><div class="info-modal__box"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-4)"><h3 id="info-modal-title" data-info-modal-title style="font-size:var(--text-xl)">Notice</h3><button type="button" data-info-modal-close aria-label="Close modal" style="width:34px;height:34px;border-radius:50%;background:var(--bg-secondary);display:flex;align-items:center;justify-content:center;color:var(--text-primary)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><p data-info-modal-body style="font-size:var(--text-sm);color:var(--text-secondary);margin-bottom:var(--space-6)"></p><button type="button" class="btn btn--primary btn--sm" onclick="document.getElementById('info-modal').classList.remove('active')">Got it</button></div></div>
+<button type="button" id="back-to-top" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+<div class="toast-container" aria-live="polite"></div>
+<script src="../js/main.js"></script>
+</body>
+</html>

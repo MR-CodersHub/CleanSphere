@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scheduled Maintenance – CleanSphere</title>
+  <meta name="description" content="CleanSphere website is undergoing scheduled maintenance. Regular commercial cleaning and facility maintenance operations continue as scheduled." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Ccircle cx='21' cy='21' r='20' fill='%23174C3C'/%3E%3Ccircle cx='21' cy='21' r='8' fill='%2326966F'/%3E%3Ccircle cx='21' cy='21' r='3' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/navbar.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <style>
+    .maint-shell {
+      min-height: 100vh;
+      background: linear-gradient(145deg, var(--color-forest) 0%, #0C261F 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(var(--nav-height) + 28px) var(--container-pad) 48px;
+    }
+    .maint-top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: var(--space-5) var(--container-pad);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 3;
+    }
+    .maint-grid {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1120px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(32px, 5vw, 72px);
+      align-items: center;
+    }
+    .maint-vector-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(140, 207, 178, 0.22);
+      border-radius: var(--radius-xl);
+      padding: clamp(24px, 3.5vw, 40px);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .maint-vector-card svg {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+    }
+    .cd-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-3);
+      margin-block: var(--space-7);
+    }
+    .cd-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-4) var(--space-2);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(140, 207, 178, 0.22);
+      border-radius: var(--radius-lg);
+    }
+    .cd-num {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      color: var(--color-mint);
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .cd-label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.65);
+      margin-top: 6px;
+    }
+    .cd-sep { display: none; }
+    .notify-form {
+      display: flex;
+      gap: var(--space-3);
+      margin-bottom: var(--space-6);
+    }
+    .notify-input {
+      flex: 1;
+      padding: 14px 20px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(140, 207, 178, 0.3);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      font-size: var(--text-sm);
+      outline: none;
+    }
+    .notify-input::placeholder { color: rgba(255, 255, 255, 0.55); }
+    .notify-input:focus { border-color: var(--color-mint); background: rgba(255, 255, 255, 0.12); }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    .svg-gear-cw { transform-origin: 300px 128px; animation: spinSlow 24s linear infinite; }
+    .svg-gear-ccw { transform-origin: 344px 168px; animation: spinReverse 18s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .svg-gear-cw, .svg-gear-ccw { animation: none; }
+    }
+    @media (max-width: 900px) {
+      .maint-grid { grid-template-columns: 1fr; text-align: center; }
+      .maint-vector-card { order: -1; }
+      .notify-form { max-width: 460px; margin-inline: auto; }
+    }
+    @media (max-width: 520px) {
+      .cd-grid { grid-template-columns: repeat(2, 1fr); }
+      .notify-form { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<main class="maint-shell">
+  <div class="maint-top-bar">
+    <a href="../index.html" class="nav-logo" aria-label="CleanSphere Home">
+      <svg width="38" height="38" viewBox="0 0 42 42" fill="none"><circle cx="21" cy="21" r="19" stroke="#8CCFB2" stroke-width="1.5"/><circle cx="21" cy="21" r="12" fill="#26966F" opacity="0.18"/><circle cx="21" cy="21" r="6.5" fill="#26966F"/><path d="M21 9V13.5M21 28.5V33M9 21H13.5M28.5 21H33" stroke="#8CCFB2" stroke-width="1.6" stroke-linecap="round"/><circle cx="21" cy="21" r="2.8" fill="#FFFFFF"/></svg>
+      <span class="nav-logo-text" style="color:#FFFFFF">Clean<span>Sphere</span></span>
+    </a>
+    <div style="display:flex;gap:8px">
+      <button type="button" class="nav-toggle-btn" data-theme-toggle aria-label="Toggle theme"><span data-theme-icon><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button>
+      <button type="button" class="nav-toggle-btn" data-dir-toggle aria-label="Toggle RTL/LTR">RTL</button>
+    </div>
+  </div>
+
+  <div class="geo-circle" style="width:680px;height:680px;top:-220px;right:-200px;border-color:rgba(140,207,178,0.1)"></div>
+  <div class="geo-circle" style="width:440px;height:440px;bottom:-160px;left:-140px;border-color:rgba(196,217,107,0.1)"></div>
+
+  <div class="maint-grid">
+    <div>
+      <div class="hero-eyebrow" style="margin-bottom:var(--space-5)"><span class="hero-eyebrow-dot"></span>Scheduled Site Maintenance</div>
+      <h1 style="font-size:clamp(2.1rem,4.4vw,3.4rem);color:#FFFFFF;margin-bottom:var(--space-4)">We're Refreshing CleanSphere Online.</h1>
+      <p style="color:rgba(255,255,255,0.8);font-size:var(--text-lg);margin-bottom:var(--space-2)">
+        Our website is undergoing scheduled updates to keep service resources fast and organized. Regular on-site commercial cleaning and facility maintenance operations remain unaffected.
+      </p>
+
+      <div id="countdown" class="cd-grid" aria-label="Maintenance countdown timer"></div>
+
+      <p style="font-size:var(--text-sm);color:var(--color-mint);font-weight:600;margin-bottom:var(--space-3)">Request a notification when updates finish (front-end demo):</p>
+      <form class="notify-form" data-notify-form novalidate>
+        <input type="email" class="notify-input" placeholder="Enter your business email" aria-label="Email address for notification" />
+        <button type="submit" class="btn btn--primary">Notify Me</button>
+      </form>
+
+      <div style="display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap;justify-content:flex-start">
+        <a href="../index.html" class="btn btn--ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Back to Home</a>
+        <a href="contact.html" class="btn btn--primary">Contact CleanSphere</a>
+        <a href="sitemap.html" class="btn btn--ghost">View Sitemap</a>
+      </div>
+    </div>
+
+    <!-- Custom Vector Maintenance Illustration -->
+    <div class="maint-vector-card">
+      <svg viewBox="0 0 420 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vector illustration of CleanSphere facility maintenance and system update">
+        <circle cx="210" cy="180" r="150" fill="#174C3C" stroke="#8CCFB2" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="6 6"/>
+        <circle cx="210" cy="180" r="112" fill="#26966F" fill-opacity="0.16" stroke="#8CCFB2" stroke-opacity="0.35" stroke-width="1.5"/>
+        <!-- Facility building silhouette -->
+        <rect x="116" y="138" width="140" height="122" rx="14" fill="#0E2F26" stroke="#8CCFB2" stroke-width="2"/>
+        <rect x="134" y="158" width="32" height="24" rx="4" fill="#26966F" fill-opacity="0.55" stroke="#8CCFB2" stroke-width="1.2"/>
+        <rect x="176" y="158" width="32" height="24" rx="4" fill="#26966F" fill-opacity="0.55" stroke="#8CCFB2" stroke-width="1.2"/>
+        <rect x="134" y="192" width="32" height="24" rx="4" fill="#8CCFB2" fill-opacity="0.25" stroke="#8CCFB2" stroke-width="1.2"/>
+        <rect x="176" y="192" width="32" height="24" rx="4" fill="#8CCFB2" fill-opacity="0.25" stroke="#8CCFB2" stroke-width="1.2"/>
+        <rect x="158" y="226" width="38" height="34" rx="4" fill="#26966F"/>
+        <!-- CleanSphere status card -->
+        <rect x="218" y="188" width="124" height="84" rx="12" fill="#F7F9F6" stroke="#8CCFB2" stroke-width="2"/>
+        <circle cx="242" cy="212" r="10" fill="#DCECE3"/>
+        <path d="M238 212L241 215L247 209" stroke="#174C3C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="260" y="206" width="66" height="6" rx="3" fill="#174C3C" fill-opacity="0.8"/>
+        <rect x="260" y="216" width="46" height="5" rx="2.5" fill="#26966F" fill-opacity="0.5"/>
+        <rect x="232" y="236" width="96" height="10" rx="5" fill="#DCECE3"/>
+        <rect x="232" y="236" width="68" height="10" rx="5" fill="#26966F"/>
+        <rect x="232" y="254" width="76" height="5" rx="2.5" fill="#8CCFB2"/>
+        <!-- Animated maintenance gears -->
+        <g class="svg-gear-cw">
+          <circle cx="300" cy="128" r="24" fill="#C4D96B" fill-opacity="0.18" stroke="#C4D96B" stroke-width="2.5"/>
+          <circle cx="300" cy="128" r="9" fill="#0E2F26" stroke="#C4D96B" stroke-width="2"/>
+          <path d="M300 96V104M300 152V160M268 128H276M324 128H332M277 105L283 111M317 145L323 151M323 105L317 111M283 145L277 151" stroke="#C4D96B" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <g class="svg-gear-ccw">
+          <circle cx="344" cy="168" r="15" fill="#8CCFB2" fill-opacity="0.18" stroke="#8CCFB2" stroke-width="2"/>
+          <circle cx="344" cy="168" r="5" fill="#0E2F26" stroke="#8CCFB2" stroke-width="1.8"/>
+          <path d="M344 148V153M344 183V188M324 168H329M359 168H364" stroke="#8CCFB2" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+        <!-- Clean shield accent -->
+        <circle cx="116" cy="112" r="24" fill="#26966F"/>
+        <path d="M116 100L125 104V111C125 117 121 122 116 124C111 122 107 117 107 111V104L116 100Z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M112.5 112L115 114.5L120 109.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Ground baseline -->
+        <line x1="76" y1="278" x2="344" y2="278" stroke="#8CCFB2" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</main>
+
+<div class="toast-container" aria-live="polite"></div>
+<script src="../js/main.js"></script>
+</body>
+</html>
