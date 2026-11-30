@@ -532,6 +532,8 @@
   transition: opacity var(--transition-normal);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
+  overscroll-behavior: none;
+  touch-action: none;
 }
 
 .nav-drawer-backdrop.open {
@@ -554,6 +556,9 @@
   transition: right 0.36s cubic-bezier(0.22, 1, 0.36, 1);
   overflow-y: auto;
   overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
 }
 
 [data-theme="dark"] .nav-drawer {
@@ -570,8 +575,13 @@
   transition: left 0.36s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.nav-drawer.open { right: 0; }
-[dir="rtl"] .nav-drawer.open { left: 0; }
+.nav-drawer.open {
+  right: 0;
+}
+
+[dir="rtl"] .nav-drawer.open {
+  left: 0;
+}
 
 .nav-drawer-header {
   display: flex;

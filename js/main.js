@@ -5,6 +5,38 @@
 
 'use strict';
 
+/** Shared viewport scroll-lock controller for overlays and drawers. */
+const ScrollLock = (() => {
+  let count = 0;
+  let savedY = 0;
+
+  function lock() {
+    count += 1;
+    if (count > 1) return;
+    savedY = window.scrollY || window.pageYOffset || 0;
+    const gap = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+    document.documentElement.style.setProperty('--scroll-lock-top', `-${savedY}px`);
+    document.documentElement.style.setProperty('--scroll-lock-gap', `${gap}px`);
+    document.documentElement.classList.add('is-scroll-locked');
+  }
+
+  function unlock() {
+    if (count === 0) return;
+    count -= 1;
+    if (count > 0) return;
+    document.documentElement.classList.remove('is-scroll-locked');
+    document.documentElement.style.removeProperty('--scroll-lock-top');
+    document.documentElement.style.removeProperty('--scroll-lock-gap');
+    window.scrollTo({ top: savedY, behavior: 'instant' });
+  }
+
+  function isLocked() {
+    return count > 0;
+  }
+
+  return { lock, unlock, isLocked };
+})();
+
 // ═══════════════════════════════════════════════
 // 1. THEME & DIRECTION (Dark/Light + RTL/LTR)
 // ═══════════════════════════════════════════════
@@ -81,6 +113,7 @@ const Navbar = (() => {
     if (!nav) return;
 
     const handleScroll = () => {
+      if (ScrollLock.isLocked()) return;
       if (window.scrollY > 40) {
         nav.classList.add('scrolled');
       } else {
@@ -95,26 +128,34 @@ const Navbar = (() => {
     const drawer = document.querySelector('.nav-drawer');
     const backdrop = document.querySelector('.nav-drawer-backdrop');
     const closeBtn = document.querySelector('.nav-drawer-close');
+    let isDrawerOpen = false;
 
     function openDrawer() {
+      if (isDrawerOpen) return;
+      isDrawerOpen = true;
+      if (drawer) drawer.scrollTop = 0;
       hamburger?.classList.add('open');
       hamburger?.setAttribute('aria-expanded', 'true');
       drawer?.classList.add('open');
       backdrop?.classList.add('open');
-      document.body.style.overflow = 'hidden';
+      ScrollLock.lock();
     }
 
     function closeDrawer() {
+      if (!isDrawerOpen) return;
+      isDrawerOpen = false;
       hamburger?.classList.remove('open');
       hamburger?.setAttribute('aria-expanded', 'false');
       drawer?.classList.remove('open');
       backdrop?.classList.remove('open');
-      document.body.style.overflow = '';
+      ScrollLock.unlock();
     }
 
-    hamburger?.addEventListener('click', openDrawer);
+    hamburger?.addEventListener('click', () => (isDrawerOpen ? closeDrawer() : openDrawer()));
     closeBtn?.addEventListener('click', closeDrawer);
     backdrop?.addEventListener('click', closeDrawer);
+    backdrop?.addEventListener('wheel', e => e.preventDefault(), { passive: false });
+    backdrop?.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
 
     drawer?.querySelectorAll('a').forEach(a => {
       a.addEventListener('click', closeDrawer);
@@ -588,13 +629,15 @@ const Lightbox = (() => {
     if (!overlay) create();
     img.src = src;
     img.alt = alt;
+    const wasOpen = overlay.classList.contains('active');
     overlay.classList.add('active');
-    document.body.style.overflow = 'hidden';
+    if (!wasOpen) ScrollLock.lock();
   }
 
   function close() {
-    overlay?.classList.remove('active');
-    document.body.style.overflow = '';
+    if (!overlay?.classList.contains('active')) return;
+    overlay.classList.remove('active');
+    ScrollLock.unlock();
   }
 
   function init() {

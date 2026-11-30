@@ -33,6 +33,26 @@ body {
   transition: background-color var(--transition-normal), color var(--transition-normal);
 }
 
+html.is-scroll-locked {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+html.is-scroll-locked body {
+  position: fixed;
+  top: var(--scroll-lock-top, 0px);
+  left: 0;
+  right: 0;
+  width: 100%;
+  overflow: hidden !important;
+  overscroll-behavior: none;
+  padding-inline-end: var(--scroll-lock-gap, 0px);
+}
+
+html.is-scroll-locked .navbar {
+  padding-inline-end: var(--scroll-lock-gap, 0px);
+}
+
 img,
 video {
   max-width: 100%;
