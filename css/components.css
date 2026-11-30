@@ -532,6 +532,24 @@
   overflow: hidden;
 }
 
+.cta-section--home1 {
+  background:
+    linear-gradient(135deg, rgba(23, 76, 60, 0.93) 0%, rgba(14, 47, 38, 0.88) 100%),
+    url('../images/cta-home1-bg.jpg') center / cover no-repeat;
+}
+
+.cta-section--assessment {
+  background:
+    linear-gradient(135deg, rgba(23, 76, 60, 0.93) 0%, rgba(14, 47, 38, 0.88) 100%),
+    url('../images/cta-site-assessment-bg.jpg') center / cover no-repeat;
+}
+
+.cta-section--about {
+  background:
+    linear-gradient(135deg, rgba(23, 76, 60, 0.93) 0%, rgba(14, 47, 38, 0.88) 100%),
+    url('../images/cta-about-bg.jpg') center / cover no-repeat;
+}
+
 .cta-section::before {
   content: '';
   position: absolute;

@@ -15,54 +15,583 @@
   <link rel="stylesheet" href="css/footer.css" />
   <link rel="stylesheet" href="css/components.css" />
   <style>
-    .h1-services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--space-6);
+    /* ======================================================================
+       HOME 1 – REFINED COMMERCIAL EDITORIAL DESIGN SYSTEM
+       Elevated architectural clarity while lighter & calmer than Home 2.
+       ====================================================================== */
+
+    /* ---- Band 1: Subtle Hero Refinements (Preserving Existing Photos) ---- */
+    .hero--home1 .hero-badges {
+      margin-top: var(--space-8);
+      padding: var(--space-4) var(--space-5);
+      border-radius: 18px;
+      background: rgba(6, 22, 16, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      max-width: 680px;
     }
-    .why-grid {
+    .hero--home1 .hero-badge-icon {
+      background: rgba(196, 217, 107, 0.16);
+      border: 1px solid rgba(196, 217, 107, 0.36);
+      color: var(--color-lime);
+    }
+
+    /* ---- Shared Home 1 Editorial Section Header ---- */
+    .h1-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-8);
+      margin-bottom: var(--space-10);
+      padding-bottom: var(--space-6);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .h1-head__left { max-width: 620px; }
+    .h1-head__right {
+      max-width: 410px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-4);
+    }
+    .h1-head__desc {
+      font-size: var(--text-sm);
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    /* ---- Band 2: About CleanSphere Framed Split & Pillar Matrix ---- */
+    .h1-about-wrap {
+      padding: clamp(72px, 8vw, 108px) 0;
+      background: var(--bg-secondary);
+    }
+    .h1-about-grid {
       display: grid;
-      grid-template-columns: 0.95fr 1.25fr;
+      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
       gap: clamp(36px, 5vw, 72px);
       align-items: center;
     }
-    .why-features {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-5);
+    .h1-about-media {
+      position: relative;
+      padding-bottom: 24px;
     }
-    .pillars-row {
+    .h1-about-frame {
+      padding: 10px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-light);
+      border-radius: 26px;
+      box-shadow: var(--shadow-lg);
+    }
+    .h1-about-main {
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 4 / 4.25;
+      cursor: pointer;
+    }
+    .h1-about-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-slow);
+    }
+    .h1-about-main:hover img { transform: scale(1.04); }
+    .h1-about-inset {
+      position: absolute;
+      inset-inline-end: -14px;
+      bottom: 4px;
+      width: clamp(138px, 16vw, 182px);
+      aspect-ratio: 1 / 1;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 5px solid var(--bg-primary);
+      box-shadow: var(--shadow-xl);
+      background: var(--bg-primary);
+    }
+    .h1-about-inset img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .h1-about-badge {
+      position: absolute;
+      inset-inline-start: 22px;
+      bottom: 42px;
+      display: inline-flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: rgba(11, 41, 31, 0.9);
+      border: 1px solid rgba(140, 207, 178, 0.28);
+      backdrop-filter: blur(10px);
+      color: #FFFFFF;
+      box-shadow: 0 12px 28px rgba(7, 25, 19, 0.28);
+    }
+    .h1-about-badge__title {
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: var(--weight-extrabold);
+      color: var(--color-lime);
+      letter-spacing: 0.02em;
+    }
+    .h1-about-badge__sub {
+      font-size: 0.74rem;
+      color: rgba(232, 244, 238, 0.88);
+    }
+    .h1-pillars {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: var(--space-4);
-      background: var(--color-forest);
-      border-radius: var(--radius-xl);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-3);
+      margin-top: var(--space-8);
+    }
+    .h1-pillar {
+      padding: var(--space-4);
+      border-radius: 16px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--color-emerald);
+      box-shadow: var(--shadow-xs);
+      transition: transform var(--transition-fast), border-color var(--transition-fast);
+    }
+    .h1-pillar:hover {
+      transform: translateY(-2px);
+      border-top-color: var(--color-lime);
+      border-color: var(--border-medium);
+    }
+    .h1-pillar__title {
+      font-family: var(--font-display);
+      font-size: var(--text-base);
+      font-weight: var(--weight-extrabold);
+      color: var(--color-forest);
+      margin-bottom: 3px;
+    }
+    .h1-pillar__label {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    /* ---- Band 3: Our Core Cleaning Services Editorial Grid ---- */
+    .h1-services-wrap {
+      padding: clamp(72px, 8vw, 108px) 0;
+      background: var(--bg-primary);
+    }
+    .h1-services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-6);
+    }
+    .h1-svc-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition-normal), border-color var(--transition-normal), box-shadow var(--transition-normal);
+    }
+    .h1-svc-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--color-emerald);
+      box-shadow: var(--shadow-lg);
+      background: var(--bg-primary);
+    }
+    .h1-svc-card__media {
+      position: relative;
+      aspect-ratio: 16 / 10.4;
+      overflow: hidden;
+      background: var(--bg-tertiary);
+    }
+    .h1-svc-card__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-slow);
+    }
+    .h1-svc-card:hover .h1-svc-card__media img { transform: scale(1.06); }
+    .h1-svc-card__media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10, 34, 25, 0.45) 0%, transparent 55%);
+      pointer-events: none;
+    }
+    .h1-svc-card__num {
+      position: absolute;
+      top: 14px;
+      inset-inline-start: 14px;
+      z-index: 2;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: rgba(10, 34, 25, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--color-lime);
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: var(--weight-bold);
+      backdrop-filter: blur(6px);
+    }
+    .h1-svc-card__tag {
+      position: absolute;
+      top: 14px;
+      inset-inline-end: 14px;
+      z-index: 2;
+    }
+    .h1-svc-card__tag .badge {
+      padding: 5px 11px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: var(--weight-bold);
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 12px rgba(7, 25, 19, 0.2);
+    }
+    .h1-svc-card__tag .badge--sage {
+      background: rgba(255, 255, 255, 0.94);
+      color: #0E3528;
+      border: 1px solid rgba(23, 76, 60, 0.16);
+    }
+    .h1-svc-card__tag .badge--lime {
+      background: var(--color-lime);
+      color: #082018;
+      border: 1px solid rgba(196, 217, 107, 0.8);
+    }
+    .h1-svc-card__body {
       padding: var(--space-6);
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      position: relative;
     }
-    .pillars-row .stat-block { padding: var(--space-3); }
-    .pillars-row .stat-number { font-size: clamp(1.15rem, 1.8vw, 1.45rem); color: var(--color-mint); }
-    .pillars-row .stat-label { color: rgba(255, 255, 255, 0.78); }
+    .h1-svc-card__icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-light);
+      color: var(--color-emerald);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: -40px;
+      margin-bottom: var(--space-4);
+      position: relative;
+      z-index: 3;
+      box-shadow: var(--shadow-sm);
+    }
+    .h1-svc-card__icon svg { width: 20px; height: 20px; }
+    .h1-svc-card__title {
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      font-weight: var(--weight-bold);
+      color: var(--text-primary);
+      margin-bottom: var(--space-2);
+    }
+    .h1-svc-card__desc {
+      font-size: var(--text-sm);
+      line-height: 1.62;
+      color: var(--text-secondary);
+      flex: 1;
+      margin-bottom: var(--space-5);
+    }
+    .h1-svc-card__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: var(--weight-bold);
+      color: var(--color-forest);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--border-light);
+      transition: color var(--transition-fast), gap var(--transition-fast);
+    }
+    .h1-svc-card__link svg { width: 15px; height: 15px; transition: transform var(--transition-fast); }
+    .h1-svc-card:hover .h1-svc-card__link { color: var(--color-emerald); }
+    .h1-svc-card:hover .h1-svc-card__link svg { transform: translateX(4px); }
+    [dir="rtl"] .h1-svc-card:hover .h1-svc-card__link svg { transform: translateX(-4px); }
+
+    /* ---- Band 4: Why Choose CleanSphere Editorial Split & Dossier Grid ---- */
+    .h1-why-wrap {
+      padding: clamp(72px, 8vw, 108px) 0;
+      background: var(--bg-secondary);
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.22fr);
+      gap: clamp(36px, 5vw, 68px);
+      align-items: center;
+    }
+    .h1-why-media {
+      position: relative;
+      padding: 10px;
+      border-radius: 26px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-lg);
+    }
+    .h1-why-photo {
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 4 / 4.85;
+    }
+    .h1-why-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
     .why-floating-card {
       position: absolute;
-      bottom: 20px;
-      right: 20px;
-      background: var(--bg-primary);
-      border-radius: var(--radius-lg);
-      padding: var(--space-5);
+      bottom: 26px;
+      inset-inline-end: 26px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 14px 18px;
       box-shadow: var(--shadow-xl);
-      border: 1px solid var(--border-light);
-      max-width: 240px;
+      border: 1px solid rgba(23, 76, 60, 0.14);
+      max-width: 245px;
     }
-    [dir="rtl"] .why-floating-card { right: auto; left: 20px; }
-    @media (max-width: 1024px) {
-      .h1-services-grid { grid-template-columns: 1fr 1fr; }
+    .why-features {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+    .h1-why-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+    .h1-why-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--color-emerald);
+      box-shadow: var(--shadow-md);
+    }
+    .h1-why-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+    .h1-why-card__num {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: var(--weight-bold);
+      color: var(--color-emerald);
+      letter-spacing: 0.08em;
+    }
+
+    /* ---- Band 5: Connected 5-Step Process Track ---- */
+    .h1-process-wrap {
+      padding: clamp(72px, 8vw, 108px) 0;
+      background: var(--bg-primary);
+    }
+    .h1-process-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+    .h1-process-track::before {
+      content: "";
+      position: absolute;
+      top: 28px;
+      inset-inline: 44px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border-light) 0%, var(--color-emerald) 50%, var(--border-light) 100%);
+      z-index: 0;
+    }
+    .h1-step-card {
+      position: relative;
+      z-index: 1;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+    }
+    .h1-step-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--color-emerald);
+      background: var(--bg-primary);
+      box-shadow: var(--shadow-md);
+    }
+    .h1-step-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--color-forest);
+      color: var(--color-lime);
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: var(--weight-extrabold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(23, 76, 60, 0.18);
+    }
+    .h1-step-title {
+      font-family: var(--font-display);
+      font-size: var(--text-base);
+      font-weight: var(--weight-bold);
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+    .h1-step-desc {
+      font-size: var(--text-xs);
+      line-height: 1.62;
+      color: var(--text-secondary);
+    }
+
+    /* ---- Band 6: Sculpted Editorial CTA Container ---- */
+    .h1-cta-wrap {
+      padding: clamp(56px, 7vw, 88px) 0;
+      background: var(--bg-secondary);
+    }
+    .h1-cta-box {
+      position: relative;
+      border-radius: 28px;
+      padding: clamp(32px, 5vw, 56px);
+      background: linear-gradient(135deg, #103528 0%, #174C3C 54%, #1F6B52 100%);
+      color: #FFFFFF;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(28px, 4vw, 56px);
+      box-shadow: 0 22px 54px rgba(16, 53, 40, 0.22);
+    }
+    .h1-cta-ring {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      inset-inline-end: -110px;
+      top: -150px;
+      pointer-events: none;
+    }
+    .h1-cta-copy {
+      max-width: 580px;
+      position: relative;
+      z-index: 1;
+    }
+    .h1-cta-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3vw, 2.45rem);
+      font-weight: var(--weight-extrabold);
+      line-height: 1.15;
+      color: #FFFFFF;
+      margin-bottom: var(--space-4);
+    }
+    .h1-cta-desc {
+      font-size: var(--text-base);
+      line-height: 1.68;
+      color: rgba(236, 245, 240, 0.86);
+    }
+    .h1-cta-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      min-width: 245px;
+      flex-shrink: 0;
+    }
+    .h1-cta-btn-lime {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 26px;
+      border-radius: var(--radius-md);
+      background: var(--color-lime);
+      color: #082018;
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: var(--weight-bold);
+      box-shadow: 0 10px 26px rgba(196, 217, 107, 0.28);
+      transition: transform var(--transition-fast), background var(--transition-fast);
+    }
+    .h1-cta-btn-lime:hover {
+      background: #D4E680;
+      transform: translateY(-2px);
+    }
+    .h1-cta-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 24px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: var(--weight-semibold);
+      transition: background var(--transition-fast), border-color var(--transition-fast);
+    }
+    .h1-cta-btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: var(--color-mint);
+    }
+
+    /* ---- Dark Mode Overrides ---- */
+    [data-theme="dark"] .h1-pillar__title { color: var(--color-mint); }
+    [data-theme="dark"] .h1-svc-card__icon {
+      background: #132C22;
+      border-color: rgba(140, 207, 178, 0.28);
+      color: var(--color-lime);
+    }
+    [data-theme="dark"] .h1-svc-card__tag .badge--sage {
+      background: rgba(9, 28, 21, 0.9);
+      color: #D2F2E4;
+      border-color: rgba(140, 207, 178, 0.34);
+    }
+    [data-theme="dark"] .h1-svc-card__link { color: var(--color-mint); }
+    [data-theme="dark"] .h1-why-card__num { color: var(--color-mint); }
+    [data-theme="dark"] .why-floating-card {
+      background: rgba(13, 30, 24, 0.92);
+      border-color: rgba(140, 207, 178, 0.22);
+    }
+    [data-theme="dark"] .h1-step-num {
+      background: rgba(38, 150, 111, 0.28);
+      border: 1px solid rgba(196, 217, 107, 0.42);
+      color: var(--color-lime);
+    }
+
+    /* ---- Responsive Breakpoints ---- */
+    @media (max-width: 1080px) {
+      .h1-about-grid,
       .why-grid { grid-template-columns: 1fr; }
-      .pillars-row { grid-template-columns: 1fr 1fr; }
+      .h1-services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .h1-process-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .h1-process-track::before { display: none; }
+      .h1-cta-box { flex-direction: column; align-items: flex-start; }
+      .h1-cta-actions { flex-direction: row; flex-wrap: wrap; min-width: 0; }
+    }
+    @media (max-width: 768px) {
+      .h1-head { flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+      .h1-about-inset { inset-inline-end: 10px; width: 124px; }
+      .h1-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
-      .h1-services-grid { grid-template-columns: 1fr; }
-      .why-features { grid-template-columns: 1fr; }
-      .pillars-row { grid-template-columns: 1fr 1fr; padding: var(--space-4); }
+      .h1-services-grid,
+      .why-features,
+      .h1-process-track { grid-template-columns: 1fr; }
+      .h1-about-badge { inset-inline-start: 14px; bottom: 34px; padding: 10px 14px; }
+      .h1-cta-actions { width: 100%; }
+      .h1-cta-actions a { width: 100%; }
     }
   </style>
 </head>
@@ -84,7 +613,7 @@
     </a>
 
     <ul class="nav-menu" role="list">
-      <li class="nav-item"><a href="index.html" class="nav-link active">Home</a></li>
+      <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
       <li class="nav-item"><a href="pages/home2.html" class="nav-link">Home 2</a></li>
       <li class="nav-item"><a href="pages/about.html" class="nav-link">About</a></li>
       <li class="nav-item"><a href="pages/services.html" class="nav-link">Services</a></li>
@@ -100,7 +629,10 @@
         </button>
         <button type="button" class="nav-toggle-btn" data-dir-toggle aria-label="Toggle RTL/LTR layout">RTL</button>
       </div>
-      <a href="pages/contact.html#visit" class="btn btn--primary btn--sm">Book Now</a>
+      <a href="pages/contact.html#visit" class="btn btn--primary btn--sm nav-book-btn">
+        Book Now
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
     </div>
 
     <button type="button" class="nav-hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -119,21 +651,109 @@
     </a>
     <button type="button" class="nav-drawer-close" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
   </div>
-  <div class="nav-drawer-body">
-    <a href="index.html" class="nav-drawer-link active">Home</a>
-    <a href="pages/home2.html" class="nav-drawer-link">Home 2</a>
-    <a href="pages/about.html" class="nav-drawer-link">About</a>
-    <a href="pages/services.html" class="nav-drawer-link">Services</a>
-    <a href="pages/blog.html" class="nav-drawer-link">Blog</a>
-    <a href="pages/pricing.html" class="nav-drawer-link">Pricing</a>
-    <a href="pages/contact.html" class="nav-drawer-link">Contact</a>
-  </div>
-  <div class="nav-drawer-footer">
-    <div style="display:flex;gap:12px;margin-bottom:8px">
-      <button type="button" class="nav-toggle-btn" data-theme-toggle style="width:auto;padding:8px 16px;border-radius:var(--radius-full);font-size:var(--text-xs)"><span data-theme-icon><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>&nbsp;Theme</button>
-      <button type="button" class="nav-toggle-btn" data-dir-toggle style="width:auto;padding:8px 16px;border-radius:var(--radius-full);font-size:var(--text-xs)">RTL</button>
+
+  <div class="nav-drawer-prefs">
+    <span class="nav-drawer-prefs__label">Preferences</span>
+    <div class="nav-drawer-prefs__btns">
+      <button type="button" class="nav-drawer-pref-btn" data-theme-toggle aria-label="Toggle dark/light theme">
+        <span data-theme-icon><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+        <span>Theme</span>
+      </button>
+      <button type="button" class="nav-drawer-pref-btn" data-dir-toggle aria-label="Toggle text direction">RTL</button>
     </div>
-    <a href="pages/contact.html#visit" class="btn btn--primary" style="width:100%;justify-content:center">Book Now</a>
+  </div>
+
+  <div class="nav-drawer-body">
+    <div>
+      <div class="nav-drawer-section-label">Directory</div>
+      <div class="nav-drawer-list">
+        <a href="index.html" class="nav-drawer-link">
+          <span class="nav-drawer-link__num">01</span>
+          <span class="nav-drawer-link__text">
+            <span class="nav-drawer-link__title">Home</span>
+            <span class="nav-drawer-link__sub">Commercial Facility Overview</span>
+          </span>
+          <svg class="nav-drawer-link__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a href="pages/home2.html" class="nav-drawer-link">
+          <span class="nav-drawer-link__num">02</span>
+          <span class="nav-drawer-link__text">
+            <span class="nav-drawer-link__title">Home 2</span>
+            <span class="nav-drawer-link__sub">Specialized Facility Solutions</span>
+          </span>
+          <svg class="nav-drawer-link__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a href="pages/about.html" class="nav-drawer-link">
+          <span class="nav-drawer-link__num">03</span>
+          <span class="nav-drawer-link__text">
+            <span class="nav-drawer-link__title">About</span>
+            <span class="nav-drawer-link__sub">Standards, Training & Approach</span>
+          </span>
+          <svg class="nav-drawer-link__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a href="pages/services.html" class="nav-drawer-link">
+          <span class="nav-drawer-link__num">04</span>
+          <span class="nav-drawer-link__text">
+            <span class="nav-drawer-link__title">Services</span>
+            <span class="nav-drawer-link__sub">6 Structured Cleaning Programs</span>
+          </span>
+          <svg class="nav-drawer-link__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a href="pages/blog.html" class="nav-drawer-link">
+          <span class="nav-drawer-link__num">05</span>
+          <span class="nav-drawer-link__text">
+            <span class="nav-drawer-link__title">Blog</span>
+            <span class="nav-drawer-link__sub">Facility Hygiene Insights</span>
+          </span>
+          <svg class="nav-drawer-link__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a href="pages/pricing.html" class="nav-drawer-link">
+          <span class="nav-drawer-link__num">06</span>
+          <span class="nav-drawer-link__text">
+            <span class="nav-drawer-link__title">Pricing</span>
+            <span class="nav-drawer-link__sub">Flexible Cleaning Packages</span>
+          </span>
+          <svg class="nav-drawer-link__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <a href="pages/contact.html" class="nav-drawer-link">
+          <span class="nav-drawer-link__num">07</span>
+          <span class="nav-drawer-link__text">
+            <span class="nav-drawer-link__title">Contact</span>
+            <span class="nav-drawer-link__sub">Site Visits & Custom Quotes</span>
+          </span>
+          <svg class="nav-drawer-link__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <div class="nav-drawer-section-label">Quick Service Scopes</div>
+      <div class="nav-drawer-scopes">
+        <a href="pages/service-details.html?service=office" class="nav-drawer-scope-chip"><span class="nav-drawer-scope-dot" aria-hidden="true"></span>Office Care</a>
+        <a href="pages/service-details.html?service=commercial" class="nav-drawer-scope-chip"><span class="nav-drawer-scope-dot" aria-hidden="true"></span>Commercial</a>
+        <a href="pages/service-details.html?service=industrial" class="nav-drawer-scope-chip"><span class="nav-drawer-scope-dot" aria-hidden="true"></span>Industrial</a>
+        <a href="pages/service-details.html?service=housekeeping" class="nav-drawer-scope-chip"><span class="nav-drawer-scope-dot" aria-hidden="true"></span>Housekeeping</a>
+        <a href="pages/service-details.html?service=deep-cleaning" class="nav-drawer-scope-chip"><span class="nav-drawer-scope-dot" aria-hidden="true"></span>Deep Cleaning</a>
+        <a href="pages/service-details.html?service=maintenance" class="nav-drawer-scope-chip"><span class="nav-drawer-scope-dot" aria-hidden="true"></span>Maintenance</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-drawer-footer">
+    <div class="nav-drawer-contact">
+      <div class="nav-drawer-contact__row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42C1.5 2.84 1.99 2.3 2.61 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L6.91 9.91a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <a href="tel:+914842000100">+91 484 200 0100</a>
+      </div>
+      <div class="nav-drawer-contact__row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <a href="mailto:contact@cleansphere.com">contact@cleansphere.com</a>
+      </div>
+    </div>
+    <div class="nav-drawer-cta-grid">
+      <a href="pages/contact.html#visit" class="nav-drawer-cta-primary">Book Site Visit</a>
+      <a href="pages/login.html" class="nav-drawer-cta-secondary">Client Sign In</a>
+    </div>
   </div>
 </nav>
 
@@ -203,24 +823,26 @@
 <!-- ══════════════════════════════════════
      SECTION 2: ABOUT CLEANSPHERE
 ══════════════════════════════════════ -->
-<section class="section bg-secondary" id="about-intro" aria-label="About CleanSphere">
+<section class="h1-about-wrap" id="about-intro" aria-label="About CleanSphere">
   <div class="container">
-    <div class="about-split">
-      <div class="about-image-frame reveal reveal--left">
-        <div class="about-image-main">
-          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1000&q=80"
-               alt="Spotless modern corporate corridor and lounge maintained by CleanSphere"
-               data-lightbox="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80"
-               loading="lazy" />
+    <div class="h1-about-grid">
+      <div class="h1-about-media reveal reveal--left">
+        <div class="h1-about-frame">
+          <div class="h1-about-main">
+            <img src="images/about-intro.jpg"
+                 alt="About CleanSphere – dependable, detail-focused facility care"
+                 data-lightbox="images/about-intro.jpg"
+                 loading="lazy" />
+          </div>
         </div>
-        <div class="about-image-secondary">
+        <div class="h1-about-inset">
           <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=400&q=80"
                alt="Hygienic protective glove preparation"
                loading="lazy" />
         </div>
-        <div class="about-image-badge">
-          <span class="about-image-badge-num">CleanSphere</span>
-          <span class="about-image-badge-text">Reliable Facility Standards</span>
+        <div class="h1-about-badge">
+          <span class="h1-about-badge__title">CleanSphere</span>
+          <span class="h1-about-badge__sub">Reliable Facility Standards</span>
         </div>
       </div>
 
@@ -232,26 +854,26 @@
         <p style="margin-bottom:var(--space-5)">
           CleanSphere is a commercial cleaning and facility maintenance provider focused on keeping offices, commercial properties, and industrial sites clean, hygienic, and consistently maintained.
         </p>
-        <p style="margin-bottom:var(--space-8)">
+        <p>
           Our customer-focused approach pairs structured checklists with trained personnel and tailored cleaning plans. Rather than applying a generic routine, we listen to your operational needs, pay close attention to every detail, and coordinate schedules around your business hours.
         </p>
 
-        <div class="pillars-row">
-          <div class="stat-block">
-            <span class="stat-number">Reliable</span>
-            <span class="stat-label">Scheduled Service</span>
+        <div class="h1-pillars">
+          <div class="h1-pillar">
+            <div class="h1-pillar__title">Reliable</div>
+            <div class="h1-pillar__label">Scheduled Service</div>
           </div>
-          <div class="stat-block">
-            <span class="stat-number">Thorough</span>
-            <span class="stat-label">Attention to Detail</span>
+          <div class="h1-pillar">
+            <div class="h1-pillar__title">Thorough</div>
+            <div class="h1-pillar__label">Attention to Detail</div>
           </div>
-          <div class="stat-block">
-            <span class="stat-number">Flexible</span>
-            <span class="stat-label">Tailored Plans</span>
+          <div class="h1-pillar">
+            <div class="h1-pillar__title">Flexible</div>
+            <div class="h1-pillar__label">Tailored Plans</div>
           </div>
-          <div class="stat-block">
-            <span class="stat-number">Trained</span>
-            <span class="stat-label">Cleaning Teams</span>
+          <div class="h1-pillar">
+            <div class="h1-pillar__title">Trained</div>
+            <div class="h1-pillar__label">Cleaning Teams</div>
           </div>
         </div>
 
@@ -269,128 +891,129 @@
 <!-- ══════════════════════════════════════
      SECTION 3: OUR CORE CLEANING SERVICES
 ══════════════════════════════════════ -->
-<section class="section" id="services" aria-label="Our Core Cleaning Services">
+<section class="h1-services-wrap" id="services" aria-label="Our Core Cleaning Services">
   <div class="container">
-    <div style="text-align:center;max-width:640px;margin-inline:auto;margin-bottom:clamp(40px,5vw,64px)">
-      <span class="section-label section-label--center reveal">Core Capabilities</span>
-      <h2 class="heading-lg reveal reveal--delay-1">Our Core Cleaning Services</h2>
-      <p class="reveal reveal--delay-2">Complete cleaning and maintenance solutions designed for modern workplaces, commercial venues, and operational facilities.</p>
+    <div class="h1-head reveal">
+      <div class="h1-head__left">
+        <span class="section-label">Core Capabilities</span>
+        <h2 class="heading-lg">Our Core Cleaning Services</h2>
+      </div>
+      <div class="h1-head__right">
+        <p class="h1-head__desc">Complete cleaning and maintenance solutions designed for modern workplaces, commercial venues, and operational facilities.</p>
+        <a href="pages/services.html" class="btn btn--secondary btn--sm">View Full Catalogue</a>
+      </div>
     </div>
 
     <div class="h1-services-grid">
-      <article class="service-card reveal">
-        <div class="service-card__image">
+      <article class="h1-svc-card reveal">
+        <div class="h1-svc-card__media">
+          <span class="h1-svc-card__num">01</span>
           <img src="images/service-office.jpg" alt="Office Cleaning" loading="lazy" />
-          <div class="service-card__overlay"></div>
-          <div class="service-card__badge"><span class="badge badge--sage">Workplace Care</span></div>
+          <div class="h1-svc-card__tag"><span class="badge badge--sage">Workplace Care</span></div>
         </div>
-        <div class="service-card__body">
-          <div class="service-card__icon">
+        <div class="h1-svc-card__body">
+          <div class="h1-svc-card__icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
           </div>
-          <h3 class="service-card__title">Office Cleaning</h3>
-          <p class="service-card__desc">Daily or scheduled cleaning for workstations, meeting rooms, receptions, washrooms, and staff pantries.</p>
-          <a href="pages/service-details.html?service=office" class="service-card__link">
+          <h3 class="h1-svc-card__title">Office Cleaning</h3>
+          <p class="h1-svc-card__desc">Daily or scheduled cleaning for workstations, meeting rooms, receptions, washrooms, and staff pantries.</p>
+          <a href="pages/service-details.html?service=office" class="h1-svc-card__link">
             View Service Details
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
         </div>
       </article>
 
-      <article class="service-card reveal reveal--delay-1">
-        <div class="service-card__image">
+      <article class="h1-svc-card reveal reveal--delay-1">
+        <div class="h1-svc-card__media">
+          <span class="h1-svc-card__num">02</span>
           <img src="images/service-commercial.jpg" alt="Commercial Cleaning" loading="lazy" />
-          <div class="service-card__overlay"></div>
         </div>
-        <div class="service-card__body">
-          <div class="service-card__icon">
+        <div class="h1-svc-card__body">
+          <div class="h1-svc-card__icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
           </div>
-          <h3 class="service-card__title">Commercial Cleaning</h3>
-          <p class="service-card__desc">Presentation-ready upkeep for retail stores, showrooms, lobbies, dining spaces, and commercial buildings.</p>
-          <a href="pages/service-details.html?service=commercial" class="service-card__link">
+          <h3 class="h1-svc-card__title">Commercial Cleaning</h3>
+          <p class="h1-svc-card__desc">Presentation-ready upkeep for retail stores, showrooms, lobbies, dining spaces, and commercial buildings.</p>
+          <a href="pages/service-details.html?service=commercial" class="h1-svc-card__link">
             View Service Details
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
         </div>
       </article>
 
-      <article class="service-card reveal reveal--delay-2">
-        <div class="service-card__image">
+      <article class="h1-svc-card reveal reveal--delay-2">
+        <div class="h1-svc-card__media">
+          <span class="h1-svc-card__num">03</span>
           <img src="images/service-industrial.jpg" alt="Industrial Cleaning" loading="lazy" />
-          <div class="service-card__overlay"></div>
         </div>
-        <div class="service-card__body">
-          <div class="service-card__icon">
+        <div class="h1-svc-card__body">
+          <div class="h1-svc-card__icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
           </div>
-          <h3 class="service-card__title">Industrial Cleaning</h3>
-          <p class="service-card__desc">Site-assessed cleaning support for warehouses, factories, production aisles, and equipment surroundings.</p>
-          <a href="pages/service-details.html?service=industrial" class="service-card__link">
+          <h3 class="h1-svc-card__title">Industrial Cleaning</h3>
+          <p class="h1-svc-card__desc">Site-assessed cleaning support for warehouses, factories, production aisles, and equipment surroundings.</p>
+          <a href="pages/service-details.html?service=industrial" class="h1-svc-card__link">
             View Service Details
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
         </div>
       </article>
 
-      <article class="service-card reveal reveal--delay-3">
-        <div class="service-card__image">
+      <article class="h1-svc-card reveal reveal--delay-3">
+        <div class="h1-svc-card__media">
+          <span class="h1-svc-card__num">04</span>
           <img src="images/service-housekeeping.jpg" alt="Housekeeping Services" loading="lazy" />
-          <div class="service-card__overlay"></div>
         </div>
-        <div class="service-card__body">
-          <div class="service-card__icon">
+        <div class="h1-svc-card__body">
+          <div class="h1-svc-card__icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
           </div>
-          <h3 class="service-card__title">Housekeeping Services</h3>
-          <p class="service-card__desc">Dedicated washroom upkeep, common area maintenance, and daytime hygiene support for busy facilities.</p>
-          <a href="pages/service-details.html?service=housekeeping" class="service-card__link">
+          <h3 class="h1-svc-card__title">Housekeeping Services</h3>
+          <p class="h1-svc-card__desc">Dedicated washroom upkeep, common area maintenance, and daytime hygiene support for busy facilities.</p>
+          <a href="pages/service-details.html?service=housekeeping" class="h1-svc-card__link">
             View Service Details
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
         </div>
       </article>
 
-      <article class="service-card reveal reveal--delay-4">
-        <div class="service-card__image">
+      <article class="h1-svc-card reveal reveal--delay-4">
+        <div class="h1-svc-card__media">
+          <span class="h1-svc-card__num">05</span>
           <img src="images/service-deep-cleaning.jpg" alt="Deep Cleaning" loading="lazy" />
-          <div class="service-card__overlay"></div>
-          <div class="service-card__badge"><span class="badge badge--lime">Detailed Care</span></div>
+          <div class="h1-svc-card__tag"><span class="badge badge--lime">Detailed Care</span></div>
         </div>
-        <div class="service-card__body">
-          <div class="service-card__icon">
+        <div class="h1-svc-card__body">
+          <div class="h1-svc-card__icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </div>
-          <h3 class="service-card__title">Deep Cleaning</h3>
-          <p class="service-card__desc">Top-to-bottom intensive cleaning covering hard-to-reach ledges, glass partitions, fixtures, and flooring.</p>
-          <a href="pages/service-details.html?service=deep-cleaning" class="service-card__link">
+          <h3 class="h1-svc-card__title">Deep Cleaning</h3>
+          <p class="h1-svc-card__desc">Top-to-bottom intensive cleaning covering hard-to-reach ledges, glass partitions, fixtures, and flooring.</p>
+          <a href="pages/service-details.html?service=deep-cleaning" class="h1-svc-card__link">
             View Service Details
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
         </div>
       </article>
 
-      <article class="service-card reveal reveal--delay-5">
-        <div class="service-card__image">
+      <article class="h1-svc-card reveal reveal--delay-5">
+        <div class="h1-svc-card__media">
+          <span class="h1-svc-card__num">06</span>
           <img src="images/service-maintenance.jpg" alt="Customized Facility Maintenance" loading="lazy" />
-          <div class="service-card__overlay"></div>
         </div>
-        <div class="service-card__body">
-          <div class="service-card__icon">
+        <div class="h1-svc-card__body">
+          <div class="h1-svc-card__icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
           </div>
-          <h3 class="service-card__title">Customized Facility Maintenance</h3>
-          <p class="service-card__desc">Flexible programs blending daily, weekly, monthly, and deep cleaning schedules around your facility.</p>
-          <a href="pages/service-details.html?service=maintenance" class="service-card__link">
+          <h3 class="h1-svc-card__title">Customized Facility Maintenance</h3>
+          <p class="h1-svc-card__desc">Flexible programs blending daily, weekly, monthly, and deep cleaning schedules around your facility.</p>
+          <a href="pages/service-details.html?service=maintenance" class="h1-svc-card__link">
             View Service Details
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
         </div>
       </article>
-    </div>
-
-    <div style="text-align:center;margin-top:var(--space-10)">
-      <a href="pages/services.html" class="btn btn--secondary btn--lg">View Full Services Catalogue</a>
     </div>
   </div>
 </section>
@@ -398,24 +1021,25 @@
 <!-- ══════════════════════════════════════
      SECTION 4: WHY CHOOSE CLEANSPHERE
 ══════════════════════════════════════ -->
-<section class="section bg-secondary" id="why-us" aria-label="Why Choose CleanSphere">
+<section class="h1-why-wrap" id="why-us" aria-label="Why Choose CleanSphere">
   <div class="container">
     <div class="why-grid">
       <div class="reveal reveal--left" style="position:relative">
-        <div style="border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-xl);aspect-ratio:4/5">
-          <img src="images/why-choosesphere.jpg"
-               alt="Why Choose CleanSphere – reliability, precision and trust"
-               style="width:100%;height:100%;object-fit:cover"
-               loading="lazy" />
-        </div>
-        <div class="why-floating-card">
-          <div style="display:flex;align-items:center;gap:var(--space-3)">
-            <div style="width:40px;height:40px;background:var(--color-sage);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-emerald)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <div>
-              <div style="font-family:var(--font-display);font-weight:700;color:var(--text-primary);font-size:var(--text-sm)">Consistent Quality</div>
-              <div style="font-size:var(--text-xs);color:var(--text-muted)">Reviewed after service</div>
+        <div class="h1-why-media">
+          <div class="h1-why-photo">
+            <img src="images/why-choosesphere.jpg"
+                 alt="Why Choose CleanSphere – reliability, precision and trust"
+                 loading="lazy" />
+          </div>
+          <div class="why-floating-card">
+            <div style="display:flex;align-items:center;gap:var(--space-3)">
+              <div style="width:40px;height:40px;background:var(--color-sage);border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-forest)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <div style="font-family:var(--font-display);font-weight:700;color:var(--text-primary);font-size:var(--text-sm)">Consistent Quality</div>
+                <div style="font-size:var(--text-xs);color:var(--text-muted)">Reviewed after service</div>
+              </div>
             </div>
           </div>
         </div>
@@ -423,13 +1047,16 @@
 
       <div class="reveal reveal--right">
         <span class="section-label">Why Choose CleanSphere</span>
-        <h2 class="heading-lg" style="margin-bottom:var(--space-5)">Built Around Reliability, Precision &amp; Trust</h2>
+        <h2 class="heading-lg" style="margin-bottom:var(--space-4)">Built Around Reliability, Precision &amp; Trust</h2>
         <p style="margin-bottom:var(--space-8)">Businesses rely on CleanSphere because we align every service plan with your facility's actual workflow and maintain clear accountability from assessment onward.</p>
 
         <div class="why-features">
-          <div class="feature-card reveal">
-            <div class="feature-icon-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <div class="h1-why-card reveal">
+            <div class="h1-why-card__top">
+              <div class="feature-icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <span class="h1-why-card__num">01</span>
             </div>
             <div>
               <h3 class="feature-title">Professional Cleaning Approach</h3>
@@ -437,9 +1064,12 @@
             </div>
           </div>
 
-          <div class="feature-card reveal reveal--delay-1">
-            <div class="feature-icon-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          <div class="h1-why-card reveal reveal--delay-1">
+            <div class="h1-why-card__top">
+              <div class="feature-icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              </div>
+              <span class="h1-why-card__num">02</span>
             </div>
             <div>
               <h3 class="feature-title">Customized Service Plans</h3>
@@ -447,9 +1077,12 @@
             </div>
           </div>
 
-          <div class="feature-card reveal reveal--delay-2">
-            <div class="feature-icon-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <div class="h1-why-card reveal reveal--delay-2">
+            <div class="h1-why-card__top">
+              <div class="feature-icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <span class="h1-why-card__num">03</span>
             </div>
             <div>
               <h3 class="feature-title">Consistent Cleaning Schedules</h3>
@@ -457,9 +1090,12 @@
             </div>
           </div>
 
-          <div class="feature-card reveal reveal--delay-3">
-            <div class="feature-icon-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <div class="h1-why-card reveal reveal--delay-3">
+            <div class="h1-why-card__top">
+              <div class="feature-icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </div>
+              <span class="h1-why-card__num">04</span>
             </div>
             <div>
               <h3 class="feature-title">Attention to Detail</h3>
@@ -467,9 +1103,12 @@
             </div>
           </div>
 
-          <div class="feature-card reveal reveal--delay-4">
-            <div class="feature-icon-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+          <div class="h1-why-card reveal reveal--delay-4">
+            <div class="h1-why-card__top">
+              <div class="feature-icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+              </div>
+              <span class="h1-why-card__num">05</span>
             </div>
             <div>
               <h3 class="feature-title">Flexible Service Requirements</h3>
@@ -477,9 +1116,12 @@
             </div>
           </div>
 
-          <div class="feature-card reveal reveal--delay-5">
-            <div class="feature-icon-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <div class="h1-why-card reveal reveal--delay-5">
+            <div class="h1-why-card__top">
+              <div class="feature-icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <span class="h1-why-card__num">06</span>
             </div>
             <div>
               <h3 class="feature-title">Reliable Communication</h3>
@@ -495,53 +1137,47 @@
 <!-- ══════════════════════════════════════
      SECTION 5: OUR CLEANING PROCESS
 ══════════════════════════════════════ -->
-<section class="section" id="process" aria-label="Our Cleaning Process">
+<section class="h1-process-wrap" id="process" aria-label="Our Cleaning Process">
   <div class="container">
-    <div style="text-align:center;max-width:620px;margin-inline:auto;margin-bottom:clamp(40px,5vw,68px)">
-      <span class="section-label section-label--center reveal">How We Work</span>
-      <h2 class="heading-lg reveal reveal--delay-1">Our Cleaning Process</h2>
-      <p class="reveal reveal--delay-2">Five clear steps from understanding your facility to consistent service delivery and review.</p>
+    <div class="h1-head reveal">
+      <div class="h1-head__left">
+        <span class="section-label">How We Work</span>
+        <h2 class="heading-lg">Our Cleaning Process</h2>
+      </div>
+      <div class="h1-head__right">
+        <p class="h1-head__desc">Five clear steps from understanding your facility to consistent service delivery and review.</p>
+      </div>
     </div>
 
-    <div class="process-steps">
-      <div class="process-step reveal">
-        <div class="process-step-num">01</div>
-        <div>
-          <h3 class="process-step-title">Understand Facility Requirements</h3>
-          <p class="process-step-desc">We discuss your space type, size, operating hours, and priority cleaning areas.</p>
-        </div>
+    <div class="h1-process-track">
+      <div class="h1-step-card reveal">
+        <div class="h1-step-num">01</div>
+        <h3 class="h1-step-title">Understand Facility Requirements</h3>
+        <p class="h1-step-desc">We discuss your space type, size, operating hours, and priority cleaning areas.</p>
       </div>
 
-      <div class="process-step reveal reveal--delay-1">
-        <div class="process-step-num">02</div>
-        <div>
-          <h3 class="process-step-title">Arrange Site Assessment</h3>
-          <p class="process-step-desc">Our team walks through your facility to evaluate surfaces, access, and specific conditions.</p>
-        </div>
+      <div class="h1-step-card reveal reveal--delay-1">
+        <div class="h1-step-num">02</div>
+        <h3 class="h1-step-title">Arrange Site Assessment</h3>
+        <p class="h1-step-desc">Our team walks through your facility to evaluate surfaces, access, and specific conditions.</p>
       </div>
 
-      <div class="process-step reveal reveal--delay-2">
-        <div class="process-step-num">03</div>
-        <div>
-          <h3 class="process-step-title">Recommend a Cleaning Plan</h3>
-          <p class="process-step-desc">We propose a tailored cleaning scope, schedule, and service configuration for your premises.</p>
-        </div>
+      <div class="h1-step-card reveal reveal--delay-2">
+        <div class="h1-step-num">03</div>
+        <h3 class="h1-step-title">Recommend a Cleaning Plan</h3>
+        <p class="h1-step-desc">We propose a tailored cleaning scope, schedule, and service configuration for your premises.</p>
       </div>
 
-      <div class="process-step reveal reveal--delay-3">
-        <div class="process-step-num">04</div>
-        <div>
-          <h3 class="process-step-title">Schedule Cleaning Services</h3>
-          <p class="process-step-desc">Assigned cleaning teams begin on the agreed timetable without disrupting operations.</p>
-        </div>
+      <div class="h1-step-card reveal reveal--delay-3">
+        <div class="h1-step-num">04</div>
+        <h3 class="h1-step-title">Schedule Cleaning Services</h3>
+        <p class="h1-step-desc">Assigned cleaning teams begin on the agreed timetable without disrupting operations.</p>
       </div>
 
-      <div class="process-step reveal reveal--delay-4">
-        <div class="process-step-num">05</div>
-        <div>
-          <h3 class="process-step-title">Deliver &amp; Review Service</h3>
-          <p class="process-step-desc">Consistent cleaning execution paired with regular check-ins and quality reviews.</p>
-        </div>
+      <div class="h1-step-card reveal reveal--delay-4">
+        <div class="h1-step-num">05</div>
+        <h3 class="h1-step-title">Deliver &amp; Review Service</h3>
+        <p class="h1-step-desc">Consistent cleaning execution paired with regular check-ins and quality reviews.</p>
       </div>
     </div>
   </div>
@@ -550,22 +1186,23 @@
 <!-- ══════════════════════════════════════
      SECTION 6: FINAL CTA
 ══════════════════════════════════════ -->
-<section class="section cta-section" aria-label="Request a Quote">
+<section class="h1-cta-wrap" aria-label="Request a Quote">
   <div class="container">
-    <div class="cta-inner">
-      <span class="section-label section-label--center section-label--light" style="margin-bottom:var(--space-5)">
-        Get Started
-      </span>
-      <h2 class="cta-title reveal">Let's Create a Cleaner, Better-Managed Space.</h2>
-      <p class="cta-desc reveal reveal--delay-1">
-        Share your facility details to request a tailored cleaning quotation or arrange an on-site walkthrough with our team.
-      </p>
-      <div class="cta-buttons reveal reveal--delay-2">
-        <a href="pages/contact.html#quote" class="btn btn--primary btn--lg">
+    <div class="h1-cta-box reveal">
+      <div class="h1-cta-ring" aria-hidden="true"></div>
+      <div class="h1-cta-copy">
+        <span class="section-label section-label--light" style="margin-bottom:var(--space-4)">Get Started</span>
+        <h2 class="h1-cta-title">Let's Create a Cleaner, Better-Managed Space.</h2>
+        <p class="h1-cta-desc">
+          Share your facility details to request a tailored cleaning quotation or arrange an on-site walkthrough with our team.
+        </p>
+      </div>
+      <div class="h1-cta-actions">
+        <a href="pages/contact.html#quote" class="h1-cta-btn-lime">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
           Request a Quote
         </a>
-        <a href="pages/contact.html#visit" class="btn btn--ghost btn--lg">
+        <a href="pages/contact.html#visit" class="h1-cta-btn-ghost">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           Schedule a Site Visit
         </a>
@@ -583,12 +1220,13 @@
     <div class="footer-newsletter">
       <div class="footer-newsletter-inner">
         <div>
+          <div class="footer-newsletter-eyebrow">CleanSphere Insights</div>
           <div class="footer-newsletter-title">Stay Updated with CleanSphere Insights</div>
           <div class="footer-newsletter-desc">Practical guidance on workplace hygiene, cleaning schedules, and facility upkeep.</div>
         </div>
         <form class="footer-newsletter-form" aria-label="Newsletter subscription">
           <input type="email" class="footer-newsletter-input" placeholder="Your business email address" aria-label="Email address" />
-          <button type="submit" class="btn btn--primary">Subscribe</button>
+          <button type="submit" class="footer-newsletter-btn">Subscribe</button>
         </form>
       </div>
     </div>
@@ -603,6 +1241,10 @@
           </div>
         </a>
         <p class="footer-desc">Commercial cleaning and facility maintenance tailored to workplaces, retail venues, hospitality properties, and industrial premises.</p>
+        <div class="footer-region-pill">
+          <span class="footer-region-dot" aria-hidden="true"></span>
+          <span>Kochi, Kerala &middot; Commercial &amp; Industrial Care</span>
+        </div>
         <div class="footer-social">
           <button type="button" class="social-btn" aria-label="LinkedIn" data-info-modal data-info-title="LinkedIn Profile Placeholder" data-info-body="Connect your organization's official LinkedIn profile URL here when deploying CleanSphere."><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></button>
           <button type="button" class="social-btn" aria-label="Instagram" data-info-modal data-info-title="Instagram Profile Placeholder" data-info-body="Connect your organization's official Instagram profile URL here when deploying CleanSphere."><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></button>
@@ -650,31 +1292,33 @@
 
       <div>
         <div class="footer-col-title">Contact Info</div>
-        <div class="footer-contact-item">
-          <div class="footer-contact-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div class="footer-contact-list">
+          <div class="footer-contact-item">
+            <div class="footer-contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="footer-contact-label">Office Address</div>
+              <div class="footer-contact-value">Kochi<br>Kerala, India</div>
+            </div>
           </div>
-          <div>
-            <div class="footer-contact-label">Office Address</div>
-            <div class="footer-contact-value">Kochi<br>Kerala, India</div>
+          <div class="footer-contact-item">
+            <div class="footer-contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42C1.5 2.84 1.99 2.3 2.61 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L6.91 9.91a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="footer-contact-label">Phone</div>
+              <div class="footer-contact-value"><a href="tel:+914842000100">+91 484 200 0100</a></div>
+            </div>
           </div>
-        </div>
-        <div class="footer-contact-item">
-          <div class="footer-contact-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42C1.5 2.84 1.99 2.3 2.61 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L6.91 9.91a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          </div>
-          <div>
-            <div class="footer-contact-label">Phone</div>
-            <div class="footer-contact-value">+91 484 200 0100</div>
-          </div>
-        </div>
-        <div class="footer-contact-item">
-          <div class="footer-contact-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          </div>
-          <div>
-            <div class="footer-contact-label">Email</div>
-            <div class="footer-contact-value">contact@cleansphere.com</div>
+          <div class="footer-contact-item">
+            <div class="footer-contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div class="footer-contact-label">Email</div>
+              <div class="footer-contact-value"><a href="mailto:contact@cleansphere.com">contact@cleansphere.com</a></div>
+            </div>
           </div>
         </div>
       </div>
