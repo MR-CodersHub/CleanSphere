@@ -96,40 +96,11 @@
       z-index: 3;
     }
 
-    .mt-top-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .mt-top-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(110, 231, 183, 0.22);
-      font-family: var(--font-display);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: #a7f3d0;
-      white-space: nowrap;
-    }
-
-    .mt-top-status__dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--color-lime);
-      box-shadow: 0 0 8px rgba(163, 230, 53, 0.85);
-    }
-
     .mt-top-toggles {
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .maint-grid {
@@ -576,9 +547,9 @@
       margin: 0;
     }
 
-    /* ── Band 3: Direct Support Canopy Card & Slim Footer Bar ── */
+    /* ── Band 3: Direct Support Canopy Card (Zero Footer) ── */
     .mt-band--white {
-      padding: clamp(54px, 6vw, 84px) 0 clamp(36px, 4.5vw, 56px);
+      padding: clamp(56px, 6.5vw, 88px) 0 clamp(68px, 7.5vw, 96px);
       background: var(--mt-surface);
     }
 
@@ -742,34 +713,6 @@
       transform: translateY(-2px);
     }
 
-    .mt-mini-foot {
-      margin-top: clamp(28px, 4vw, 44px);
-      padding-top: var(--space-5);
-      border-top: 1px solid var(--mt-border-soft);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      font-size: 0.82rem;
-      color: var(--mt-ink-muted);
-    }
-
-    .mt-mini-foot__links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
-
-    .mt-mini-foot__links a {
-      color: #059669;
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    [data-theme="dark"] .mt-mini-foot__links a { color: #6ee7b7; }
-    .mt-mini-foot__links a:hover { text-decoration: underline; }
-
     /* ── Responsive Breakpoints ── */
     @media (max-width: 980px) {
       .maint-hero { min-height: auto; }
@@ -782,7 +725,6 @@
     }
 
     @media (max-width: 640px) {
-      .mt-top-status { display: none; }
       .cd-grid { grid-template-columns: repeat(2, 1fr); }
       .notify-form { flex-direction: column; }
       .notify-form .btn { width: 100%; }
@@ -810,12 +752,9 @@
       </div>
     </a>
 
-    <div class="mt-top-right">
-      <div class="mt-top-status"><span class="mt-top-status__dot" aria-hidden="true"></span>Field Teams Active</div>
-      <div class="mt-top-toggles">
-        <button type="button" class="nav-toggle-btn" data-theme-toggle aria-label="Toggle theme"><span data-theme-icon><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button>
-        <button type="button" class="nav-toggle-btn" data-dir-toggle aria-label="Toggle RTL/LTR">RTL</button>
-      </div>
+    <div class="mt-top-toggles">
+      <button type="button" class="nav-toggle-btn" data-theme-toggle aria-label="Toggle theme"><span data-theme-icon><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button>
+      <button type="button" class="nav-toggle-btn" data-dir-toggle aria-label="Toggle RTL/LTR">RTL</button>
     </div>
   </div>
 
@@ -945,17 +884,6 @@
       <div class="mt-cta-actions">
         <a href="tel:+914842000100" class="mt-cta-btn-lime">Call Coordination Desk <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
         <a href="contact.html" class="mt-cta-btn-ghost">Open Contact Page</a>
-      </div>
-    </div>
-
-    <div class="mt-mini-foot">
-      <span>&copy; 2026 CleanSphere. All rights reserved.</span>
-      <div class="mt-mini-foot__links">
-        <a href="../index.html">Home</a>
-        <a href="services.html">Services</a>
-        <a href="sitemap.html">Sitemap</a>
-        <a href="terms.html">Terms of Service</a>
-        <a href="privacy.html">Privacy Policy</a>
       </div>
     </div>
   </div>
