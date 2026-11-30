@@ -39,8 +39,8 @@
   position: relative;
   z-index: 2;
   width: 100%;
-  padding-top: calc(var(--nav-height) + 48px);
-  padding-bottom: 80px;
+  padding-top: calc(var(--nav-height) + clamp(16px, 2.8vw, 48px));
+  padding-bottom: clamp(44px, 6vw, 80px);
 }
 
 /* Hero right-side blended image panel */
@@ -1327,7 +1327,8 @@
   .hero--home2 {
     flex-direction: column;
     align-items: stretch;
-    justify-content: center;
+    justify-content: flex-start;
+    min-height: auto;
   }
 
   .hero--home1 .hero-content,

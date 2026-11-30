@@ -768,8 +768,8 @@ select.form-control {
   position: relative;
   overflow: hidden;
   background: var(--color-forest);
-  padding-top: calc(var(--nav-height) + clamp(48px, 6vw, 88px));
-  padding-bottom: clamp(56px, 7vw, 96px);
+  padding-top: calc(var(--nav-height) + clamp(18px, 4vw, 88px));
+  padding-bottom: clamp(44px, 6vw, 96px);
 }
 
 .page-hero::before {

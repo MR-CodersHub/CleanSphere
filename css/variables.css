@@ -112,7 +112,7 @@
   /* ── Layout ── */
   --container-max: 1320px;
   --container-pad: clamp(16px, 4vw, 64px);
-  --nav-height:    80px;
+  --nav-height:    clamp(64px, 5.5vw, 80px);
 
   /* ── Z-Index ── */
   --z-below:    -1;

@@ -7,7 +7,7 @@
   top: 0;
   left: 0;
   right: 0;
-  height: clamp(64px, 5.5vw, var(--nav-height));
+  height: var(--nav-height);
   z-index: var(--z-sticky);
   transition:
     background-color var(--transition-normal),
