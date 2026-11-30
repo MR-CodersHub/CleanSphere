@@ -74,7 +74,7 @@
 
 .footer-newsletter-title {
   font-family: var(--font-display);
-  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  font-size: clamp(1.08rem, 2vw, 1.45rem);
   font-weight: var(--weight-bold);
   color: #FFFFFF;
   margin-bottom: 6px;
@@ -91,8 +91,8 @@
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
-  min-width: 410px;
-  padding: 6px;
+  min-width: clamp(300px, 34vw, 440px);
+  padding: clamp(4px, 0.6vw, 6px);
   border-radius: var(--radius-full);
   background: rgba(5, 19, 14, 0.55);
   border: 1px solid rgba(140, 207, 178, 0.22);
@@ -100,7 +100,7 @@
 
 .footer-newsletter-input {
   flex: 1;
-  padding: 11px 16px;
+  padding: clamp(9px, 1vw, 11px) clamp(12px, 1.5vw, 16px);
   background: transparent;
   border: none;
   border-radius: var(--radius-full);
@@ -120,12 +120,13 @@
 }
 
 .footer-newsletter-btn {
-  padding: 11px 22px;
+  padding: clamp(9px, 1vw, 11px) clamp(16px, 2vw, 24px);
+  min-height: clamp(38px, 4vw, 42px);
   border-radius: var(--radius-full);
   background: var(--color-lime);
   color: #082018;
   font-family: var(--font-display);
-  font-size: var(--text-xs);
+  font-size: clamp(0.74rem, 0.7rem + 0.1vw, var(--text-xs));
   font-weight: var(--weight-bold);
   letter-spacing: 0.02em;
   cursor: pointer;
