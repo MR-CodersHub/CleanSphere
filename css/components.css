@@ -45,6 +45,67 @@
   padding-bottom: 80px;
 }
 
+/* Hero right-side blended image panel */
+.hero-side-image {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 47%;
+  z-index: 1;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 20%, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 20%, #000 100%);
+}
+
+[dir="rtl"] .hero-side-image {
+  right: auto;
+  left: 0;
+  -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 20%, #000 100%);
+  mask-image: linear-gradient(to left, transparent 0%, #000 20%, #000 100%);
+}
+
+.hero-side-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(13, 45, 35, 0.72) 0%,
+    rgba(13, 45, 35, 0.24) 16%,
+    transparent 34%
+  );
+  pointer-events: none;
+}
+
+.hero--home1 .hero-content > .container > div,
+.hero--home2 .hero-content > .container > div,
+.page-hero--split > .container > div {
+  max-width: min(620px, 52%);
+}
+
+.hero--home1 .hero-title {
+  font-size: clamp(2.2rem, 3.8vw, 3.55rem);
+  line-height: 1.08;
+}
+
+.hero--home1 .hero-subtitle {
+  margin-bottom: var(--space-7);
+}
+
+.hero--home1 .hero-badges {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+}
+
+.hero-side-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
 .hero-eyebrow {
   display: inline-flex;
   align-items: center;
@@ -939,10 +1000,18 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: var(--bg-primary);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(236, 246, 240, 0.84) 100%),
+    url('../images/404-bg.jpg') center / cover no-repeat;
   position: relative;
   overflow: hidden;
   padding-block: var(--space-16);
+}
+
+[data-theme="dark"] .error-page {
+  background:
+    linear-gradient(135deg, rgba(10, 30, 24, 0.93) 0%, rgba(16, 48, 38, 0.88) 100%),
+    url('../images/404-bg.jpg') center / cover no-repeat;
 }
 
 .error-404-num {
@@ -1095,6 +1164,62 @@
   .industry-grid { grid-template-columns: repeat(2, 1fr); }
   .about-image-secondary { right: 12px; }
   [dir="rtl"] .about-image-secondary { left: 12px; }
+  .hero--home1,
+  .hero--home2 {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+  }
+  .hero--home1 .hero-content,
+  .hero--home2 .hero-content { order: 1; padding-bottom: 28px; }
+  .hero--home1 .hero-side-image,
+  .hero--home2 .hero-side-image {
+    order: 2;
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    bottom: auto;
+    width: calc(100% - 2 * var(--container-pad));
+    max-width: 780px;
+    height: clamp(240px, 46vw, 360px);
+    margin: 0 auto 56px;
+    border-radius: var(--radius-xl);
+    border: 1px solid rgba(140, 207, 178, 0.28);
+    box-shadow: var(--shadow-xl);
+    z-index: 2;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .hero--home1 .hero-content > .container > div,
+  .hero--home2 .hero-content > .container > div { max-width: 780px; }
+  .page-hero--split {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: var(--space-8);
+    padding-bottom: 56px;
+  }
+  .page-hero--split > .container { order: 1; }
+  .page-hero--split > .container > div { max-width: 780px; }
+  .page-hero--split .hero-side-image {
+    order: 2;
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    bottom: auto;
+    width: calc(100% - 2 * var(--container-pad));
+    max-width: 780px;
+    height: clamp(220px, 44vw, 340px);
+    margin: 0 auto;
+    border-radius: var(--radius-xl);
+    border: 1px solid rgba(140, 207, 178, 0.28);
+    box-shadow: var(--shadow-xl);
+    z-index: 2;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
 }
 
 @media (max-width: 900px) {
@@ -1120,5 +1245,6 @@
   .process-steps--6 { grid-template-columns: 1fr; }
   .industry-grid { grid-template-columns: 1fr 1fr; }
   .hero-badges { flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+  .hero-eyebrow { padding: 7px 14px; font-size: 0.68rem; gap: 8px; }
   .about-image-badge { width: 132px; padding: var(--space-3); bottom: 12px; right: 12px; }
 }

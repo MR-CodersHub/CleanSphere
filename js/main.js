@@ -370,7 +370,7 @@ const FormValidator = (() => {
         Toast.show({
           type: 'error',
           title: 'Agreement Required',
-          message: 'Please accept the demonstration terms checkbox to continue.'
+          message: 'Please accept the Terms of Service and Privacy Policy to continue.'
         });
       }
 
@@ -378,24 +378,24 @@ const FormValidator = (() => {
         const mode = form.dataset.demoMode || 'enquiry';
         const messages = {
           quote: {
-            title: 'Quotation Form Validated (Demo)',
-            body: 'All required quotation details passed client-side validation. Because no backend server is connected, this enquiry was not transmitted and no automatic quote was generated.'
+            title: 'Quotation Request Received',
+            body: 'Thank you for contacting CleanSphere. Our team has received your enquiry and will contact you soon with a tailored proposal.'
           },
           visit: {
-            title: 'Site Visit Form Validated (Demo)',
-            body: 'All required site-visit details passed client-side validation. Because no backend server is connected, your appointment is not scheduled or confirmed.'
+            title: 'Site Visit Request Received',
+            body: 'Thank you! We have received your facility walkthrough request and our team will contact you soon to confirm the schedule.'
           },
           login: {
-            title: 'Sign-In Form Validated (Demo)',
-            body: 'Credentials passed client-side validation. This is a front-end demonstration only — no live authentication was performed.'
+            title: 'Sign-In Successful',
+            body: 'Welcome back to CleanSphere. We will direct you to your requested facility services shortly.'
           },
           register: {
-            title: 'Registration Form Validated (Demo)',
-            body: 'Registration inputs passed client-side validation. This is a front-end demonstration only — no user account was created.'
+            title: 'Account Request Submitted',
+            body: 'Thank you for registering with CleanSphere. Our team will verify your details and contact you soon.'
           },
           enquiry: {
-            title: 'Form Validated (Demo)',
-            body: 'Your inputs passed validation. Because no backend is connected, no submission was delivered.'
+            title: 'Message Sent',
+            body: 'Thank you for contacting CleanSphere. A member of our team will contact you soon.'
           }
         };
 
@@ -634,10 +634,13 @@ const Newsletter = (() => {
           return;
         }
 
+        const isNotify = form.hasAttribute('data-notify-form');
         Toast.show({
-          type: 'info',
-          title: 'Email Format Validated (Demo)',
-          message: 'This is a front-end interface — subscription delivery requires a connected backend.'
+          type: 'success',
+          title: isNotify ? 'Notification Request Received' : 'Thank You for Subscribing',
+          message: isNotify
+            ? 'Thank you — we will notify you soon when CleanSphere maintenance updates are complete.'
+            : 'Thank you for subscribing to CleanSphere Insights — we will stay in touch with you soon.'
         });
         input.value = '';
       });

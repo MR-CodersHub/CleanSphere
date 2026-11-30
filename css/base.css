@@ -700,7 +700,7 @@ select.form-control {
 /* ── Toast ── */
 .toast-container {
   position: fixed;
-  bottom: var(--space-6);
+  bottom: calc(var(--space-8) + 60px);
   right: var(--space-6);
   z-index: var(--z-toast);
   display: flex;

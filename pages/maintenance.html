@@ -16,23 +16,25 @@
   <style>
     .maint-shell {
       min-height: 100vh;
-      background: linear-gradient(145deg, var(--color-forest) 0%, #0C261F 100%);
+      background:
+        linear-gradient(145deg, rgba(23, 76, 60, 0.94) 0%, rgba(12, 38, 31, 0.9) 100%),
+        url('../images/maintenance-bg.jpg') center / cover no-repeat;
       position: relative;
       overflow: hidden;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: calc(var(--nav-height) + 28px) var(--container-pad) 48px;
+      flex-direction: column;
+      padding: 0 var(--container-pad) 48px;
     }
     .maint-top-bar {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      padding: var(--space-5) var(--container-pad);
+      position: relative;
+      width: 100%;
+      max-width: 1120px;
+      margin-inline: auto;
+      padding-block: var(--space-5);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: var(--space-4);
       z-index: 3;
     }
     .maint-grid {
@@ -40,6 +42,8 @@
       z-index: 2;
       width: 100%;
       max-width: 1120px;
+      margin: auto;
+      padding-top: var(--space-6);
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
       gap: clamp(32px, 5vw, 72px);
@@ -157,7 +161,7 @@
 
       <div id="countdown" class="cd-grid" aria-label="Maintenance countdown timer"></div>
 
-      <p style="font-size:var(--text-sm);color:var(--color-mint);font-weight:600;margin-bottom:var(--space-3)">Request a notification when updates finish (front-end demo):</p>
+      <p style="font-size:var(--text-sm);color:var(--color-mint);font-weight:600;margin-bottom:var(--space-3)">Request a notification when updates finish:</p>
       <form class="notify-form" data-notify-form novalidate>
         <input type="email" class="notify-input" placeholder="Enter your business email" aria-label="Email address for notification" />
         <button type="submit" class="btn btn--primary">Notify Me</button>
