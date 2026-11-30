@@ -113,17 +113,19 @@
   font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
   letter-spacing: 0.08em;
+  line-height: 1.35;
   text-transform: uppercase;
   color: var(--color-mint);
   margin-bottom: var(--space-6);
   backdrop-filter: blur(8px);
   max-width: 100%;
-  flex-wrap: wrap;
+  text-align: start;
 }
 
 .hero-eyebrow-dot {
   width: 6px;
   height: 6px;
+  flex-shrink: 0;
   background: var(--color-lime);
   border-radius: 50%;
   animation: pulse 2s infinite;
@@ -1458,9 +1460,9 @@
 
   .hero-eyebrow {
     padding: 6px 12px;
-    font-size: clamp(0.625rem, 2.6vw, 0.68rem);
+    font-size: clamp(0.6rem, 2.5vw, 0.68rem);
     gap: 7px;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
   }
 
   .about-image-badge {
@@ -1478,5 +1480,14 @@
   .cta-section::after {
     width: 220px;
     height: 220px;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-eyebrow {
+    padding: 5px 10px;
+    font-size: 9px;
+    letter-spacing: 0.025em;
+    gap: 6px;
   }
 }

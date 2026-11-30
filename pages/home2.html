@@ -21,64 +21,45 @@
   <link rel="stylesheet" href="../css/components.css" />
   <style>
     /* ======================================================================
-       HOME 2 – BESPOKE ARCHITECTURAL FACILITY SOLUTIONS DESIGN SYSTEM
-       Scoped exclusively to Home 2 so all interior pages stay distinct.
+       HOME 2 – FLAGSHIP ARCHITECTURAL SPATIAL OPERATIONS SHOWCASE
+       Distinct structural language across all 6 bands vs every other page.
        ====================================================================== */
 
-    /* ---- Band 1: Architectural Hero Canvas ---- */
-    .h2-hero {
+    /* ---- Band 1: Centered Monumental Display + Panoramic Visual Stage ---- */
+    .h2-stage-hero {
       position: relative;
-      min-height: clamp(680px, 92vh, 880px);
-      display: flex;
-      align-items: center;
-      background: linear-gradient(142deg, #071A13 0%, #0D2D22 52%, #154535 100%);
+      background: linear-gradient(172deg, #061610 0%, #0A251B 48%, #0E3426 100%);
       padding-top: calc(var(--nav-height) + var(--space-8));
       padding-bottom: clamp(40px, 5vw, 68px);
       overflow: hidden;
       color: #FFFFFF;
     }
-
-    .h2-hero__backdrop {
+    .h2-stage-hero__bg {
       position: absolute;
       inset: 0;
       z-index: 0;
       pointer-events: none;
     }
-
-    .h2-hero__backdrop img {
+    .h2-stage-hero__bg img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       opacity: 0.14;
-      filter: saturate(0.75) contrast(1.06);
+      filter: saturate(0.7) contrast(1.08);
     }
-
-    .h2-hero__gridlines {
+    .h2-stage-hero__grid {
       position: absolute;
       inset: 0;
       z-index: 1;
       pointer-events: none;
       background-image:
-        linear-gradient(rgba(140, 207, 178, 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(140, 207, 178, 0.06) 1px, transparent 1px);
-      background-size: 72px 72px;
-      mask-image: radial-gradient(ellipse 85% 80% at 50% 45%, #000 35%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 45%, #000 35%, transparent 100%);
+        linear-gradient(rgba(140, 207, 178, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(140, 207, 178, 0.05) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.1) 92%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.1) 92%);
     }
-
-    .h2-hero__glow {
-      position: absolute;
-      width: 680px;
-      height: 680px;
-      inset-inline-end: -140px;
-      top: -120px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(38, 150, 111, 0.28) 0%, rgba(196, 217, 107, 0.08) 42%, transparent 72%);
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    .h2-hero__inner {
+    .h2-stage-hero__header {
       position: relative;
       z-index: 2;
       text-align: center;
@@ -86,204 +67,146 @@
       margin-inline: auto;
       margin-bottom: clamp(24px, 3.2vw, 38px);
     }
-
-    .h2-hero__eyebrow {
+    .h2-pill-eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 7px 16px;
+      gap: 8px;
+      padding: clamp(5px, 1.2vw, 6px) clamp(11px, 2.5vw, 16px);
       border-radius: var(--radius-full);
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(140, 207, 178, 0.28);
       color: var(--color-mint);
       font-family: var(--font-display);
-      font-size: var(--text-xs);
+      font-size: clamp(0.58rem, 0.54rem + 0.14vw, var(--text-xs));
       font-weight: var(--weight-bold);
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       margin-bottom: var(--space-5);
       backdrop-filter: blur(8px);
     }
-
-    .h2-hero__dot {
-      width: 7px;
-      height: 7px;
+    .h2-pill-eyebrow__dot {
+      flex-shrink: 0;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--color-lime);
-      box-shadow: 0 0 12px var(--color-lime);
+      box-shadow: 0 0 10px var(--color-lime);
     }
-
-    .h2-hero__title {
+    .h2-display-title {
       font-family: var(--font-display);
-      font-size: clamp(1.78rem, 4.8vw, 4.35rem);
+      font-size: clamp(1.78rem, 0.98rem + 3.4vw, 4.35rem);
       font-weight: var(--weight-extrabold);
-      line-height: 1.05;
+      line-height: 1.04;
       letter-spacing: -0.03em;
       color: #FFFFFF;
-      margin-bottom: var(--space-6);
+      margin-bottom: var(--space-5);
     }
-
-    .h2-hero__title-accent {
+    .h2-display-title em {
+      font-style: normal;
       display: block;
-      background: linear-gradient(95deg, #FFFFFF 0%, #8CCFB2 55%, #C4D96B 100%);
+      background: linear-gradient(95deg, #FFFFFF 0%, #8CCFB2 52%, #C4D96B 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
-
     .h2-stage-lead {
-      font-size: clamp(0.925rem, 1.3vw, 1.12rem);
-      line-height: 1.68;
+      font-size: clamp(0.925rem, 0.86rem + 0.35vw, 1.12rem);
+      line-height: 1.7;
       color: rgba(232, 244, 238, 0.84);
       max-width: 640px;
       margin-inline: auto;
       margin-bottom: var(--space-6);
     }
-
-    .h2-hero__actions {
-      display: flex;
+    .h2-hero-ctas {
+      display: inline-flex;
       flex-wrap: wrap;
-      gap: var(--space-4);
-      margin-bottom: var(--space-10);
+      justify-content: center;
+      gap: clamp(10px, 1.5vw, var(--space-4));
     }
-
     .h2-btn-lime {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding: 15px 28px;
-      border-radius: var(--radius-md);
+      gap: clamp(7px, 1vw, 9px);
+      padding: clamp(11px, 1.1vw + 5px, 14px) clamp(18px, 2vw + 6px, 28px);
+      min-height: clamp(42px, 4.2vw, 48px);
+      border-radius: var(--radius-full);
       background: var(--color-lime);
-      color: #0B261D;
+      color: #071E16;
       font-family: var(--font-display);
+      font-size: clamp(0.8rem, 0.76rem + 0.14vw, var(--text-sm));
       font-weight: var(--weight-bold);
-      font-size: var(--text-sm);
-      letter-spacing: 0.01em;
-      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
-      box-shadow: 0 10px 28px rgba(196, 217, 107, 0.24);
+      box-shadow: 0 12px 30px rgba(196, 217, 107, 0.25);
+      transition: transform var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast);
     }
-
     .h2-btn-lime:hover {
-      background: #D4E680;
+      background: #D6E982;
       transform: translateY(-2px);
-      box-shadow: 0 14px 32px rgba(196, 217, 107, 0.34);
+      box-shadow: 0 16px 34px rgba(196, 217, 107, 0.35);
     }
-
     .h2-btn-glass {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding: 15px 26px;
-      border-radius: var(--radius-md);
+      gap: clamp(7px, 1vw, 9px);
+      padding: clamp(11px, 1.1vw + 5px, 14px) clamp(18px, 2vw + 6px, 26px);
+      min-height: clamp(42px, 4.2vw, 48px);
+      border-radius: var(--radius-full);
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.26);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       color: #FFFFFF;
       font-family: var(--font-display);
+      font-size: clamp(0.8rem, 0.76rem + 0.14vw, var(--text-sm));
       font-weight: var(--weight-semibold);
-      font-size: var(--text-sm);
       backdrop-filter: blur(10px);
       transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
     }
-
     .h2-btn-glass:hover {
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.16);
       border-color: var(--color-mint);
       transform: translateY(-2px);
     }
 
-    .h2-hero__index {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: var(--space-3);
-      padding-top: var(--space-6);
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .h2-index-link {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
-    }
-
-    .h2-index-link:hover {
-      background: rgba(38, 150, 111, 0.22);
-      border-color: rgba(140, 207, 178, 0.45);
-      transform: translateY(-2px);
-    }
-
-    .h2-index-link__num {
-      font-family: var(--font-display);
-      font-size: 0.7rem;
-      font-weight: var(--weight-bold);
-      color: var(--color-lime);
-      letter-spacing: 0.08em;
-    }
-
-    .h2-index-link__label {
-      font-size: var(--text-xs);
-      font-weight: var(--weight-semibold);
-      color: #FFFFFF;
-    }
-
-    /* Hero Right: Architectural Framed Showcase */
-    .h2-hero__visual {
+    /* Panoramic Centerpiece Stage */
+    .h2-panoramic {
       position: relative;
-      min-width: 0;
-    }
-
-    .h2-hero__bezel {
-      position: relative;
+      z-index: 2;
       border-radius: 26px;
-      padding: 14px;
-      background: linear-gradient(155deg, rgba(140, 207, 178, 0.24) 0%, rgba(255, 255, 255, 0.05) 55%, rgba(196, 217, 107, 0.18) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 28px 70px rgba(3, 14, 10, 0.55);
-      backdrop-filter: blur(12px);
+      padding: 10px;
+      background: linear-gradient(155deg, rgba(140, 207, 178, 0.24) 0%, rgba(255, 255, 255, 0.06) 55%, rgba(196, 217, 107, 0.18) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 32px 80px rgba(2, 12, 8, 0.55);
     }
-
-    .h2-hero__frame {
+    .h2-panoramic__window {
       position: relative;
       border-radius: 18px;
       overflow: hidden;
       aspect-ratio: 16 / 5.75;
       background: #082018;
     }
-
-    .h2-hero__frame img {
+    .h2-panoramic__window img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center top;
+      object-position: center 22%;
       display: block;
     }
-
-    .h2-hero__frame::after {
+    .h2-panoramic__window::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(7, 26, 19, 0.92) 0%, rgba(7, 26, 19, 0.28) 42%, transparent 75%);
+      background: linear-gradient(to top, rgba(6, 22, 16, 0.9) 0%, rgba(6, 22, 16, 0.22) 45%, rgba(6, 22, 16, 0.15) 100%);
       pointer-events: none;
     }
-
-    .h2-hero__frame-tag {
+    .h2-panoramic__topbadge {
       position: absolute;
-      top: 16px;
-      inset-inline-start: 16px;
+      top: 18px;
+      inset-inline-start: 18px;
       z-index: 2;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 13px;
+      padding: 6px 14px;
       border-radius: var(--radius-full);
-      background: rgba(7, 26, 19, 0.78);
-      border: 1px solid rgba(140, 207, 178, 0.35);
+      background: rgba(6, 22, 16, 0.78);
+      border: 1px solid rgba(140, 207, 178, 0.34);
       color: var(--color-mint);
       font-family: var(--font-display);
       font-size: clamp(0.64rem, 0.61rem + 0.08vw, 0.7rem);
@@ -292,25 +215,31 @@
       text-transform: uppercase;
       backdrop-filter: blur(8px);
     }
-
-    .h2-hero__dossier {
+    .h2-panoramic__rail {
       position: absolute;
-      inset-inline: 16px;
-      bottom: 16px;
+      inset-inline: 18px;
+      bottom: 18px;
       z-index: 2;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 10px;
-      padding: 14px;
-      border-radius: 14px;
-      background: rgba(8, 28, 21, 0.84);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(12px);
     }
-
-    .h2-dossier-cell {
-      padding-inline-end: 8px;
-      border-inline-end: 1px solid rgba(255, 255, 255, 0.12);
+    .h2-rail-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: rgba(7, 25, 19, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+    }
+    .h2-rail-card:hover {
+      background: rgba(38, 150, 111, 0.34);
+      border-color: var(--color-lime);
+      transform: translateY(-2px);
     }
     .h2-rail-card__num {
       font-family: var(--font-display);
@@ -320,54 +249,44 @@
       letter-spacing: 0.08em;
       display: block;
     }
-
-    .h2-dossier-cell__k {
+    .h2-rail-card__title {
       font-family: var(--font-display);
-      font-size: 0.72rem;
+      font-size: var(--text-sm);
       font-weight: var(--weight-bold);
-      color: var(--color-lime);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      color: #FFFFFF;
+    }
+    .h2-rail-card__arrow {
+      width: 15px;
+      height: 15px;
+      color: var(--color-mint);
+      flex-shrink: 0;
     }
 
-    .h2-dossier-cell__v {
-      font-size: 0.75rem;
-      color: rgba(255, 255, 255, 0.88);
-      margin-top: 2px;
-      line-height: 1.35;
+    /* ---- Band 2: Office & Corporate Architectural Ledger + Moodboard ---- */
+    .h2-corp {
+      padding: clamp(80px, 9vw, 120px) 0;
+      background: var(--bg-primary);
     }
-
-    /* ---- Shared Editorial Section Header ---- */
-    .h2-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: var(--space-8);
-      margin-bottom: var(--space-10);
-      padding-bottom: var(--space-6);
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .h2-head--dark {
-      border-bottom-color: rgba(255, 255, 255, 0.12);
-    }
-
-    .h2-head__left {
-      max-width: 650px;
-    }
-
-    .h2-kicker {
-      display: inline-flex;
+    .h2-corp__split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: clamp(36px, 5vw, 76px);
       align-items: center;
-      gap: 8px;
+    }
+    .h2-chapter-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: var(--space-4);
+    }
+    .h2-chapter-num {
       font-family: var(--font-display);
-      font-size: clamp(1.38rem, 2.6vw, 2.4rem);
+      font-size: clamp(1.38rem, 1rem + 1.4vw, 2.4rem);
       font-weight: var(--weight-extrabold);
       line-height: 1;
       color: rgba(23, 76, 60, 0.2);
       letter-spacing: -0.04em;
     }
-
     .h2-chapter-label {
       font-family: var(--font-display);
       font-size: var(--text-xs);
@@ -375,244 +294,105 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--color-emerald);
-      margin-bottom: var(--space-3);
     }
-
-    .h2-kicker--mint {
-      color: var(--color-mint);
-    }
-
-    .h2-kicker-line {
-      width: 24px;
-      height: 2px;
-      background: currentColor;
-      border-radius: 2px;
-    }
-
-    .h2-head__title {
+    .h2-section-title {
       font-family: var(--font-display);
-      font-size: clamp(1.42rem, 3.1vw, 2.6rem);
+      font-size: clamp(1.42rem, 0.95rem + 1.9vw, 2.6rem);
       font-weight: var(--weight-extrabold);
-      line-height: 1.15;
+      line-height: 1.14;
       color: var(--text-primary);
+      margin-bottom: var(--space-4);
     }
-
-    .h2-head--dark .h2-head__title {
-      color: #FFFFFF;
-    }
-
-    .h2-head__right {
-      max-width: 420px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: var(--space-4);
-    }
-
-    .h2-head__desc {
-      font-size: var(--text-sm);
+    .h2-section-lead {
+      font-size: var(--text-base);
       line-height: 1.68;
       color: var(--text-secondary);
+      margin-bottom: var(--space-6);
     }
-
-    .h2-head--dark .h2-head__desc {
-      color: rgba(230, 242, 236, 0.78);
-    }
-
-    /* ---- Band 2: Office & Corporate Interactive Matrix ---- */
-    .h2-corporate {
-      padding: clamp(72px, 8vw, 112px) 0;
-      background: var(--bg-primary);
-    }
-
-    .h2-bento {
-      display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
-      gap: var(--space-6);
-      align-items: stretch;
-    }
-
-    .h2-bento__tall {
-      position: relative;
-      border-radius: 24px;
-      overflow: hidden;
-      min-height: 520px;
-      cursor: pointer;
-      border: 1px solid var(--border-light);
-    }
-
-    .h2-bento__tall img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform var(--transition-slow);
-    }
-
-    .h2-bento__tall:hover img {
-      transform: scale(1.04);
-    }
-
-    .h2-bento__overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(8, 30, 22, 0.92) 0%, rgba(8, 30, 22, 0.18) 52%, transparent 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: var(--space-8);
-    }
-
-    .h2-pill-dark {
+    .h2-text-link {
       display: inline-flex;
       align-items: center;
-      align-self: flex-start;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: var(--radius-full);
-      background: rgba(196, 217, 107, 0.18);
-      border: 1px solid rgba(196, 217, 107, 0.4);
-      color: var(--color-lime);
-      font-size: 0.72rem;
-      font-weight: var(--weight-semibold);
-      margin-bottom: var(--space-3);
-    }
-
-    .h2-bento__col {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-5);
-      min-width: 0;
-    }
-
-    .h2-zone-panel {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-light);
-      border-radius: 24px;
-      padding: var(--space-6);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-5);
-    }
-
-    .h2-zone-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .h2-zone-tab {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 12px;
-      border-radius: var(--radius-full);
-      background: var(--bg-primary);
-      border: 1px solid var(--border-light);
-      color: var(--text-secondary);
+      gap: 8px;
       font-family: var(--font-display);
-      font-size: 0.76rem;
-      font-weight: var(--weight-semibold);
-      cursor: pointer;
-      transition: all var(--transition-fast);
-      white-space: nowrap;
+      font-size: var(--text-sm);
+      font-weight: var(--weight-bold);
+      color: var(--color-forest);
+      padding-bottom: 4px;
+      border-bottom: 2px solid var(--color-lime);
+      margin-bottom: var(--space-8);
+      transition: gap var(--transition-fast), color var(--transition-fast);
     }
+    .h2-text-link:hover { gap: 12px; color: var(--color-emerald); }
 
-    .h2-zone-tab:hover {
-      border-color: var(--color-emerald);
+    /* Interactive Ledger Rows */
+    .h2-ledger {
+      border-top: 1px solid var(--border-light);
+    }
+    .h2-ledger-row {
+      border-bottom: 1px solid var(--border-light);
+      transition: background var(--transition-fast);
+    }
+    .h2-ledger-row.is-open {
+      background: var(--bg-secondary);
+    }
+    .h2-ledger-btn {
+      width: 100%;
+      padding: 16px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      text-align: start;
+      cursor: pointer;
+      background: transparent;
       color: var(--text-primary);
     }
-
-    .h2-zone-tab.is-active {
-      background: var(--color-forest);
-      border-color: var(--color-forest);
-      color: #FFFFFF;
-      box-shadow: 0 6px 16px rgba(23, 76, 60, 0.22);
-    }
-
-    .h2-zone-detail {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: var(--space-6);
+    .h2-ledger-left {
+      display: flex;
       align-items: center;
-      padding: var(--space-5);
-      border-radius: var(--radius-lg);
-      background: var(--bg-primary);
-      border: 1px solid var(--border-light);
+      gap: 14px;
     }
-
-    .h2-zone-detail__title {
+    .h2-ledger-idx {
       font-family: var(--font-display);
       font-size: var(--text-xs);
       font-weight: var(--weight-bold);
-      color: var(--text-primary);
-      margin-bottom: var(--space-2);
-    }
-
-    .h2-zone-detail__copy {
-      font-size: var(--text-sm);
-      line-height: 1.65;
-      color: var(--text-secondary);
-      margin-bottom: var(--space-4);
-    }
-
-    .h2-zone-points {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: var(--space-4);
-      border-radius: var(--radius-md);
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-light);
-    }
-
-    .h2-zone-point {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-size: var(--text-xs);
-      font-weight: var(--weight-medium);
-      color: var(--text-primary);
-    }
-
-    .h2-zone-point svg {
-      width: 15px;
-      height: 15px;
       color: var(--color-emerald);
-      flex-shrink: 0;
+      letter-spacing: 0.06em;
     }
-
-    .showcase-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      background: linear-gradient(to top, rgba(7, 26, 19, 0.92) 0%, rgba(7, 26, 19, 0.34) 48%, transparent 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: var(--space-6);
-      pointer-events: none;
-    }
-
-    .showcase-title {
+    .h2-ledger-name {
       font-family: var(--font-display);
       font-size: var(--text-base);
       font-weight: var(--weight-bold);
-      line-height: 1.25;
-      color: #FFFFFF;
     }
-
-    .showcase-sub {
-      font-size: var(--text-xs);
-      line-height: 1.45;
-      color: #BBE7D4;
-      margin-top: 4px;
+    .h2-ledger-chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      transition: transform var(--transition-fast), color var(--transition-fast);
+      flex-shrink: 0;
     }
-
-    .h2-bento__thumbs {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-5);
-      flex: 1;
+    .h2-ledger-row.is-open .h2-ledger-chevron {
+      transform: rotate(180deg);
+      color: var(--color-emerald);
+    }
+    .h2-ledger-body {
+      display: none;
+      padding: 0 14px 18px 44px;
+    }
+    [dir="rtl"] .h2-ledger-body {
+      padding: 0 44px 18px 14px;
+    }
+    .h2-ledger-row.is-open .h2-ledger-body { display: block; }
+    .h2-ledger-desc {
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: var(--space-3);
+    }
+    .h2-ledger-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
     .h2-ledger-chip {
       padding: 4px 10px;
@@ -624,63 +404,89 @@
       color: var(--color-forest);
     }
 
-    .h2-thumb-card {
+    /* Asymmetric Multi-Layer Photographic Collage */
+    .h2-collage {
       position: relative;
-      border-radius: 20px;
-      overflow: hidden;
-      min-height: 210px;
-      cursor: pointer;
-      border: 1px solid var(--border-light);
+      padding-bottom: 52px;
+      padding-inline-end: 24px;
     }
-
-    .h2-thumb-card img {
+    .h2-collage__primary {
+      border-radius: 24px;
+      overflow: hidden;
+      aspect-ratio: 4 / 4.6;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-xl);
+      cursor: pointer;
+    }
+    .h2-collage__primary img,
+    .h2-collage__secondary img,
+    .h2-collage__corner img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       transition: transform var(--transition-slow);
     }
-
-    .h2-thumb-card:hover img {
-      transform: scale(1.05);
+    .h2-collage__primary:hover img,
+    .h2-collage__secondary:hover img,
+    .h2-collage__corner:hover img { transform: scale(1.04); }
+    .h2-collage__secondary {
+      position: absolute;
+      inset-inline-start: -24px;
+      bottom: 0;
+      width: min(290px, 56%);
+      aspect-ratio: 16 / 11;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 6px solid var(--bg-primary);
+      box-shadow: var(--shadow-xl);
+      cursor: pointer;
+      z-index: 2;
+    }
+    .h2-collage__corner {
+      position: absolute;
+      top: 24px;
+      inset-inline-end: 0;
+      width: min(176px, 34%);
+      aspect-ratio: 4 / 3;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 5px solid var(--bg-primary);
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
+      z-index: 2;
     }
 
-    /* ---- Band 3: Commercial & Hospitality Deep Contrast Lookbook ---- */
-    .h2-hospitality {
-      padding: clamp(72px, 8vw, 112px) 0;
-      background: linear-gradient(165deg, #071A13 0%, #0C281F 60%, #103529 100%);
+    /* ---- Band 3: Commercial & Hospitality Interactive Obsidian Stage ---- */
+    .h2-hosp {
+      padding: clamp(80px, 9vw, 120px) 0;
+      background: linear-gradient(168deg, #061510 0%, #092118 58%, #0E2F23 100%);
       color: #FFFFFF;
       position: relative;
       overflow: hidden;
     }
-
-    .h2-hospitality::before {
-      content: "";
-      position: absolute;
-      width: 560px;
-      height: 560px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(38, 150, 111, 0.16) 0%, transparent 70%);
-      bottom: -200px;
-      inset-inline-start: -120px;
-      pointer-events: none;
+    .h2-hosp__header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-8);
+      margin-bottom: var(--space-10);
+      padding-bottom: var(--space-6);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
-
     .h2-hosp__title {
       font-family: var(--font-display);
-      font-size: clamp(1.42rem, 3.1vw, 2.65rem);
+      font-size: clamp(1.42rem, 0.95rem + 1.9vw, 2.65rem);
       font-weight: var(--weight-extrabold);
       color: #FFFFFF;
-      line-height: 1.15;
+      line-height: 1.14;
     }
-
     .h2-hosp__split {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-      gap: var(--space-6);
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-8);
       align-items: stretch;
     }
-
-    .h2-lookbook__feature {
+    .h2-spotlight-stage {
       position: relative;
       border-radius: 24px;
       overflow: hidden;
@@ -689,105 +495,88 @@
       border: 1px solid rgba(140, 207, 178, 0.2);
       background: #081B14;
     }
-
-    .h2-lookbook__feature img {
+    .h2-spotlight-stage img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform var(--transition-slow);
+      transition: opacity 0.28s ease, transform var(--transition-slow);
     }
-
-    .h2-lookbook__feature:hover img {
-      transform: scale(1.04);
-    }
-
-    .h2-lookbook__right {
+    .h2-spotlight-stage:hover img { transform: scale(1.03); }
+    .h2-spotlight-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(5, 19, 14, 0.94) 0%, rgba(5, 19, 14, 0.26) 52%, transparent 100%);
       display: flex;
       flex-direction: column;
-      gap: var(--space-5);
-      min-width: 0;
+      justify-content: flex-end;
+      padding: var(--space-8);
     }
-
-    .h2-lookbook__duo {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-5);
-    }
-
-    .h2-lookbook__small {
-      position: relative;
-      border-radius: 20px;
-      overflow: hidden;
-      aspect-ratio: 4 / 3;
-      cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .h2-lookbook__small img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform var(--transition-slow);
-    }
-
-    .h2-lookbook__small:hover img {
-      transform: scale(1.05);
-    }
-
-    .h2-venue-matrix {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 20px;
-      padding: var(--space-5);
-      backdrop-filter: blur(10px);
-    }
-
-    .h2-venue-matrix__head {
+    .h2-spotlight-kicker {
       font-family: var(--font-display);
       font-size: var(--text-xs);
       font-weight: var(--weight-bold);
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--color-mint);
-      margin-bottom: var(--space-4);
+      color: var(--color-lime);
+      margin-bottom: 6px;
     }
-
     .h2-spotlight-title {
       font-family: var(--font-display);
-      font-size: clamp(1.18rem, 2.1vw, 1.8rem);
+      font-size: clamp(1.18rem, 0.92rem + 1.1vw, 1.8rem);
       font-weight: var(--weight-extrabold);
       color: #FFFFFF;
       margin-bottom: 6px;
     }
-
-    .h2-venue-item {
+    .h2-spotlight-desc {
+      font-size: var(--text-sm);
+      color: rgba(232, 244, 238, 0.86);
+      max-width: 520px;
+      line-height: 1.6;
+    }
+    .h2-venue-selector {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      justify-content: space-between;
+    }
+    .h2-venue-btn {
+      width: 100%;
+      text-align: start;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-inline-start: 3px solid transparent;
+      color: rgba(255, 255, 255, 0.8);
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 11px 13px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      transition: background var(--transition-fast), border-color var(--transition-fast);
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: all var(--transition-fast);
     }
-
-    .h2-venue-item:hover {
-      background: rgba(38, 150, 111, 0.22);
-      border-color: rgba(140, 207, 178, 0.4);
+    .h2-venue-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
     }
-
-    .h2-venue-item__num {
+    .h2-venue-btn.is-active {
+      background: rgba(38, 150, 111, 0.24);
+      border-color: rgba(140, 207, 178, 0.36);
+      border-inline-start-color: var(--color-lime);
+      color: #FFFFFF;
+    }
+    .h2-venue-btn__idx {
       font-family: var(--font-display);
       font-size: var(--text-xs);
       font-weight: var(--weight-bold);
-      color: var(--color-lime);
-      flex-shrink: 0;
+      color: var(--color-mint);
+      margin-inline-end: 10px;
     }
-
-    .h2-venue-item__name {
-      font-size: var(--text-sm);
-      font-weight: var(--weight-semibold);
-      color: #FFFFFF;
+    .h2-venue-btn.is-active .h2-venue-btn__idx { color: var(--color-lime); }
+    .h2-venue-btn__label {
+      font-family: var(--font-display);
+      font-size: var(--text-base);
+      font-weight: var(--weight-bold);
     }
     .h2-venue-btn__hint {
       font-size: var(--text-xs);
@@ -795,485 +584,319 @@
       white-space: nowrap;
     }
 
-    /* ---- Band 4: Industrial Operations Dossier ---- */
-    .h2-industrial {
-      padding: clamp(72px, 8vw, 112px) 0;
+    /* ---- Band 4: Industrial Filmstrip & Architectural Ruled Columns ---- */
+    .h2-ind {
+      padding: clamp(80px, 9vw, 120px) 0;
       background: var(--bg-tertiary);
     }
-
-    .h2-trio {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-5);
-      margin-bottom: var(--space-6);
+    .h2-ind__top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-8);
+      margin-bottom: var(--space-10);
     }
-
-    .h2-plate {
+    .h2-filmstrip {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-4);
+      margin-bottom: var(--space-10);
+    }
+    .h2-film-item {
       position: relative;
-      border-radius: 22px;
+      border-radius: 20px;
       overflow: hidden;
-      aspect-ratio: 4 / 3.4;
+      min-height: 340px;
       cursor: pointer;
       border: 1px solid var(--border-light);
       box-shadow: var(--shadow-md);
     }
-
-    .h2-plate img {
+    .h2-film-item img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       transition: transform var(--transition-slow);
     }
-
-    .h2-plate:hover img {
-      transform: scale(1.05);
-    }
-
-    .h2-plate__cap {
+    .h2-film-item:hover img { transform: scale(1.05); }
+    .h2-film-tag {
       position: absolute;
-      inset-inline: 14px;
-      bottom: 14px;
-      padding: 13px 16px;
-      border-radius: 14px;
-      background: rgba(9, 30, 22, 0.86);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(10px);
-    }
-
-    .h2-plate__title {
+      top: 14px;
+      inset-inline-start: 14px;
+      padding: 7px 13px;
+      border-radius: var(--radius-full);
+      background: rgba(7, 25, 19, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
       font-family: var(--font-display);
       font-size: var(--text-xs);
       font-weight: var(--weight-bold);
-      color: #FFFFFF;
+      backdrop-filter: blur(8px);
     }
-
-    .h2-plate__sub {
-      font-size: var(--text-xs);
-      color: var(--color-mint);
-      margin-top: 2px;
-    }
-
-    .h2-ops-strip {
+    .h2-ruled-cols {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-5);
+      border-top: 1px solid var(--border-medium);
+      padding-top: var(--space-8);
     }
-
-    .h2-ops-card {
-      background: var(--bg-primary);
-      border: 1px solid var(--border-light);
-      border-radius: 18px;
-      padding: var(--space-6);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-3);
-      transition: border-color var(--transition-fast), transform var(--transition-fast);
+    .h2-ruled-col {
+      padding-inline: var(--space-6);
+      border-inline-end: 1px solid var(--border-medium);
     }
-
-    .h2-ops-card:hover {
-      border-color: var(--color-emerald);
-      transform: translateY(-3px);
-    }
-
-    .h2-ops-card__top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-3);
-    }
-
-    .h2-ops-card__icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
-      background: var(--color-sage);
-      color: var(--color-forest);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .h2-ops-card__icon svg {
-      width: 20px;
-      height: 20px;
-    }
-
-    .h2-ops-card__num {
+    .h2-ruled-col:first-child { padding-inline-start: 0; }
+    .h2-ruled-col:last-child { padding-inline-end: 0; border-inline-end: none; }
+    .h2-ruled-col__k {
       font-family: var(--font-display);
       font-size: var(--text-xs);
       font-weight: var(--weight-bold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       color: var(--color-emerald);
-      letter-spacing: 0.08em;
+      margin-bottom: var(--space-2);
     }
-
-    .h2-ops-card__title {
+    .h2-ruled-col__t {
       font-family: var(--font-display);
-      font-size: var(--text-lg);
+      font-size: var(--text-xl);
       font-weight: var(--weight-bold);
       color: var(--text-primary);
+      margin-bottom: var(--space-2);
     }
-
-    .h2-ops-card__desc {
+    .h2-ruled-col__d {
       font-size: var(--text-sm);
-      line-height: 1.62;
       color: var(--text-secondary);
+      line-height: 1.65;
     }
 
-    /* ---- Band 5: Industries We Serve Filterable Architectural Directory ---- */
-    .h2-industries {
-      padding: clamp(72px, 8vw, 112px) 0;
+    /* ---- Band 5: Asymmetric Photographic Mosaic (Industries We Serve) ---- */
+    .h2-sectors {
+      padding: clamp(80px, 9vw, 120px) 0;
       background: var(--bg-primary);
     }
-
-    .h2-filter-bar {
+    .h2-sectors__bar {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-6);
       margin-bottom: var(--space-8);
     }
-
-    .h2-filter-pill {
-      padding: 9px 18px;
+    .h2-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .h2-filter-btn {
+      padding: clamp(7px, 1vw, 9px) clamp(12px, 1.5vw, 16px);
+      min-height: 36px;
       border-radius: var(--radius-full);
       border: 1px solid var(--border-light);
       background: var(--bg-secondary);
       color: var(--text-secondary);
       font-family: var(--font-display);
-      font-size: var(--text-xs);
+      font-size: clamp(0.71rem, 0.68rem + 0.08vw, var(--text-xs));
       font-weight: var(--weight-bold);
-      letter-spacing: 0.03em;
       cursor: pointer;
       transition: all var(--transition-fast);
     }
-
-    .h2-filter-pill:hover {
-      border-color: var(--color-emerald);
-      color: var(--text-primary);
-    }
-
-    .h2-filter-pill.is-active {
+    .h2-filter-btn:hover { border-color: var(--color-emerald); color: var(--text-primary); }
+    .h2-filter-btn.is-active {
       background: var(--color-forest);
       border-color: var(--color-forest);
       color: #FFFFFF;
     }
-
-    .h2-sector-grid {
+    .h2-mosaic {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: var(--space-5);
+      gap: var(--space-4);
     }
-
-    .h2-sector-card {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-light);
+    .h2-tile {
+      position: relative;
       border-radius: 20px;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform var(--transition-normal), border-color var(--transition-normal), box-shadow var(--transition-normal);
+      min-height: 270px;
+      border: 1px solid var(--border-light);
+      background: #081C15;
     }
-
-    .h2-sector-card[hidden] {
-      display: none;
+    .h2-tile--wide {
+      grid-column: span 2;
+      min-height: 300px;
     }
-
-    .h2-sector-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--color-emerald);
-      box-shadow: var(--shadow-lg);
-    }
-
-    .h2-sector-card__media {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      background: var(--bg-tertiary);
-    }
-
-    .h2-sector-card__media img {
+    .h2-tile[hidden] { display: none; }
+    .h2-tile img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       transition: transform var(--transition-slow);
     }
-
-    .h2-sector-card:hover .h2-sector-card__media img {
-      transform: scale(1.06);
-    }
-
-    .h2-sector-card__idx {
+    .h2-tile:hover img { transform: scale(1.06); }
+    .h2-tile__scrim {
       position: absolute;
-      top: 12px;
-      inset-inline-start: 12px;
+      inset: 0;
+      background: linear-gradient(to top, rgba(6, 22, 16, 0.92) 0%, rgba(6, 22, 16, 0.35) 50%, rgba(6, 22, 16, 0.1) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: var(--space-5);
+    }
+    .h2-tile__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .h2-tile__num {
       padding: 4px 10px;
       border-radius: var(--radius-full);
-      background: rgba(7, 26, 19, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(6, 22, 16, 0.8);
+      border: 1px solid rgba(196, 217, 107, 0.45);
       color: var(--color-lime);
       font-family: var(--font-display);
       font-size: clamp(0.64rem, 0.61rem + 0.08vw, 0.72rem);
       font-weight: var(--weight-bold);
       backdrop-filter: blur(6px);
     }
-
-    .h2-sector-card__body {
-      padding: var(--space-5);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-2);
-      flex: 1;
-    }
-
-    .h2-sector-card__title {
+    .h2-tile__scope {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
       font-family: var(--font-display);
       font-size: clamp(0.64rem, 0.61rem + 0.08vw, 0.72rem);
       font-weight: var(--weight-semibold);
       backdrop-filter: blur(8px);
       transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
     }
-
-    .h2-sector-card__desc {
-      font-size: var(--text-xs);
-      line-height: 1.6;
-      color: var(--text-secondary);
-      flex: 1;
+    .h2-tile:hover .h2-tile__scope {
+      background: var(--color-lime);
+      border-color: var(--color-lime);
+      color: #071E16;
     }
-
-    .h2-sector-card__link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: var(--space-2);
+    .h2-tile__title {
       font-family: var(--font-display);
-      font-size: 0.76rem;
+      font-size: var(--text-lg);
       font-weight: var(--weight-bold);
-      color: var(--color-emerald);
-      transition: gap var(--transition-fast);
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+    .h2-tile__desc {
+      font-size: var(--text-xs);
+      color: rgba(226, 240, 233, 0.86);
+      line-height: 1.5;
+      max-width: 420px;
     }
 
-    .h2-sector-card:hover .h2-sector-card__link {
-      gap: 10px;
-    }
-
-    /* ---- Band 6: Sculptural Architectural Site Assessment Banner ---- */
-    .h2-cta-wrap {
-      padding: clamp(56px, 7vw, 96px) 0;
-      background: var(--bg-secondary);
-    }
-
-    .h2-cta-card {
+    /* ---- Band 6: Full-Bleed Architectural Closing Curtain ---- */
+    .h2-finale {
       position: relative;
-      border-radius: 28px;
-      padding: clamp(32px, 5vw, 60px);
-      background: linear-gradient(135deg, #071A13 0%, #10372A 54%, #174C3C 100%);
-      border: 1px solid rgba(140, 207, 178, 0.22);
+      padding: clamp(56px, 8vw, 118px) 0;
+      background:
+        linear-gradient(160deg, rgba(6, 22, 16, 0.94) 0%, rgba(12, 43, 32, 0.9) 55%, rgba(7, 25, 19, 0.95) 100%),
+        url('../images/cta-site-assessment-bg.jpg') center / cover no-repeat;
       color: #FFFFFF;
       overflow: hidden;
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: clamp(28px, 4vw, 56px);
+    }
+    .h2-finale__inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      box-shadow: 0 24px 64px rgba(10, 34, 25, 0.22);
+      text-align: center;
+      max-width: 820px;
+      margin-inline: auto;
     }
-
-    .h2-cta-card__ring {
-      position: absolute;
-      width: 460px;
-      height: 460px;
-      border-radius: 50%;
-      border: 1px solid rgba(140, 207, 178, 0.14);
-      inset-inline-end: -140px;
-      top: -160px;
-      pointer-events: none;
-    }
-
-    .h2-cta-card__title {
+    .h2-finale__title {
       font-family: var(--font-display);
-      font-size: clamp(1.5rem, 3.8vw, 3.2rem);
+      font-size: clamp(1.5rem, 0.98rem + 2.2vw, 3.2rem);
       font-weight: var(--weight-extrabold);
-      line-height: 1.12;
+      line-height: 1.1;
       color: #FFFFFF;
       margin-bottom: var(--space-4);
     }
-
     .h2-finale__desc {
-      font-size: clamp(0.95rem, 1.25vw, var(--text-lg));
+      font-size: clamp(0.95rem, 0.88rem + 0.3vw, var(--text-lg));
       line-height: 1.68;
       color: rgba(232, 244, 238, 0.86);
       max-width: 620px;
       margin-bottom: var(--space-8);
-      max-width: 540px;
     }
-
-    .h2-cta-steps {
-      position: relative;
-      z-index: 1;
+    .h2-finale__steps {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding: var(--space-5);
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      backdrop-filter: blur(12px);
-    }
-
-    .h2-cta-step {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(7, 26, 19, 0.52);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .h2-cta-step__num {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: var(--color-lime);
-      color: #082018;
-      font-family: var(--font-display);
-      font-size: 0.75rem;
-      font-weight: var(--weight-extrabold);
-      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      gap: var(--space-3);
+      margin-bottom: var(--space-8);
     }
-
-    .h2-cta-step__title {
-      font-family: var(--font-display);
-      font-size: var(--text-sm);
-      font-weight: var(--weight-bold);
-      color: #FFFFFF;
-    }
-
-    .h2-cta-step__desc {
+    .h2-finale__step {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: clamp(6px, 1vw, 8px) clamp(12px, 1.6vw, 16px);
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(140, 207, 178, 0.24);
       font-size: var(--text-xs);
-      color: rgba(226, 240, 233, 0.78);
-      margin-top: 2px;
-      line-height: 1.45;
+      font-weight: var(--weight-semibold);
+      color: #FFFFFF;
+      backdrop-filter: blur(8px);
+    }
+    .h2-finale__step span {
+      color: var(--color-lime);
+      font-family: var(--font-display);
+      font-weight: var(--weight-extrabold);
     }
 
     /* ---- Dark Theme Overrides ---- */
-    [data-theme="dark"] .h2-kicker {
+    [data-theme="dark"] .h2-chapter-num { color: rgba(140, 207, 178, 0.22); }
+    [data-theme="dark"] .h2-chapter-label,
+    [data-theme="dark"] .h2-text-link,
+    [data-theme="dark"] .h2-ledger-idx,
+    [data-theme="dark"] .h2-ruled-col__k { color: var(--color-mint); }
+    [data-theme="dark"] .h2-ledger-chip {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(140, 207, 178, 0.2);
       color: var(--color-mint);
     }
-
-    [data-theme="dark"] .h2-zone-tab.is-active,
-    [data-theme="dark"] .h2-filter-pill.is-active {
+    [data-theme="dark"] .h2-filter-btn.is-active {
       background: var(--color-lime);
       border-color: var(--color-lime);
-      color: #082018;
-    }
-
-    [data-theme="dark"] .h2-ops-card__icon {
-      background: rgba(38, 150, 111, 0.22);
-      color: var(--color-mint);
-    }
-
-    [data-theme="dark"] .h2-ops-card__num,
-    [data-theme="dark"] .h2-sector-card__link {
-      color: var(--color-mint);
+      color: #071E16;
     }
 
     /* ---- Responsive Breakpoints ---- */
     @media (max-width: 1100px) {
-      .h2-hero__inner {
-        grid-template-columns: 1fr;
-      }
-
-      .h2-hero__frame {
-        aspect-ratio: 16 / 10;
-        max-height: 440px;
-      }
-
-      .h2-bento,
-      .h2-lookbook,
-      .h2-cta-card {
-        grid-template-columns: 1fr;
-      }
-
-      .h2-bento__tall,
-      .h2-lookbook__feature {
-        min-height: 320px;
-        aspect-ratio: 16 / 10;
-      }
-
-      .h2-sector-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .h2-ops-strip,
-      .h2-trio {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      .h2-panoramic__window { aspect-ratio: 16 / 9; }
+      .h2-panoramic__rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .h2-corp__split,
+      .h2-hosp__split { grid-template-columns: 1fr; }
+      .h2-collage { padding-inline-end: 0; max-width: 620px; margin-inline: auto; }
+      .h2-collage__secondary { inset-inline-start: 14px; }
+      .h2-filmstrip { grid-template-columns: 1fr 1fr; }
+      .h2-filmstrip .h2-film-item:first-child { grid-column: 1 / -1; min-height: 280px; }
+      .h2-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-
     @media (max-width: 768px) {
-
       .h2-hosp__header,
-      .h2-ind__top {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: var(--space-4);
-      }
-
-      .h2-panoramic__rail {
-        position: static;
-        margin-top: var(--space-4);
-        grid-template-columns: 1fr;
-      }
-
-      .h2-panoramic__window {
-        aspect-ratio: 4 / 3;
-      }
-
-      .h2-ruled-cols {
-        grid-template-columns: 1fr;
-        gap: var(--space-6);
-      }
-
-      .h2-ruled-col {
-        padding-inline: 0;
-        border-inline-end: none;
-        border-bottom: 1px solid var(--border-medium);
-        padding-bottom: var(--space-5);
-      }
-
-      .h2-ruled-col:last-child {
-        border-bottom: none;
-        padding-bottom: 0;
-      }
-
-      .h2-filmstrip {
-        grid-template-columns: 1fr;
-      }
-
-      .h2-mosaic {
-        grid-template-columns: 1fr;
-      }
-
-      .h2-tile--wide {
-        grid-column: span 1;
-        min-height: 270px;
-      }
-
-      .h2-spotlight-stage {
-        min-height: 300px;
-      }
-
-      .h2-spotlight-overlay {
-        padding: var(--space-5);
-      }
-
-      .h2-collage__corner {
-        display: none;
-      }
+      .h2-ind__top { flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+      .h2-panoramic__rail { position: static; margin-top: var(--space-4); grid-template-columns: 1fr; }
+      .h2-panoramic__window { aspect-ratio: 4 / 3; }
+      .h2-ruled-cols { grid-template-columns: 1fr; gap: var(--space-6); }
+      .h2-ruled-col { padding-inline: 0; border-inline-end: none; border-bottom: 1px solid var(--border-medium); padding-bottom: var(--space-5); }
+      .h2-ruled-col:last-child { border-bottom: none; padding-bottom: 0; }
+      .h2-filmstrip { grid-template-columns: 1fr; }
+      .h2-mosaic { grid-template-columns: 1fr; }
+      .h2-tile--wide { grid-column: span 1; min-height: 270px; }
+      .h2-spotlight-stage { min-height: 300px; }
+      .h2-spotlight-overlay { padding: var(--space-5); }
+      .h2-collage__corner { display: none; }
+    }
+    @media (max-width: 560px) {
+      .h2-hero-ctas { width: 100%; flex-direction: column; align-items: stretch; }
+      .h2-hero-ctas > a { width: 100%; }
     }
   </style>
 </head>
@@ -1426,6 +1049,16 @@
       <a href="contact.html" class="nav-drawer-link">Contact</a>
     </div>
     <div class="nav-drawer-footer">
+      <div class="nav-drawer-contact">
+        <div class="nav-drawer-contact__row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42C1.5 2.84 1.99 2.3 2.61 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L6.91 9.91a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="tel:+914842000100">+91 484 200 0100</a>
+        </div>
+        <div class="nav-drawer-contact__row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:contact@cleansphere.com">contact@cleansphere.com</a>
+        </div>
+      </div>
       <div style="display:flex;gap:12px;margin-bottom:8px">
         <button type="button" class="nav-toggle-btn" data-theme-toggle
           style="width:auto;padding:8px 16px;border-radius:var(--radius-full);font-size:var(--text-xs)"><span
@@ -1441,588 +1074,456 @@
   </nav>
 
   <main>
-    <!-- SECTION 1: SPECIALIZED SOLUTIONS HERO (ARCHITECTURAL DUAL-LAYER CANVAS) -->
-    <section class="h2-hero" aria-label="Specialized Solutions Hero">
-      <div class="h2-hero__backdrop" aria-hidden="true">
-        <img src="../images/home2-bg.jpg" alt="" />
-      </div>
-      <div class="h2-hero__gridlines" aria-hidden="true"></div>
-      <div class="h2-hero__glow" aria-hidden="true"></div>
+  <!-- SECTION 1: MONUMENTAL DISPLAY + PANORAMIC FACILITY STAGE -->
+  <section class="h2-stage-hero" aria-label="Specialized Solutions Hero">
+    <div class="h2-stage-hero__bg" aria-hidden="true">
+      <img src="../images/home2-bg.jpg" alt="" />
+    </div>
+    <div class="h2-stage-hero__grid" aria-hidden="true"></div>
 
-      <div class="container h2-hero__inner">
-        <div class="h2-hero__copy">
-          <div class="h2-hero__eyebrow">
-            <span class="h2-hero__dot" aria-hidden="true"></span>
-            Specialized Facility Divisions
+    <div class="container">
+      <div class="h2-stage-hero__header">
+        <div class="h2-pill-eyebrow">
+          <span class="h2-pill-eyebrow__dot" aria-hidden="true"></span>
+          Specialized Facility Divisions
+        </div>
+        <h1 class="h2-display-title">
+          Professional Cleaning for
+          <em>Every Type of Facility.</em>
+        </h1>
+        <p class="h2-stage-lead">
+          CleanSphere designs site-specific cleaning schedules adapted to corporate offices, retail and hospitality properties, and industrial grounds.
+        </p>
+        <div class="h2-hero-ctas">
+          <a href="contact.html#visit" class="h2-btn-lime">
+            Schedule a Site Visit
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="contact.html#quote" class="h2-btn-glass">Request a Quote</a>
+        </div>
+      </div>
+
+      <div class="h2-panoramic">
+        <div class="h2-panoramic__window">
+          <span class="h2-panoramic__topbadge">Site-Adapted Facility Operations</span>
+          <img src="../images/home2-hero.jpg" alt="CleanSphere specialists servicing corporate workspaces and hospitality facilities" />
+          <div class="h2-panoramic__rail" aria-label="Facility section index">
+            <a href="#office-corporate" class="h2-rail-card">
+              <div>
+                <span class="h2-rail-card__num">01 // WORKPLACES</span>
+                <span class="h2-rail-card__title">Office &amp; Corporate</span>
+              </div>
+              <svg class="h2-rail-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+            <a href="#commercial-hospitality" class="h2-rail-card">
+              <div>
+                <span class="h2-rail-card__num">02 // VENUES</span>
+                <span class="h2-rail-card__title">Retail &amp; Hospitality</span>
+              </div>
+              <svg class="h2-rail-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+            <a href="#industrial" class="h2-rail-card">
+              <div>
+                <span class="h2-rail-card__num">03 // OPERATIONS</span>
+                <span class="h2-rail-card__title">Industrial Cleaning</span>
+              </div>
+              <svg class="h2-rail-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+            <a href="#industries" class="h2-rail-card">
+              <div>
+                <span class="h2-rail-card__num">04 // DIRECTORY</span>
+                <span class="h2-rail-card__title">8 Key Industries</span>
+              </div>
+              <svg class="h2-rail-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
           </div>
-          <h1 class="h2-hero__title">
-            Professional Cleaning for
-            <span class="h2-hero__title-accent">Every Type of Facility.</span>
-          </h1>
-          <p class="h2-hero__lead">
-            Each building carries its own foot traffic, surface finishes, and operating schedule. CleanSphere builds
-            tailored cleaning plans across corporate offices, customer-facing hospitality venues, and active industrial
-            premises.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: OFFICE & CORPORATE ARCHITECTURAL LEDGER + MOODBOARD -->
+  <section id="office-corporate" class="h2-corp" aria-label="Office and Corporate Cleaning">
+    <div class="container">
+      <div class="h2-corp__split">
+        <div class="reveal reveal--left">
+          <div class="h2-chapter-bar">
+            <span class="h2-chapter-num">01</span>
+            <span class="h2-chapter-label">Workplace Environments</span>
+          </div>
+          <h2 class="h2-section-title">Office &amp; Corporate Cleaning</h2>
+          <p class="h2-section-lead">
+            Structured daily and off-hours cleaning designed around shared desks, meeting hubs, glazing, and staff pantries so every office runs smoothly.
           </p>
+          <a href="service-details.html?service=office" class="h2-text-link">
+            Explore Office Cleaning Scope
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
 
-          <div class="h2-hero__actions">
-            <a href="contact.html#visit" class="h2-btn-lime">
-              Schedule a Site Visit
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
-            </a>
-            <a href="contact.html#quote" class="h2-btn-glass">
-              Request a Quote
-            </a>
-          </div>
-
-          <nav class="h2-hero__index" aria-label="Facility category quick navigation">
-            <a href="#office-corporate" class="h2-index-link">
-              <span class="h2-index-link__num">01</span>
-              <span class="h2-index-link__label">Corporate Suites</span>
-            </a>
-            <a href="#commercial-hospitality" class="h2-index-link">
-              <span class="h2-index-link__num">02</span>
-              <span class="h2-index-link__label">Retail &amp; Hospitality</span>
-            </a>
-            <a href="#industrial" class="h2-index-link">
-              <span class="h2-index-link__num">03</span>
-              <span class="h2-index-link__label">Industrial Plants</span>
-            </a>
-            <a href="#industries" class="h2-index-link">
-              <span class="h2-index-link__num">04</span>
-              <span class="h2-index-link__label">8 Key Sectors</span>
-            </a>
-          </nav>
-        </div>
-
-        <div class="h2-hero__visual">
-          <div class="h2-hero__bezel">
-            <div class="h2-hero__frame">
-              <span class="h2-hero__frame-tag">Site-Adapted Operations</span>
-              <img src="../images/home2-hero.jpg"
-                alt="CleanSphere facility specialists preparing commercial and hospitality interiors" />
-              <div class="h2-hero__dossier">
-                <div class="h2-dossier-cell">
-                  <div class="h2-dossier-cell__k">Offices</div>
-                  <div class="h2-dossier-cell__v">Suites &amp; shared workspaces</div>
-                </div>
-                <div class="h2-dossier-cell">
-                  <div class="h2-dossier-cell__k">Hospitality</div>
-                  <div class="h2-dossier-cell__v">Retail, dining &amp; hotels</div>
-                </div>
-                <div class="h2-dossier-cell">
-                  <div class="h2-dossier-cell__k">Industrial</div>
-                  <div class="h2-dossier-cell__v">Warehouses &amp; plants</div>
+          <div class="h2-ledger" id="h2-corp-ledger">
+            <div class="h2-ledger-row is-open">
+              <button type="button" class="h2-ledger-btn" aria-expanded="true">
+                <span class="h2-ledger-left"><span class="h2-ledger-idx">01</span><span class="h2-ledger-name">Corporate Offices</span></span>
+                <svg class="h2-ledger-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="h2-ledger-body">
+                <p class="h2-ledger-desc">Workstation dusting, carpet &amp; floor care, pantry maintenance, and washroom hygiene arranged before opening or after hours.</p>
+                <div class="h2-ledger-chips">
+                  <span class="h2-ledger-chip">Workstations</span>
+                  <span class="h2-ledger-chip">Pantry Hygiene</span>
+                  <span class="h2-ledger-chip">Off-Hours Crews</span>
                 </div>
               </div>
             </div>
+
+            <div class="h2-ledger-row">
+              <button type="button" class="h2-ledger-btn" aria-expanded="false">
+                <span class="h2-ledger-left"><span class="h2-ledger-idx">02</span><span class="h2-ledger-name">Business Centres</span></span>
+                <svg class="h2-ledger-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="h2-ledger-body">
+                <p class="h2-ledger-desc">Shared reception concourses, elevator touchpoint wiping, lobby floor polishing, and common tenant corridor care.</p>
+                <div class="h2-ledger-chips">
+                  <span class="h2-ledger-chip">Main Receptions</span>
+                  <span class="h2-ledger-chip">Lifts &amp; Corridors</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="h2-ledger-row">
+              <button type="button" class="h2-ledger-btn" aria-expanded="false">
+                <span class="h2-ledger-left"><span class="h2-ledger-idx">03</span><span class="h2-ledger-name">Co-working Spaces</span></span>
+                <svg class="h2-ledger-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="h2-ledger-body">
+                <p class="h2-ledger-desc">Flexible refresh schedules across hot desks, telephone pods, community seating, and high-turnover coffee zones.</p>
+                <div class="h2-ledger-chips">
+                  <span class="h2-ledger-chip">Hot Desks</span>
+                  <span class="h2-ledger-chip">Lounge Seating</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="h2-ledger-row">
+              <button type="button" class="h2-ledger-btn" aria-expanded="false">
+                <span class="h2-ledger-left"><span class="h2-ledger-idx">04</span><span class="h2-ledger-name">Meeting Rooms</span></span>
+                <svg class="h2-ledger-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="h2-ledger-body">
+                <p class="h2-ledger-desc">Interior glazing polish, boardroom table sanitization, presentation edge detailing, and chair alignment between bookings.</p>
+                <div class="h2-ledger-chips">
+                  <span class="h2-ledger-chip">Glass Partitions</span>
+                  <span class="h2-ledger-chip">Boardroom Reset</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="h2-ledger-row">
+              <button type="button" class="h2-ledger-btn" aria-expanded="false">
+                <span class="h2-ledger-left"><span class="h2-ledger-idx">05</span><span class="h2-ledger-name">Common Areas</span></span>
+                <svg class="h2-ledger-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="h2-ledger-body">
+                <p class="h2-ledger-desc">Reliable day-to-day maintenance of breakrooms, shared washrooms, stairwells, and high-traffic entry mats.</p>
+                <div class="h2-ledger-chips">
+                  <span class="h2-ledger-chip">Washroom Care</span>
+                  <span class="h2-ledger-chip">Break Lounges</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="h2-collage reveal reveal--right">
+          <div class="h2-collage__primary" data-lightbox="../images/h2-office-corporate.jpg">
+            <img src="../images/h2-office-corporate.jpg" alt="CleanSphere specialist sanitizing a corporate workspace desk" loading="lazy" />
+          </div>
+          <div class="h2-collage__secondary" data-lightbox="../images/hero-office-cleaning.jpg">
+            <img src="../images/hero-office-cleaning.jpg" alt="Team detailing glass office partitions and flooring" loading="lazy" />
+          </div>
+          <div class="h2-collage__corner" data-lightbox="../images/industry-corporate.jpg">
+            <img src="../images/industry-corporate.jpg" alt="Clean multi-desk corporate office floor" loading="lazy" />
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- SECTION 2: OFFICE & CORPORATE CLEANING (INTERACTIVE ZONE BENTO) -->
-    <section id="office-corporate" class="h2-corporate" aria-label="Office and Corporate Cleaning">
-      <div class="container">
-        <div class="h2-head reveal">
-          <div class="h2-head__left">
-            <div class="h2-kicker"><span class="h2-kicker-line" aria-hidden="true"></span>01 // Workplace Operations
-            </div>
-            <h2 class="h2-head__title">Office &amp; Corporate Cleaning</h2>
+  <!-- SECTION 3: COMMERCIAL & HOSPITALITY INTERACTIVE SPOTLIGHT STAGE -->
+  <section id="commercial-hospitality" class="h2-hosp" aria-label="Commercial and Hospitality Cleaning">
+    <div class="container">
+      <div class="h2-hosp__header reveal">
+        <div>
+          <div class="h2-chapter-bar">
+            <span class="h2-chapter-num" style="color:rgba(196,217,107,0.38)">02</span>
+            <span class="h2-chapter-label" style="color:var(--color-mint)">Customer-Facing Venues</span>
           </div>
-          <div class="h2-head__right">
-            <p class="h2-head__desc">
-              Consistent routine care and workplace hygiene support structured around corporate operating hours, shared
-              common areas, and presentation standards.
-            </p>
-            <a href="service-details.html?service=office" class="btn btn--primary btn--sm">
-              Explore Office Scope
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
-            </a>
+          <h2 class="h2-hosp__title">Commercial &amp; Hospitality Cleaning</h2>
+        </div>
+        <a href="service-details.html?service=commercial" class="h2-btn-lime" style="padding:12px 24px">
+          View Commercial Services
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+      <div class="h2-hosp__split">
+        <div class="h2-spotlight-stage reveal">
+          <img id="h2-venue-img" src="../images/industry-retail.jpg" alt="Retail and shopping showroom presentation" loading="lazy" />
+          <div class="h2-spotlight-overlay">
+            <div class="h2-spotlight-kicker" id="h2-venue-kicker">01 // Retail Presentation</div>
+            <h3 class="h2-spotlight-title" id="h2-venue-title">Retail Spaces</h3>
+            <p class="h2-spotlight-desc" id="h2-venue-desc">Fingerprint-free display glass, scuffed aisle floor polishing, and dressing-room refresh scheduled before customer doors open.</p>
           </div>
         </div>
 
-        <div class="h2-bento">
-          <div class="h2-bento__tall reveal"
-            data-lightbox="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80">
-            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1000&q=80"
-              alt="Bright corporate office corridor and glass workstations maintained clean" loading="lazy" />
-            <div class="h2-bento__overlay">
-              <span class="h2-pill-dark">Routine Daily &amp; Off-Hours Care</span>
-              <div class="showcase-title">Quiet, Non-Disruptive Workplace Upkeep</div>
-              <div class="showcase-sub">Scheduled before opening or after hours to keep teams focused</div>
-            </div>
-          </div>
-
-          <div class="h2-bento__col reveal">
-            <div class="h2-zone-panel">
-              <div class="h2-zone-tabs" role="tablist" aria-label="Corporate workspace environments">
-                <button type="button" class="h2-zone-tab is-active" role="tab" aria-selected="true"
-                  data-zone="offices">Corporate Offices</button>
-                <button type="button" class="h2-zone-tab" role="tab" aria-selected="false" data-zone="centres">Business
-                  Centres</button>
-                <button type="button" class="h2-zone-tab" role="tab" aria-selected="false"
-                  data-zone="coworking">Co-working Spaces</button>
-                <button type="button" class="h2-zone-tab" role="tab" aria-selected="false" data-zone="meetings">Meeting
-                  Rooms</button>
-                <button type="button" class="h2-zone-tab" role="tab" aria-selected="false" data-zone="common">Common
-                  Areas</button>
-              </div>
-
-              <div class="h2-zone-detail" id="h2-zone-detail" role="tabpanel">
-                <div>
-                  <h3 class="h2-zone-detail__title" id="h2-zone-title">Corporate Offices</h3>
-                  <p class="h2-zone-detail__copy" id="h2-zone-copy">
-                    Dedicated workstation dusting, floor care, glass partitioning polish, pantry refreshment, and waste
-                    separation designed for single-tenant and multi-floor offices.
-                  </p>
-                  <a href="service-details.html?service=office" class="btn btn--secondary btn--sm">View Office
-                    Details</a>
-                </div>
-                <div class="h2-zone-points" id="h2-zone-points">
-                  <div class="h2-zone-point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                      stroke-width="2.2">
-                      <polyline points="20 6 9 17 4 12" />
-                    </svg><span>Desks, workstations &amp; quiet zones</span></div>
-                  <div class="h2-zone-point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                      stroke-width="2.2">
-                      <polyline points="20 6 9 17 4 12" />
-                    </svg><span>Restroom sanitization &amp; consumables</span></div>
-                  <div class="h2-zone-point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                      stroke-width="2.2">
-                      <polyline points="20 6 9 17 4 12" />
-                    </svg><span>Early morning or evening crew scheduling</span></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="h2-bento__thumbs">
-              <div class="h2-thumb-card" data-lightbox="../images/hero-office-cleaning.jpg">
-                <img src="../images/hero-office-cleaning.jpg"
-                  alt="CleanSphere commercial team maintaining executive office areas" loading="lazy" />
-                <div class="showcase-overlay">
-                  <div class="showcase-title">Executive &amp; Reception Suites</div>
-                  <div class="showcase-sub">Crisp first impressions for staff and guests</div>
-                </div>
-              </div>
-            </div>
-            <div class="h2-thumb-card" data-lightbox="../images/industry-corporate.jpg">
-              <img src="../images/industry-corporate.jpg" alt="Spacious glass corporate office and boardroom area"
-                loading="lazy" />
-              <div class="showcase-overlay">
-                <div class="showcase-title">Boardrooms &amp; Meeting Hubs</div>
-                <div class="showcase-sub">Reset tables, glazing &amp; high-touch handles</div>
-              </div>
-            </div>
-          </div>
+        <div class="h2-venue-selector reveal reveal--delay-1" id="h2-venue-selector" role="listbox" aria-label="Commercial venue selector">
+          <button type="button" class="h2-venue-btn is-active" data-venue="retail">
+            <span><span class="h2-venue-btn__idx">01</span><span class="h2-venue-btn__label">Retail Spaces</span></span>
+            <span class="h2-venue-btn__hint">Storefronts</span>
+          </button>
+          <button type="button" class="h2-venue-btn" data-venue="malls">
+            <span><span class="h2-venue-btn__idx">02</span><span class="h2-venue-btn__label">Shopping Centres</span></span>
+            <span class="h2-venue-btn__hint">Concourses</span>
+          </button>
+          <button type="button" class="h2-venue-btn" data-venue="hotels">
+            <span><span class="h2-venue-btn__idx">03</span><span class="h2-venue-btn__label">Hotels &amp; Guest Lounges</span></span>
+            <span class="h2-venue-btn__hint">Public Areas</span>
+          </button>
+          <button type="button" class="h2-venue-btn" data-venue="restaurants">
+            <span><span class="h2-venue-btn__idx">04</span><span class="h2-venue-btn__label">Restaurants &amp; Dining</span></span>
+            <span class="h2-venue-btn__hint">Front of House</span>
+          </button>
+          <button type="button" class="h2-venue-btn" data-venue="showrooms">
+            <span><span class="h2-venue-btn__idx">05</span><span class="h2-venue-btn__label">Showrooms &amp; Galleries</span></span>
+            <span class="h2-venue-btn__hint">High-Gloss Floors</span>
+          </button>
+          <button type="button" class="h2-venue-btn" data-venue="customer">
+            <span><span class="h2-venue-btn__idx">06</span><span class="h2-venue-btn__label">Customer-Facing Facilities</span></span>
+            <span class="h2-venue-btn__hint">Visitor Suites</span>
+          </button>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- SECTION 3: COMMERCIAL & HOSPITALITY CLEANING (DEEP CONTRAST LOOKBOOK) -->
-    <section id="commercial-hospitality" class="h2-hospitality" aria-label="Commercial and Hospitality Cleaning">
-      <div class="container" style="position:relative;z-index:1;">
-        <div class="h2-head h2-head--dark reveal">
-          <div class="h2-head__left">
-            <div class="h2-kicker h2-kicker--mint"><span class="h2-kicker-line" aria-hidden="true"></span>02 //
-              Customer-Facing Venues</div>
-            <h2 class="h2-head__title">Commercial &amp; Hospitality Cleaning</h2>
+  <!-- SECTION 4: INDUSTRIAL FILMSTRIP & ARCHITECTURAL RULED DOSSIER -->
+  <section id="industrial" class="h2-ind" aria-label="Industrial Cleaning">
+    <div class="container">
+      <div class="h2-ind__top reveal">
+        <div>
+          <div class="h2-chapter-bar">
+            <span class="h2-chapter-num">03</span>
+            <span class="h2-chapter-label">Industrial &amp; Logistics</span>
           </div>
-          <div class="h2-head__right">
-            <p class="h2-head__desc">
-              Every visible floor, display fixture, and dining area reflects directly on visitor trust. Our teams
-              coordinate around peak customer hours to keep front-of-house environments spotless.
-            </p>
-            <a href="service-details.html?service=commercial" class="h2-btn-lime"
-              style="padding:11px 22px;font-size:0.82rem;">
-              View Commercial Services
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
-            </a>
-          </div>
+          <h2 class="h2-section-title" style="margin-bottom:0">Industrial Cleaning</h2>
         </div>
+        <a href="contact.html#visit" class="btn btn--primary">
+          Book Industrial Walkthrough
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
 
-        <div class="h2-lookbook">
-          <div class="h2-lookbook__feature reveal" data-lightbox="../images/industry-hospitality.jpg">
-            <img src="../images/industry-hospitality.jpg"
-              alt="Clean modern restaurant and dining interior prepared for guests" loading="lazy" />
-            <div class="showcase-overlay">
-              <span class="h2-pill-dark">Guest &amp; Customer Experience</span>
-              <div class="showcase-title">Restaurants, Dining &amp; Hospitality Venues</div>
-              <div class="showcase-sub">Floor polish, seating refresh &amp; washroom readiness between services</div>
-            </div>
-
-            <div class="h2-lookbook__right reveal">
-              <div class="h2-lookbook__duo">
-                <div class="h2-lookbook__small" data-lightbox="../images/housekeeping-lounge.jpg">
-                  <img src="../images/housekeeping-lounge.jpg"
-                    alt="Hospitality hotel property entrance and guest lounge" loading="lazy" />
-                  <div class="showcase-overlay">
-                    <div class="showcase-title">Hotels &amp; Lobbies</div>
-                    <div class="showcase-sub">Guest corridors &amp; public lounges</div>
-                  </div>
-                </div>
-                <div class="h2-lookbook__small" data-lightbox="../images/industry-retail.jpg">
-                  <img src="../images/industry-retail.jpg"
-                    alt="Clean modern retail showroom floor and merchandising displays" loading="lazy" />
-                  <div class="showcase-overlay">
-                    <div class="showcase-title">Retail &amp; Showrooms</div>
-                    <div class="showcase-sub">Storefront glass &amp; display aisles</div>
-                  </div>
-                </div>
-
-                <div class="h2-venue-matrix">
-                  <div class="h2-venue-matrix__head">Venues &amp; Front-of-House Properties Covered</div>
-                  <div class="h2-venue-grid">
-                    <div class="h2-venue-item"><span class="h2-venue-item__num">01</span><span
-                        class="h2-venue-item__name">Retail Spaces</span></div>
-                    <div class="h2-venue-item"><span class="h2-venue-item__num">02</span><span
-                        class="h2-venue-item__name">Shopping Centres</span></div>
-                    <div class="h2-venue-item"><span class="h2-venue-item__num">03</span><span
-                        class="h2-venue-item__name">Hotels &amp; Guest Lounges</span></div>
-                    <div class="h2-venue-item"><span class="h2-venue-item__num">04</span><span
-                        class="h2-venue-item__name">Restaurants &amp; Dining</span></div>
-                    <div class="h2-venue-item"><span class="h2-venue-item__num">05</span><span
-                        class="h2-venue-item__name">Showrooms &amp; Galleries</span></div>
-                    <div class="h2-venue-item"><span class="h2-venue-item__num">06</span><span
-                        class="h2-venue-item__name">Customer-Facing Facilities</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-    </section>
-
-    <!-- SECTION 4: INDUSTRIAL CLEANING (OPERATIONAL PLATES & ALIGNMENT STRIP) -->
-    <section id="industrial" class="h2-industrial" aria-label="Industrial Cleaning">
-      <div class="container">
-        <div class="h2-head reveal">
-          <div class="h2-head__left">
-            <div class="h2-kicker"><span class="h2-kicker-line" aria-hidden="true"></span>03 // Industrial &amp;
-              Logistics</div>
-            <h2 class="h2-head__title">Industrial Cleaning</h2>
-          </div>
-          <div class="h2-head__right">
-            <p class="h2-head__desc">
-              Large-footprint premises require disciplined routines adapted directly to site layouts, shift schedules,
-              floor surfaces, and on-site safety requirements.
-            </p>
-            <a href="contact.html#visit" class="btn btn--primary btn--sm">
-              Book Industrial Assessment
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
-            </a>
-          </div>
+      <div class="h2-filmstrip reveal">
+        <div class="h2-film-item" data-lightbox="../images/industrial-floor-care.jpg">
+          <img src="../images/industrial-floor-care.jpg" alt="Mechanical scrubbing on large industrial production floor" loading="lazy" />
+          <span class="h2-film-tag">Production Floor &amp; Scrubber Care</span>
         </div>
-
-        <div class="h2-trio reveal">
-          <div class="h2-plate" data-lightbox="../images/industrial-floor-care.jpg">
-            <img src="../images/industrial-floor-care.jpg"
-              alt="Mechanical scrubbing on large commercial and industrial facility floor" loading="lazy" />
-            <div class="h2-plate__cap">
-              <div class="h2-plate__title">Factories &amp; Production Premises</div>
-              <div class="h2-plate__sub">Floor care &amp; aisle upkeep around shift changeovers</div>
-            </div>
-          </div>
+        <div class="h2-film-item" data-lightbox="../images/industry-warehousing.jpg">
+          <img src="../images/industry-warehousing.jpg" alt="Organized distribution warehouse racking and pallet aisles" loading="lazy" />
+          <span class="h2-film-tag">Warehouse Racking Lanes</span>
         </div>
-        <div class="h2-plate" data-lightbox="../images/industry-warehousing.jpg">
-          <img src="../images/industry-warehousing.jpg" alt="Clean organized warehouse racking and clear storage aisles"
-            loading="lazy" />
-          <div class="h2-plate__cap">
-            <div class="h2-plate__title">Warehouses &amp; Storage Areas</div>
-            <div class="h2-plate__sub">High-bay dust removal &amp; clear pallet traffic lanes</div>
-          </div>
-        </div>
-        <div class="h2-plate" data-lightbox="../images/industry-manufacturing.jpg">
-          <img src="../images/industry-manufacturing.jpg"
-            alt="Maintained industrial warehouse loading corridor and bay floors" loading="lazy" />
-          <div class="h2-plate__cap">
-            <div class="h2-plate__title">Dispatch &amp; Industrial Corridors</div>
-            <div class="h2-plate__sub">Loading aprons, staff amenities &amp; site offices</div>
-          </div>
-        </div>
-
-        <div class="h2-ops-strip reveal">
-          <div class="h2-ops-card">
-            <div class="h2-ops-card__top">
-              <div class="h2-ops-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="2" y="7" width="20" height="14" rx="2" />
-                  <path d="M16 7V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v3" />
-                </svg>
-              </div>
-              <span class="h2-ops-card__num">01 / FACTORIES</span>
-            </div>
-            <h3 class="h2-ops-card__title">Factories &amp; Production Facilities</h3>
-            <p class="h2-ops-card__desc">Organized cleaning of walkways, production perimeters, locker rooms, and break
-              areas aligned cleanly around plant shifts.</p>
-          </div>
-
-          <div class="h2-ops-card">
-            <div class="h2-ops-card__top">
-              <div class="h2-ops-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path
-                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-                  <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
-                  <line x1="12" y1="22.08" x2="12" y2="12" />
-                </svg>
-              </div>
-              <span class="h2-ops-card__num">02 / WAREHOUSING</span>
-            </div>
-            <h3 class="h2-ops-card__title">Warehouses &amp; Storage Areas</h3>
-            <p class="h2-ops-card__desc">Regular sweeping, machine scrubbing of concrete aisles, debris clearing, and
-              dockside sanitation for orderly inventory flow.</p>
-          </div>
-
-          <div class="h2-ops-card">
-            <div class="h2-ops-card__top">
-              <div class="h2-ops-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                </svg>
-              </div>
-              <span class="h2-ops-card__num">03 / SITE ALIGNMENT</span>
-            </div>
-            <h3 class="h2-ops-card__title">Adapted to Site Conditions</h3>
-            <p class="h2-ops-card__desc">Procedures are defined after an in-person walkthrough to match PPE protocols,
-              marked equipment zones, and site safety rules.</p>
-          </div>
+        <div class="h2-film-item" data-lightbox="../images/industry-manufacturing.jpg">
+          <img src="../images/industry-manufacturing.jpg" alt="Clean industrial factory bay and dispatch floor" loading="lazy" />
+          <span class="h2-film-tag">Factory Dispatch Corridors</span>
         </div>
       </div>
-    </section>
 
-    <!-- SECTION 5: INDUSTRIES WE SERVE (FILTERABLE ARCHITECTURAL DIRECTORY) -->
-    <section id="industries" class="h2-industries" aria-label="Industries We Serve">
-      <div class="container">
-        <div class="h2-head reveal">
-          <div class="h2-head__left">
-            <div class="h2-kicker"><span class="h2-kicker-line" aria-hidden="true"></span>04 // Multi-Sector Expertise
-            </div>
-            <h2 class="h2-head__title">Industries We Serve</h2>
-          </div>
-          <div class="h2-head__right">
-            <p class="h2-head__desc">
-              Explore all eight core building categories supported by CleanSphere's trained teams across corporate,
-              public, retail, and industrial operations.
-            </p>
-          </div>
+      <div class="h2-ruled-cols reveal">
+        <div class="h2-ruled-col">
+          <div class="h2-ruled-col__k">01 // Production Sites</div>
+          <h3 class="h2-ruled-col__t">Factories &amp; Industrial Premises</h3>
+          <p class="h2-ruled-col__d">Structured perimeter floor care, locker rooms, and staff breakrooms aligned around plant shift changeovers.</p>
         </div>
-
-        <div class="h2-filter-bar reveal" role="group" aria-label="Filter industries by category">
-          <button type="button" class="h2-filter-pill is-active" data-sector-filter="all">All Sectors (8)</button>
-          <button type="button" class="h2-filter-pill" data-sector-filter="corporate">Corporate &amp; Civic</button>
-          <button type="button" class="h2-filter-pill" data-sector-filter="commercial">Retail &amp; Hospitality</button>
-          <button type="button" class="h2-filter-pill" data-sector-filter="industrial">Industrial &amp;
-            Logistics</button>
+        <div class="h2-ruled-col">
+          <div class="h2-ruled-col__k">02 // Distribution Grounds</div>
+          <h3 class="h2-ruled-col__t">Warehouses &amp; Storage Areas</h3>
+          <p class="h2-ruled-col__d">Regular sweeping, machine concrete scrubbing, loading bay dust clearing, and dispatch office upkeep.</p>
         </div>
-
-        <div class="h2-sector-grid reveal" id="h2-sector-grid">
-          <article class="h2-sector-card" data-sector="corporate">
-            <div class="h2-sector-card__media">
-              <span class="h2-sector-card__idx">01</span>
-              <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=700&q=80"
-                alt="Corporate and Offices interior" loading="lazy" />
-            </div>
-            <div class="h2-sector-card__body">
-              <h3 class="h2-sector-card__title">Corporate &amp; Offices</h3>
-              <p class="h2-sector-card__desc">Workstations, executive floors, conference hubs, and reception lobbies.
-              </p>
-              <a href="contact.html#quote" class="h2-sector-card__link">Request Scope <svg width="13" height="13"
-                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg></a>
-            </div>
-          </article>
-
-          <article class="h2-sector-card" data-sector="commercial">
-            <div class="h2-sector-card__media">
-              <span class="h2-sector-card__idx">02</span>
-              <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=700&q=80"
-                alt="Retail and Shopping showroom" loading="lazy" />
-            </div>
-            <div class="h2-sector-card__body">
-              <h3 class="h2-sector-card__title">Retail &amp; Shopping</h3>
-              <p class="h2-sector-card__desc">Storefronts, shopping concourses, trial rooms, and stockrooms.</p>
-              <a href="contact.html#quote" class="h2-sector-card__link">Request Scope <svg width="13" height="13"
-                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg></a>
-            </div>
-          </article>
-
-          <article class="h2-sector-card" data-sector="commercial">
-            <div class="h2-sector-card__media">
-              <span class="h2-sector-card__idx">03</span>
-              <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=700&q=80"
-                alt="Hospitality hotel lobby and guest area" loading="lazy" />
-            </div>
-            <div class="h2-sector-card__body">
-              <h3 class="h2-sector-card__title">Hospitality</h3>
-              <p class="h2-sector-card__desc">Hotels, restaurants, public lounges, event venues, and waiting suites.</p>
-              <a href="contact.html#quote" class="h2-sector-card__link">Request Scope <svg width="13" height="13"
-                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg></a>
-            </div>
-          </article>
-
-          <article class="h2-sector-card" data-sector="corporate">
-            <div class="h2-sector-card__media">
-              <span class="h2-sector-card__idx">04</span>
-              <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=700&q=80"
-                alt="Healthcare facility waiting area and clean corridor" loading="lazy" />
-            </div>
-            <div class="h2-sector-card__body">
-              <h3 class="h2-sector-card__title">Healthcare Facilities</h3>
-              <p class="h2-sector-card__desc">Routine front-desk, waiting lounge, corridor, and administrative floor
-                hygiene support.</p>
-              <a href="contact.html#quote" class="h2-sector-card__link">Request Scope <svg width="13" height="13"
-                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg></a>
-            </div>
-          </article>
-
-          <article class="h2-sector-card" data-sector="corporate">
-            <div class="h2-sector-card__media">
-              <span class="h2-sector-card__idx">05</span>
-              <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=700&q=80"
-                alt="Educational institution classroom and learning interior" loading="lazy" />
-            </div>
-            <div class="h2-sector-card__body">
-              <h3 class="h2-sector-card__title">Educational Institutions</h3>
-              <p class="h2-sector-card__desc">Schools, training campuses, libraries, lecture halls, and shared
-                corridors.</p>
-              <a href="contact.html#quote" class="h2-sector-card__link">Request Scope <svg width="13" height="13"
-                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg></a>
-            </div>
-          </article>
-
-          <article class="h2-sector-card" data-sector="industrial">
-            <div class="h2-sector-card__media">
-              <span class="h2-sector-card__idx">06</span>
-              <img src="../images/industrial-floor-care.jpg" alt="Manufacturing floor maintenance" loading="lazy" />
-            </div>
-            <div class="h2-sector-card__body">
-              <h3 class="h2-sector-card__title">Manufacturing</h3>
-              <p class="h2-sector-card__desc">Factory walkways, industrial facility floors, washrooms, and crew
-                breakrooms.</p>
-              <a href="contact.html#quote" class="h2-sector-card__link">Request Scope <svg width="13" height="13"
-                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg></a>
-            </div>
-          </article>
-
-          <article class="h2-tile h2-tile--wide" data-sector="industrial">
-            <img src="../images/industry-warehousing.jpg" alt="Warehousing and logistics center racking"
-              loading="lazy" />
-            <div class="h2-tile__scrim">
-              <div class="h2-tile__top">
-                <span class="h2-tile__num">07</span>
-                <a href="contact.html#quote" class="h2-tile__scope">Request Scope &rarr;</a>
-              </div>
-              <div>
-                <h3 class="h2-tile__title">Warehousing &amp; Logistics</h3>
-                <p class="h2-tile__desc">Pallet aisles, distribution floors, loading bays, and dispatch offices.</p>
-              </div>
-          </article>
-
-          <article class="h2-tile h2-tile--wide" data-sector="commercial">
-            <img src="../images/industry-commercial.jpg" alt="Commercial building glass atrium interior"
-              loading="lazy" />
-            <div class="h2-tile__scrim">
-              <div class="h2-tile__top">
-                <span class="h2-tile__num">08</span>
-                <a href="contact.html#quote" class="h2-tile__scope">Request Scope &rarr;</a>
-              </div>
-              <div class="h2-sector-card__body">
-                <h3 class="h2-sector-card__title">Commercial Buildings</h3>
-                <p class="h2-sector-card__desc">Multi-tenant atriums, elevators, stairwells, and property common zones.
-                </p>
-                <a href="contact.html#quote" class="h2-sector-card__link">Request Scope <svg width="13" height="13"
-                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <line x1="5" y1="12" x2="19" y2="12" />
-                    <polyline points="12 5 19 12 12 19" />
-                  </svg></a>
-              </div>
-          </article>
+        <div class="h2-ruled-col">
+          <div class="h2-ruled-col__k">03 // Safety Review</div>
+          <h3 class="h2-ruled-col__t">Adapted to Site Conditions</h3>
+          <p class="h2-ruled-col__d">Every program follows an in-person walkthrough to observe marked safety lanes, PPE rules, and operational conditions.</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- SECTION 6: SITE VISIT & CUSTOM PROPOSAL CTA BANNER -->
-    <section class="h2-cta-wrap" aria-label="Site assessment call to action">
-      <div class="container">
-        <div class="h2-cta-card reveal">
-          <div class="h2-cta-card__ring" aria-hidden="true"></div>
-          <div>
-            <div class="h2-kicker h2-kicker--mint"><span class="h2-kicker-line" aria-hidden="true"></span>Site
-              Assessment &amp; Proposal</div>
-            <h2 class="h2-cta-card__title">Schedule a Walkthrough Tailored to Your Facility.</h2>
-            <p class="h2-cta-card__desc">
-              Our coordination team conducts on-site facility reviews to evaluate floor surfaces, foot traffic, and
-              shift windows before preparing a clear cleaning proposal.
-            </p>
-            <div class="h2-hero__actions" style="margin-bottom:0;">
-              <a href="contact.html#visit" class="h2-btn-lime">
-                Schedule a Site Visit
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </a>
-              <a href="contact.html#quote" class="h2-btn-glass">Request a Quote</a>
-            </div>
+  <!-- SECTION 5: ASYMMETRIC PHOTOGRAPHIC MOSAIC (INDUSTRIES WE SERVE) -->
+  <section id="industries" class="h2-sectors" aria-label="Industries We Serve">
+    <div class="container">
+      <div class="h2-sectors__bar reveal">
+        <div>
+          <div class="h2-chapter-bar">
+            <span class="h2-chapter-num">04</span>
+            <span class="h2-chapter-label">Eight Core Building Sectors</span>
           </div>
+          <h2 class="h2-section-title" style="margin-bottom:0">Industries We Serve</h2>
+        </div>
 
-          <div class="h2-cta-steps" aria-label="Facility assessment workflow">
-            <div class="h2-cta-step">
-              <span class="h2-cta-step__num">01</span>
-              <div>
-                <div class="h2-cta-step__title">On-Site Facility Inspection</div>
-                <div class="h2-cta-step__desc">Evaluate work zones, floor types, rest areas, and entry access.</div>
-              </div>
-            </div>
-            <div class="h2-cta-step">
-              <span class="h2-cta-step__num">02</span>
-              <div>
-                <div class="h2-cta-step__title">Customized Scope &amp; Schedule</div>
-                <div class="h2-cta-step__desc">Align frequency and crew hours around active staff or customer traffic.
-                </div>
-              </div>
-            </div>
-            <div class="h2-cta-step">
-              <span class="h2-cta-step__num">03</span>
-              <div>
-                <div class="h2-cta-step__title">Clear Proposal &amp; Launch</div>
-                <div class="h2-cta-step__desc">Transparent service scope with supervised commercial teams.</div>
-              </div>
-            </div>
-          </div>
+        <div class="h2-filter-group" role="group" aria-label="Filter industries by category">
+          <button type="button" class="h2-filter-btn is-active" data-sector-filter="all">All Sectors (8)</button>
+          <button type="button" class="h2-filter-btn" data-sector-filter="corporate">Corporate &amp; Civic</button>
+          <button type="button" class="h2-filter-btn" data-sector-filter="commercial">Retail &amp; Hospitality</button>
+          <button type="button" class="h2-filter-btn" data-sector-filter="industrial">Industrial &amp; Logistics</button>
         </div>
       </div>
-    </section>
-  </main>
+
+      <div class="h2-mosaic reveal" id="h2-sector-grid">
+        <article class="h2-tile h2-tile--wide" data-sector="corporate">
+          <img src="../images/industry-corporate.jpg" alt="Corporate and Offices interior" loading="lazy" />
+          <div class="h2-tile__scrim">
+            <div class="h2-tile__top">
+              <span class="h2-tile__num">01</span>
+              <a href="contact.html#quote" class="h2-tile__scope">Request Scope &rarr;</a>
+            </div>
+            <div>
+              <h3 class="h2-tile__title">Corporate &amp; Offices</h3>
+              <p class="h2-tile__desc">Workstations, executive floors, conference hubs, and reception lobbies.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="h2-tile" data-sector="commercial">
+          <img src="../images/industry-retail.jpg" alt="Retail and Shopping showroom" loading="lazy" />
+          <div class="h2-tile__scrim">
+            <div class="h2-tile__top">
+              <span class="h2-tile__num">02</span>
+              <a href="contact.html#quote" class="h2-tile__scope">Scope &rarr;</a>
+            </div>
+            <div>
+              <h3 class="h2-tile__title">Retail &amp; Shopping</h3>
+              <p class="h2-tile__desc">Storefronts, shopping concourses, and display floors.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="h2-tile" data-sector="commercial">
+          <img src="../images/industry-hospitality.jpg" alt="Hospitality dining and guest area" loading="lazy" />
+          <div class="h2-tile__scrim">
+            <div class="h2-tile__top">
+              <span class="h2-tile__num">03</span>
+              <a href="contact.html#quote" class="h2-tile__scope">Scope &rarr;</a>
+            </div>
+            <div>
+              <h3 class="h2-tile__title">Hospitality</h3>
+              <p class="h2-tile__desc">Hotels, restaurants, public lounges, and event suites.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="h2-tile" data-sector="corporate">
+          <img src="../images/industry-healthcare.jpg" alt="Healthcare facility reception and waiting lounge" loading="lazy" />
+          <div class="h2-tile__scrim">
+            <div class="h2-tile__top">
+              <span class="h2-tile__num">04</span>
+              <a href="contact.html#quote" class="h2-tile__scope">Scope &rarr;</a>
+            </div>
+            <div>
+              <h3 class="h2-tile__title">Healthcare Facilities</h3>
+              <p class="h2-tile__desc">Routine waiting areas, receptions, corridors, and administrative upkeep.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="h2-tile" data-sector="corporate">
+          <img src="../images/industry-education.jpg" alt="Educational institution lecture hall and interior" loading="lazy" />
+          <div class="h2-tile__scrim">
+            <div class="h2-tile__top">
+              <span class="h2-tile__num">05</span>
+              <a href="contact.html#quote" class="h2-tile__scope">Scope &rarr;</a>
+            </div>
+            <div>
+              <h3 class="h2-tile__title">Educational Institutions</h3>
+              <p class="h2-tile__desc">Schools, training campuses, libraries, and lecture halls.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="h2-tile h2-tile--wide" data-sector="industrial">
+          <img src="../images/industry-manufacturing.jpg" alt="Manufacturing facility floor maintenance" loading="lazy" />
+          <div class="h2-tile__scrim">
+            <div class="h2-tile__top">
+              <span class="h2-tile__num">06</span>
+              <a href="contact.html#quote" class="h2-tile__scope">Request Scope &rarr;</a>
+            </div>
+            <div>
+              <h3 class="h2-tile__title">Manufacturing</h3>
+              <p class="h2-tile__desc">Factory walkways, production perimeters, washrooms, and crew breakrooms.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="h2-tile h2-tile--wide" data-sector="industrial">
+          <img src="../images/industry-warehousing.jpg" alt="Warehousing and logistics center racking" loading="lazy" />
+          <div class="h2-tile__scrim">
+            <div class="h2-tile__top">
+              <span class="h2-tile__num">07</span>
+              <a href="contact.html#quote" class="h2-tile__scope">Request Scope &rarr;</a>
+            </div>
+            <div>
+              <h3 class="h2-tile__title">Warehousing &amp; Logistics</h3>
+              <p class="h2-tile__desc">Pallet aisles, distribution floors, loading bays, and dispatch offices.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="h2-tile h2-tile--wide" data-sector="commercial">
+          <img src="../images/industry-commercial.jpg" alt="Commercial building glass atrium interior" loading="lazy" />
+          <div class="h2-tile__scrim">
+            <div class="h2-tile__top">
+              <span class="h2-tile__num">08</span>
+              <a href="contact.html#quote" class="h2-tile__scope">Request Scope &rarr;</a>
+            </div>
+            <div>
+              <h3 class="h2-tile__title">Commercial Buildings</h3>
+              <p class="h2-tile__desc">Multi-tenant atriums, lifts, stairwells, and property common zones.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: FULL-BLEED CLOSING SITE ASSESSMENT CURTAIN -->
+  <section class="h2-finale" aria-label="Site assessment call to action">
+    <div class="container">
+      <div class="h2-finale__inner reveal">
+        <div class="h2-pill-eyebrow">
+          <span class="h2-pill-eyebrow__dot" aria-hidden="true"></span>
+          Site Assessment &amp; Customized Proposal
+        </div>
+        <h2 class="h2-finale__title">Plan a Cleaning Program Built Around Your Facility.</h2>
+        <p class="h2-finale__desc">
+          Invite our coordination team for a facility walkthrough to assess floor surfaces, foot traffic, and preferred crew schedules before preparing your customized proposal.
+        </p>
+
+        <div class="h2-finale__steps">
+          <div class="h2-finale__step"><span>01</span> On-Site Walkthrough</div>
+          <div class="h2-finale__step"><span>02</span> Custom Scope &amp; Shift Plan</div>
+          <div class="h2-finale__step"><span>03</span> Clear Proposal &amp; Launch</div>
+        </div>
+
+        <div class="h2-hero-ctas">
+          <a href="contact.html#visit" class="h2-btn-lime">
+            Schedule a Site Visit
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="contact.html#quote" class="h2-btn-glass">Request a Quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
   <footer class="footer" aria-label="Site footer">
     <div class="container">
@@ -2091,40 +1592,18 @@
           </a>
           <p class="footer-desc">Commercial cleaning and facility maintenance tailored to workplaces, retail venues,
             hospitality properties, and industrial premises.</p>
+          <div class="footer-region-pill">
+            <div class="footer-region-head">
+              <span class="footer-region-dot" aria-hidden="true"></span>
+              <span class="footer-region-city">Kochi, Kerala</span>
+            </div>
+            <span class="footer-region-scope">Commercial &amp; Industrial Care</span>
+          </div>
           <div class="footer-social">
-            <button type="button" class="social-btn" aria-label="LinkedIn" data-info-modal
-              data-info-title="LinkedIn Profile Placeholder"
-              data-info-body="Connect your organization's official LinkedIn profile URL here when deploying CleanSphere."><svg
-                width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                <rect x="2" y="9" width="4" height="12" />
-                <circle cx="4" cy="4" r="2" />
-              </svg></button>
-            <button type="button" class="social-btn" aria-label="Instagram" data-info-modal
-              data-info-title="Instagram Profile Placeholder"
-              data-info-body="Connect your organization's official Instagram profile URL here when deploying CleanSphere."><svg
-                width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-              </svg></button>
-            <button type="button" class="social-btn" aria-label="WhatsApp" data-info-modal
-              data-info-title="WhatsApp Contact Placeholder"
-              data-info-body="Add your verified WhatsApp business number link here when configuring contact details."><svg
-                width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path
-                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-              </svg></button>
-            <button type="button" class="social-btn" aria-label="X (Twitter)" data-info-modal
-              data-info-title="X Profile Placeholder"
-              data-info-body="Connect your organization's official X profile URL here when deploying CleanSphere."><svg
-                width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path
-                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-              </svg></button>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="https://wa.me/919846000100?text=Hello%20CleanSphere%2C%20I%20would%20like%20to%20enquire%20about%20cleaning%20services." target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+            <a href="https://x.com/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="X (Twitter)"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
           </div>
         </div>
         <div>
@@ -2163,38 +1642,34 @@
         </div>
         <div>
           <div class="footer-col-title">Contact Info</div>
-          <div class="footer-contact-item">
-            <div class="footer-contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg></div>
-            <div>
-              <div class="footer-contact-label">Office Address</div>
-              <div class="footer-contact-value">Kochi<br>Kerala, India</div>
-            </div>
-          </div>
-          <div class="footer-contact-item">
-            <div class="footer-contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2">
-                <path
-                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42C1.5 2.84 1.99 2.3 2.61 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L6.91 9.91a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-              </svg></div>
-            <div>
-              <div class="footer-contact-label">Phone</div>
-              <div class="footer-contact-value">+91 484 200 0100</div>
-            </div>
-          </div>
-          <div class="footer-contact-item">
-            <div class="footer-contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                <polyline points="22,6 12,13 2,6" />
-              </svg></div>
-            <div>
-              <div class="footer-contact-label">Email</div>
-              <div class="footer-contact-value">contact@cleansphere.com</div>
-            </div>
+          <div class="footer-contact-list">
+            <a href="https://www.google.com/maps/search/?api=1&query=Kochi%2C%20Kerala%2C%20India" target="_blank" rel="noopener noreferrer" class="footer-contact-item">
+              <div class="footer-contact-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <div class="footer-contact-label">Office Address</div>
+                <div class="footer-contact-value">Kochi<br>Kerala, India</div>
+              </div>
+            </a>
+            <a href="tel:+914842000100" class="footer-contact-item">
+              <div class="footer-contact-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42C1.5 2.84 1.99 2.3 2.61 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L6.91 9.91a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="footer-contact-label">Phone</div>
+                <div class="footer-contact-value">+91 484 200 0100</div>
+              </div>
+            </a>
+            <a href="mailto:contact@cleansphere.com" class="footer-contact-item">
+              <div class="footer-contact-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <div class="footer-contact-label">Email</div>
+                <div class="footer-contact-value">contact@cleansphere.com</div>
+              </div>
+            </a>
           </div>
         </div>
       </div>
@@ -2236,105 +1711,116 @@
   <script src="../js/main.js"></script>
 
   <script id="h2-interactions">
-    (function () {
-      var zoneData = {
-        offices: {
-          title: 'Corporate Offices',
-          copy: 'Dedicated workstation dusting, floor care, glass partitioning polish, pantry refreshment, and waste separation designed for single-tenant and multi-floor offices.',
-          points: [
-            'Desks, workstations & quiet zones',
-            'Restroom sanitization & consumables',
-            'Early morning or evening crew scheduling'
-          ]
-        },
-        centres: {
-          title: 'Business Centres',
-          copy: 'Coordinated lobby presentation, shared reception care, elevator touchpoint wiping, and corridor floor upkeep for multi-suite commercial complexes.',
-          points: [
-            'Main lobbies, security desks & atriums',
-            'High-traffic corridor & lift maintenance',
-            'Tenant suite turnaround flexibility'
-          ]
-        },
-        coworking: {
-          title: 'Co-working Spaces',
-          copy: 'Rapid refresh cycles across hot desks, telephone booths, community lounges, and shared pantries to support continuous daily member turnover.',
-          points: [
-            'Hot-desk sanitization & surface reset',
-            'Lounge upholstery & coffee bar upkeep',
-            'Midday porter & evening deep pass options'
-          ]
-        },
-        meetings: {
-          title: 'Meeting Rooms',
-          copy: 'Precision surface cleaning for boardroom tables, glass walls, presentation consoles, seating alignment, and high-touch door hardware between sessions.',
-          points: [
-            'Fingerprint-free interior glass panels',
-            'Tabletop, screen edge & armrest detailing',
-            'Quick room reset before client briefings'
-          ]
-        },
-        common: {
-          title: 'Common Areas',
-          copy: 'Consistent care for stairwells, washrooms, kitchenettes, staff break lounges, and entry mats so shared building areas stay fresh all week.',
-          points: [
-            'Entryway matting & floor polish',
-            'Breakroom sinks, counters & appliance fronts',
-            'Scheduled replenishment checkups'
-          ]
-        }
-      };
-
-      var tabs = document.querySelectorAll('.h2-zone-tab');
-      var titleEl = document.getElementById('h2-zone-title');
-      var copyEl = document.getElementById('h2-zone-copy');
-      var pointsEl = document.getElementById('h2-zone-points');
-
-      function checkSvg() {
-        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>';
+(function () {
+  // Section 2: Interactive Ledger Accordion
+  var ledgerRows = document.querySelectorAll('#h2-corp-ledger .h2-ledger-row');
+  ledgerRows.forEach(function (row) {
+    var btn = row.querySelector('.h2-ledger-btn');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var wasOpen = row.classList.contains('is-open');
+      ledgerRows.forEach(function (r) {
+        r.classList.remove('is-open');
+        var b = r.querySelector('.h2-ledger-btn');
+        if (b) b.setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) {
+        row.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
       }
+    });
+  });
 
-      tabs.forEach(function (tab) {
-        tab.addEventListener('click', function () {
-          var key = tab.getAttribute('data-zone');
-          var info = zoneData[key];
-          if (!info) return;
-          tabs.forEach(function (t) {
-            t.classList.remove('is-active');
-            t.setAttribute('aria-selected', 'false');
-          });
-          tab.classList.add('is-active');
-          tab.setAttribute('aria-selected', 'true');
-          if (titleEl) titleEl.textContent = info.title;
-          if (copyEl) copyEl.textContent = info.copy;
-          if (pointsEl) {
-            pointsEl.innerHTML = info.points.map(function (pt) {
-              return '<div class="h2-zone-point">' + checkSvg() + '<span>' + pt + '</span></div>';
-            }).join('');
-          }
-        });
+  // Section 3: Interactive Hospitality & Commercial Spotlight Stage
+  var venueData = {
+    retail: {
+      img: '../images/industry-retail.jpg',
+      alt: 'Retail and shopping showroom presentation',
+      kicker: '01 // Retail Presentation',
+      title: 'Retail Spaces',
+      desc: 'Fingerprint-free display glass, scuffed aisle floor polishing, and dressing-room refresh scheduled before customer doors open.'
+    },
+    malls: {
+      img: '../images/industry-commercial.jpg',
+      alt: 'Multi-level commercial shopping centre atrium',
+      kicker: '02 // Public Concourses',
+      title: 'Shopping Centres',
+      desc: 'Continuous porter care across multi-floor glass railings, atrium walkways, escalator handrails, and shared restrooms.'
+    },
+    hotels: {
+      img: '../images/housekeeping-lounge.jpg',
+      alt: 'Hotel lobby lounge and front reception housekeeping',
+      kicker: '03 // Guest Hospitality',
+      title: 'Hotels & Guest Lounges',
+      desc: 'Attentive lobby detailing, lounge seating upkeep, corridor carpet care, and discreet front-of-house polish.'
+    },
+    restaurants: {
+      img: '../images/industry-hospitality.jpg',
+      alt: 'Clean modern dining room and restaurant interior',
+      kicker: '04 // Dining Environments',
+      title: 'Restaurants & Dining',
+      desc: 'Dining surface sanitization, entryway glass clearing, seating wipe-downs, and guest washroom checks between seatings.'
+    },
+    showrooms: {
+      img: '../images/services-workplace.jpg',
+      alt: 'Bright polished showroom exhibition floor',
+      kicker: '05 // Brand Displays',
+      title: 'Showrooms & Galleries',
+      desc: 'High-gloss floor buffing and dust-controlled display perimeter cleaning for customer showcase areas.'
+    },
+    customer: {
+      img: '../images/about-hero.jpg',
+      alt: 'Customer-facing event hall and visitor facility maintenance',
+      kicker: '06 // Visitor Experience',
+      title: 'Customer-Facing Facilities',
+      desc: 'Welcoming waiting areas, reception counters, and clean client washrooms maintained to consistent hospitality expectations.'
+    }
+  };
+
+  var venueBtns = document.querySelectorAll('#h2-venue-selector .h2-venue-btn');
+  var venueImg = document.getElementById('h2-venue-img');
+  var venueKicker = document.getElementById('h2-venue-kicker');
+  var venueTitle = document.getElementById('h2-venue-title');
+  var venueDesc = document.getElementById('h2-venue-desc');
+
+  venueBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-venue');
+      var info = venueData[key];
+      if (!info) return;
+      venueBtns.forEach(function (b) { b.classList.remove('is-active'); });
+      btn.classList.add('is-active');
+      if (venueImg) {
+        venueImg.src = info.img;
+        venueImg.alt = info.alt;
+      }
+      if (venueKicker) venueKicker.textContent = info.kicker;
+      if (venueTitle) venueTitle.textContent = info.title;
+      if (venueDesc) venueDesc.textContent = info.desc;
+    });
+  });
+
+  // Section 5: Industry Mosaic Category Filter
+  var filterBtns = document.querySelectorAll('[data-sector-filter]');
+  var mosaicTiles = document.querySelectorAll('#h2-sector-grid .h2-tile');
+
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = btn.getAttribute('data-sector-filter');
+      filterBtns.forEach(function (b) { b.classList.remove('is-active'); });
+      btn.classList.add('is-active');
+      mosaicTiles.forEach(function (tile) {
+        var cat = tile.getAttribute('data-sector');
+        if (target === 'all' || cat === target) {
+          tile.removeAttribute('hidden');
+        } else {
+          tile.setAttribute('hidden', '');
+        }
       });
-
-      var filterBtns = document.querySelectorAll('[data-sector-filter]');
-      var sectorCards = document.querySelectorAll('#h2-sector-grid .h2-sector-card');
-
-      filterBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var target = btn.getAttribute('data-sector-filter');
-          filterBtns.forEach(function (b) { b.classList.remove('is-active'); });
-          btn.classList.add('is-active');
-          sectorCards.forEach(function (card) {
-            var cat = card.getAttribute('data-sector');
-            if (target === 'all' || cat === target) {
-              card.removeAttribute('hidden');
-            } else {
-              card.setAttribute('hidden', '');
-            }
-          });
-        });
-      });
-    })();
-  </script>
+    });
+  });
+})();
+</script>
 </body>
 
 </html>
