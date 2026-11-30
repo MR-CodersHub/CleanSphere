@@ -35,6 +35,26 @@
       margin-block: var(--space-8);
     }
     [data-theme="dark"] .article-quote { background: rgba(38, 150, 111, 0.14); color: var(--color-mint); }
+    .article-figure {
+      margin-block: var(--space-8);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      background: var(--bg-secondary);
+    }
+    .article-figure img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      display: block;
+    }
+    .article-figure figcaption {
+      padding: 12px 18px;
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-light);
+      line-height: 1.5;
+    }
     .takeaways-box {
       background: var(--color-sage);
       border: 1px solid var(--border-medium);
@@ -234,7 +254,7 @@
 ══════════════════════════════════════ -->
 <section class="page-hero" aria-label="Article Header">
   <div class="hero-bg">
-    <img id="bd-hero-img" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200&q=80" alt="Featured article image" loading="eager" />
+    <img id="bd-hero-img" src="../images/blog-office-focus.jpg" alt="Featured article image" loading="eager" />
   </div>
   <div class="overlay"></div>
   <div class="container" style="position:relative;z-index:2">
@@ -279,12 +299,12 @@
 <section class="section--sm" aria-label="Main Article Content">
   <div class="container">
     <div class="article-wrap article-prose">
-      <h2>Building Consistency Across Every Zone of Your Facility</h2>
-      <p>
+      <h2 id="bd-sec1-heading">Building Consistency Across Every Zone of Your Facility</h2>
+      <p id="bd-sec1-p1">
         Every workplace contains distinct zones that age and accumulate dust at different speeds. Reception areas and client boardrooms set first impressions, while open workstations, pantries, and washrooms require reliable everyday hygiene routines.
       </p>
 
-      <ul class="article-bullets">
+      <ul id="bd-bullets" class="article-bullets">
         <li>Focus daily care on high-touch surfaces including door handles, meeting tables, desk zones, and breakroom counters.</li>
         <li>Keep shared washrooms and consumables checked at consistent intervals aligned with staff occupancy.</li>
         <li>Pair routine floor vacuuming and mopping with periodic deep cleaning for carpets, glass partitions, and vents.</li>
@@ -294,17 +314,18 @@
         Consistent workplace cleaning is easiest to maintain when tasks are matched to how each zone of the office is actually used throughout the week.
       </blockquote>
 
-      <h2>Planning Around Real Operational Schedules</h2>
-      <p>
+      <h2 id="bd-sec2-heading">Planning Around Real Operational Schedules</h2>
+      <p id="bd-sec2-p1">
         A well-structured cleaning service should never disrupt staff productivity or client appointments. Before starting work, a site walkthrough clarifies access hours, key-holder routines, quiet periods, and priority rooms so cleaning teams operate seamlessly.
       </p>
 
-      <div style="border-radius:var(--radius-lg);overflow:hidden;margin-block:var(--space-8);border:1px solid var(--border-light)">
-        <img src="../images/hero-office-cleaning.jpg" alt="Commercial cleaning professionals detailing office glass and conference tables" loading="lazy" data-lightbox="../images/hero-office-cleaning.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover" />
-      </div>
+      <figure class="article-figure">
+        <img id="bd-inline-img" src="../images/hero-office-cleaning.jpg" alt="Commercial cleaning professionals detailing office glass and conference tables" loading="lazy" data-lightbox="../images/hero-office-cleaning.jpg" />
+        <figcaption id="bd-inline-caption">CleanSphere crew sanitizing boardroom glass partitions and executive workstations.</figcaption>
+      </figure>
 
-      <h3>Reviewing Service Quality Over Time</h3>
-      <p>
+      <h3 id="bd-sec3-heading">Reviewing Service Quality Over Time</h3>
+      <p id="bd-sec3-p1">
         Building usage evolves as teams grow, meeting calendars change, or seasonal foot traffic rises. Periodic walkthrough reviews with your cleaning provider allow schedules and task checklists to adapt smoothly without unnecessary overhead.
       </p>
     </div>
@@ -344,9 +365,9 @@
       <a href="blog.html" class="btn btn--secondary btn--sm">View All Articles</a>
     </div>
 
-    <div class="grid-3">
+    <div id="bd-related-grid" class="grid-3">
       <article class="blog-card reveal">
-        <div class="blog-card__image"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&q=80" alt="Commercial Cleaning Planning" loading="lazy" /></div>
+        <div class="blog-card__image"><img src="../images/blog-commercial-planning.jpg" alt="Commercial Cleaning Planning" loading="lazy" /></div>
         <div class="blog-card__body">
           <div class="blog-card__meta"><span class="badge badge--sage">Commercial</span><span class="blog-card__meta-sep"></span><span>5 min read</span></div>
           <h3 class="blog-card__title"><a href="blog-details.html?article=commercial-planning">Commercial Cleaning Planning: Building an Effective Service Schedule</a></h3>
@@ -355,7 +376,7 @@
       </article>
 
       <article class="blog-card reveal reveal--delay-1">
-        <div class="blog-card__image"><img src="../images/housekeeping-lounge.jpg" alt="Maintaining Clean Shared Spaces" loading="lazy" /></div>
+        <div class="blog-card__image"><img src="../images/blog-shared-spaces.jpg" alt="Maintaining Clean Shared Spaces" loading="lazy" /></div>
         <div class="blog-card__body">
           <div class="blog-card__meta"><span class="badge badge--green">Housekeeping</span><span class="blog-card__meta-sep"></span><span>4 min read</span></div>
           <h3 class="blog-card__title"><a href="blog-details.html?article=shared-spaces">Maintaining Clean Shared Spaces: A Practical Guide</a></h3>
@@ -364,7 +385,7 @@
       </article>
 
       <article class="blog-card reveal reveal--delay-2">
-        <div class="blog-card__image"><img src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=600&q=80" alt="Deep Cleaning vs Routine Cleaning" loading="lazy" /></div>
+        <div class="blog-card__image"><img src="../images/blog-deep-vs-routine.jpg" alt="Deep Cleaning vs Routine Cleaning" loading="lazy" /></div>
         <div class="blog-card__body">
           <div class="blog-card__meta"><span class="badge badge--lime">Maintenance</span><span class="blog-card__meta-sep"></span><span>5 min read</span></div>
           <h3 class="blog-card__title"><a href="blog-details.html?article=deep-vs-routine">Deep Cleaning vs Routine Cleaning: Knowing When You Need Each</a></h3>
@@ -378,7 +399,7 @@
 <!-- ══════════════════════════════════════
      SECTION 6: CTA
 ══════════════════════════════════════ -->
-<section class="section cta-section" aria-label="Consultation CTA">
+<section class="section cta-section cta-section--blog" aria-label="Consultation CTA">
   <div class="container">
     <div class="cta-inner">
       <span class="section-label section-label--center section-label--light" style="margin-bottom:var(--space-5)">CleanSphere Services</span>

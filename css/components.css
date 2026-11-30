@@ -550,6 +550,18 @@
     url('../images/cta-about-bg.jpg') center / cover no-repeat;
 }
 
+.cta-section--services {
+  background:
+    linear-gradient(135deg, rgba(23, 76, 60, 0.88) 0%, rgba(14, 47, 38, 0.82) 100%),
+    url('../images/cta-services-bg.jpg') center / cover no-repeat;
+}
+
+.cta-section--blog {
+  background:
+    linear-gradient(135deg, rgba(23, 76, 60, 0.88) 0%, rgba(14, 47, 38, 0.82) 100%),
+    url('../images/cta-blog-bg.jpg') center / cover no-repeat;
+}
+
 .cta-section::before {
   content: '';
   position: absolute;

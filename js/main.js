@@ -1000,116 +1000,250 @@ const BlogDetailsController = (() => {
   const articles = {
     productivity: {
       category: 'Office Cleaning',
+      badgeClass: 'badge--sage',
       readTime: '8 min read',
       title: 'Why Regular Office Cleaning Matters for Workplace Comfort and Focus',
-      img: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200&q=80',
+      img: `${assetPrefix}images/blog-office-focus.jpg`,
       intro: 'A clean, orderly office does far more than create a tidy appearance at reception — it supports daily workplace hygiene, reduces distractions, and reflects the standards an organization holds for both staff and visitors.',
       leadP2: 'Across corporate offices, co-working suites, and business centres, consistency matters most. Sporadic cleanups quickly fall behind daily foot traffic, shared kitchen usage, and high-touch workstation wear.',
+      sec1Heading: 'Building Consistency Across Every Zone of Your Facility',
+      sec1P1: 'Every workplace contains distinct zones that age and accumulate dust at different speeds. Reception areas and client boardrooms set first impressions, while open workstations, pantries, and washrooms require reliable everyday hygiene routines.',
+      bullets: [
+        'Focus daily care on high-touch surfaces including door handles, meeting tables, desk zones, and breakroom counters.',
+        'Keep shared washrooms and consumables checked at consistent intervals aligned with staff occupancy.',
+        'Pair routine floor vacuuming and mopping with periodic deep cleaning for carpets, glass partitions, and vents.'
+      ],
       quote: 'Consistent workplace cleaning is easiest to maintain when tasks are matched to how each zone of the office is actually used throughout the week.',
+      sec2Heading: 'Planning Around Real Operational Schedules',
+      sec2P1: 'A well-structured cleaning service should never disrupt staff productivity or client appointments. Before starting work, a site walkthrough clarifies access hours, key-holder routines, quiet periods, and priority rooms so cleaning teams operate seamlessly.',
+      inlineImg: `${assetPrefix}images/hero-office-cleaning.jpg`,
+      inlineAlt: 'Commercial cleaning professionals detailing office glass and conference tables',
+      inlineCaption: 'CleanSphere crew sanitizing boardroom glass partitions and executive workstations.',
+      sec3Heading: 'Reviewing Service Quality Over Time',
+      sec3P1: 'Building usage evolves as teams grow, meeting calendars change, or seasonal foot traffic rises. Periodic walkthrough reviews with your cleaning provider allow schedules and task checklists to adapt smoothly without unnecessary overhead.',
       takeaways: [
         'Prioritize high-touch surfaces such as door handles, meeting tables, and shared appliances every service visit.',
         'Coordinate cleaning schedules around peak staff hours so work continues without disruption.',
         'Combine daily routine upkeep with scheduled periodic deep cleaning for carpets, glass, and vents.',
         'Establish a clear checklist between your facility coordinator and cleaning team.'
-      ]
+      ],
+      related: ['workplace', 'shared-spaces', 'deep-vs-routine']
     },
     workplace: {
       category: 'Office Cleaning',
+      badgeClass: 'badge--green',
       readTime: '6 min read',
       title: 'Creating a Cleaner, More Organized Workplace Environment',
-      img: `${assetPrefix}images/hero-office-cleaning.jpg`,
+      img: `${assetPrefix}images/blog-workplace-organized.jpg`,
       intro: 'Maintaining an inviting workplace requires practical routines that balance clear desk practices, accessible waste stations, and dependable professional cleaning support.',
       leadP2: 'When shared zones like kitchens, printer alcoves, and conference rooms stay orderly, teams transition smoothly between meetings and collaborative sessions.',
+      sec1Heading: 'Structuring Daily Zone Resets and Waste Flow',
+      sec1P1: 'Workspace clutter rarely comes from major messes — it accumulates through full bins near coffee stations, smeared glass doors, and unreset collaboration tables between team huddles.',
+      bullets: [
+        'Establish a daily end-of-day checklist covering open desk rows, monitor dust, and glass partition smudges.',
+        'Position dual-stream waste and recycling receptacles at logical corridor hubs to prevent desk overflow.',
+        'Treat reception seating, phone booths, and printer alcoves as mid-day priority reset zones.'
+      ],
       quote: 'Clear workspace zones and predictable daily reset routines keep high-traffic offices looking crisp from Monday morning through Friday close.',
+      sec2Heading: 'Preventing Bottlenecks in Open-Plan Workspaces',
+      sec2P1: 'Clear communication between office coordinators and morning or evening cleaning crews keeps pantry supplies stocked before staff arrive and ensures equipment trolleys stay unobtrusive in lift lobbies.',
+      inlineImg: `${assetPrefix}images/service-office.jpg`,
+      inlineAlt: 'Office cleaning team buffing corridor tiles, wiping desks, and cleaning glass dividers',
+      inlineCaption: 'Multi-zone office team buffing corridors, dusting glass dividers, and sanitizing shared desks.',
+      sec3Heading: 'Preserving Finishes Between Deep Cleans',
+      sec3P1: 'Using pH-neutral glass and laminate solutions prevents streaks on acoustic panels and architectural glass, extending intervals between heavier floor and upholstery restoration visits.',
       takeaways: [
         'Keep reception, glass entryways, and client meeting rooms on a daily inspection routine.',
         'Place clearly labelled waste and recycling stations in shared corridors and pantries.',
         'Review washroom supply restocking intervals against daily building occupancy.',
         'Schedule periodic glass and floor detailing to preserve finishes.'
-      ]
+      ],
+      related: ['productivity', 'shared-spaces', 'choosing-service']
     },
     'commercial-planning': {
-      category: 'Commercial',
+      category: 'Commercial Cleaning',
+      badgeClass: 'badge--sage',
       readTime: '5 min read',
       title: 'Commercial Cleaning Planning: Building an Effective Service Schedule',
-      img: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80',
+      img: `${assetPrefix}images/blog-commercial-planning.jpg`,
       intro: 'Retail spaces, showrooms, and customer-facing venues depend on spotless floors, clear display glass, and fresh washrooms before doors open each day.',
       leadP2: 'Planning a commercial schedule begins with mapping customer traffic paths, display surfaces, and peak operating windows so cleaning crews work efficiently ahead of or between rush periods.',
+      sec1Heading: 'Mapping Customer Touchpoints from Entrance to Counter',
+      sec1P1: 'Customer-facing venues are judged within seconds of entry. Threshold matting, storefront glass, display plinths, and fitting or consultation rooms absorb concentrated foot traffic throughout trading hours.',
+      bullets: [
+        'Schedule glass door polishing and threshold vacuuming prior to daily store or showroom opening.',
+        'Assign rapid midday spot-checks for checkout counters, payment terminals, and customer washrooms.',
+        'Separate overnight auto-scrubbing and bin haulage from quick daytime presentation touch-ups.'
+      ],
       quote: 'An effective commercial cleaning plan treats entrances, floors, and customer washrooms as continuous brand touchpoints.',
+      sec2Heading: 'Synchronizing Cleaning Shifts with Foot Traffic',
+      sec2P1: 'Rather than running one rigid checklist year-round, structured commercial programs flex evening hours ahead of weekend rushes, seasonal campaigns, and promotional showroom events.',
+      inlineImg: `${assetPrefix}images/service-commercial.jpg`,
+      inlineAlt: 'Retail showroom crew auto-scrubbing marble floor and wiping storefront glass',
+      inlineCaption: 'Opening-shift retail specialists auto-scrubbing display floors, entry glass, and service counters.',
+      sec3Heading: 'Documenting Key Access and Handover Logs',
+      sec3P1: 'Clear alarm-code procedures, restricted stockroom boundaries, and supervisor sign-off sheets give retail managers confidence that after-hours cleaning teams secure premises reliably every shift.',
       takeaways: [
         'Align cleaning shifts with store opening and closing times.',
         'Separate daily presentation tasks from weekly or monthly intensive floor care.',
         'Document site access, alarm procedures, and storage guidelines upfront.',
         'Update cleaning frequency seasonally when customer foot traffic increases.'
-      ]
+      ],
+      related: ['choosing-service', 'shared-spaces', 'deep-vs-routine']
     },
     industrial: {
-      category: 'Industrial',
+      category: 'Industrial Cleaning',
+      badgeClass: 'badge--lime',
       readTime: '7 min read',
       title: 'Industrial Facility Cleaning: Key Considerations for Factories & Warehouses',
-      img: `${assetPrefix}images/industrial-floor-care.jpg`,
+      img: `${assetPrefix}images/blog-industrial-facility.jpg`,
       intro: 'Factories, warehouses, and logistics hubs require structured cleaning programs built around operational safety, floor conditions, and active shift patterns.',
       leadP2: 'Unlike standard offices, industrial premises contain racking aisles, loading docks, and equipment surroundings that must always be assessed on-site before work begins.',
+      sec1Heading: 'Controlling Floor Dust Along Forklift Lanes and Racking',
+      sec1P1: 'Warehouse concrete slabs shed fine aggregate dust under constant pallet-jack and forklift traffic. Without scheduled mechanical scrubbing, airborne dust settles onto inventory packaging, floor markings, and lower racking.',
+      bullets: [
+        'Define clear aisle-access schedules for auto-scrubbers across active forklift lanes and marshaling bays.',
+        'Remove dock plate grit, shrink-wrap scraps, and pallet debris before wet scrubbing commences.',
+        'Maintain strict separation between plant-floor tools and canteen, locker, or administrative office kits.'
+      ],
       quote: 'Every industrial cleaning plan should start with an on-site walkthrough to align cleaning scope with active safety zones and shift schedules.',
+      sec2Heading: 'Coordinating Around Multi-Shift Operations and PPE Rules',
+      sec2P1: 'Industrial cleaning succeeds when scheduled during quiet bay handovers or planned maintenance windows. High-visibility vests, hazard cones, and site safety inductions protect both warehouse operators and cleaning personnel.',
+      inlineImg: `${assetPrefix}images/industrial-floor-care.jpg`,
+      inlineAlt: 'High-visibility technician operating walk-behind floor scrubber in warehouse aisle',
+      inlineCaption: 'Certified operator running a walk-behind auto-scrubber along safety-demarcated warehouse lanes.',
+      sec3Heading: 'Managing Dispatch Bays and High-Level Dust',
+      sec3P1: 'Pairing weekly loading-bay degreasing with periodic high-level duct and beam dusting keeps ventilation intakes clear and reduces slip risks near shutter doors during wet weather.',
       takeaways: [
         'Always conduct a thorough site assessment before finalizing industrial cleaning scope.',
         'Keep pedestrian walkways, loading bays, and aisle floors free of dust and debris.',
         'Separate administrative offices, canteens, and washrooms from warehouse floor tasks.',
         'Confirm site-specific safety briefings and PPE requirements ahead of each visit.'
-      ]
+      ],
+      related: ['deep-vs-routine', 'commercial-planning', 'choosing-service']
     },
     'deep-vs-routine': {
-      category: 'Maintenance',
+      category: 'Facility Maintenance',
+      badgeClass: 'badge--green',
       readTime: '5 min read',
       title: 'Deep Cleaning vs Routine Cleaning: Understanding When You Need Each',
-      img: 'https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=1200&q=80',
+      img: `${assetPrefix}images/blog-deep-vs-routine.jpg`,
       intro: 'Routine cleaning maintains everyday cleanliness across desks, floors, and washrooms, while deep cleaning targets accumulated buildup in corners, fixtures, and harder-to-reach surfaces.',
       leadP2: 'Understanding how these two approaches complement each other helps facility managers budget realistically and preserve interior surfaces over time.',
+      sec1Heading: 'Where Routine Upkeep Stops and Deep Restoration Begins',
+      sec1P1: 'Daily janitorial visits keep visible worktops, bins, floors, and washrooms hygienic, yet heavy foot traffic and HVAC airflow steadily embed fine soil into grout joints, upholstery, carpet backing, and ceiling diffusers.',
+      bullets: [
+        'Reserve routine visits for daily surface wiping, waste collection, spot mopping, and restroom restocking.',
+        'Deploy scheduled deep cleans for floor machine stripping or scrubbing, grout detailing, vents, and high ledges.',
+        'Book restorative one-time deep cleans ahead of office fit-outs, inspections, or tenant handovers.'
+      ],
       quote: 'Routine cleaning protects day-to-day hygiene; periodic deep cleaning restores the baseline standard across the entire property.',
+      sec2Heading: 'Building a Balanced Annual Maintenance Calendar',
+      sec2P1: 'Waiting too long between deep cleans forces daily crews to spend extra minutes fighting stubborn residue. Combining consistent weekly upkeep with quarterly deep resets extends stone, vinyl, and carpet service life.',
+      inlineImg: `${assetPrefix}images/service-deep-cleaning.jpg`,
+      inlineAlt: 'Rotary brush machine performing deep floor agitation with cleaning solution',
+      inlineCaption: 'Mechanical deep-scrub agitation lifting embedded soils from commercial hard-floor joints.',
+      sec3Heading: 'Spotting Early Wear Indicators Across Key Zones',
+      sec3P1: 'Watch practical signals — dulled reception floor sealants, darkened pantry tile grout, or dust rings around air vents — so facility teams trigger targeted deep visits before permanent surface staining sets in.',
       takeaways: [
         'Use routine cleaning daily or weekly for visible surfaces, floors, bins, and washrooms.',
         'Schedule deep cleaning periodically for vents, skirting, grout, and high ledges.',
         'Book one-time deep cleaning prior to office moves, events, or tenant handovers.',
         'Combine both into an annual maintenance calendar for predictable facility upkeep.'
-      ]
+      ],
+      related: ['industrial', 'shared-spaces', 'choosing-service']
     },
     'shared-spaces': {
       category: 'Housekeeping',
+      badgeClass: 'badge--sage',
       readTime: '4 min read',
       title: 'Maintaining Clean Shared Spaces: A Practical Guide for Facility Managers',
-      img: `${assetPrefix}images/housekeeping-lounge.jpg`,
+      img: `${assetPrefix}images/blog-shared-spaces.jpg`,
       intro: 'Common lounges, breakrooms, corridors, and washrooms experience the highest wear in any commercial building and benefit most from structured housekeeping attention.',
       leadP2: 'Because shared areas are used by everyone on-site, small gaps in upkeep are noticed immediately. Clear task checklists keep shared amenities welcoming all day.',
+      sec1Heading: 'High-Frequency Care for Lobbies, Pantries, and Washrooms',
+      sec1P1: 'Shared building zones see ten times the daily touch frequency of private offices. When a communal coffee counter runs sticky or a lobby washroom runs out of paper supplies before noon, building comfort drops immediately.',
+      bullets: [
+        'Schedule timed midday washroom rounds checking mirrors, taps, soap dispensers, and floor dryness.',
+        'Assign rapid breakroom resets for coffee bars, microwaves, and dining tables right after lunch peaks.',
+        'Vacuum and rotate heavy-duty entrance mats daily to trap street moisture and grit at the door.'
+      ],
       quote: 'Well-maintained shared areas raise comfort across the entire building and reduce wear on flooring and fixtures.',
+      sec2Heading: 'Keeping Multi-Tenant Corridors Consistently Presentable',
+      sec2P1: 'Across busy commercial hubs and hospitality properties, discreet daytime housekeeping porters keep elevator touchpanels, glass balustrades, and seating clusters inviting without interrupting guest movement.',
+      inlineImg: `${assetPrefix}images/housekeeping-lounge.jpg`,
+      inlineAlt: 'Housekeeping specialist sanitizing marble concierge desk in commercial lobby',
+      inlineCaption: 'Daytime housekeeping specialist sanitizing marble concierge surfaces and restocking amenities.',
+      sec3Heading: 'Using Logs for Consumable Control and Early Repairs',
+      sec3P1: 'Simple hourly replenishment logs prevent mid-week stockouts of soap, sanitizer, and towels while helping building teams catch dripping taps or slow floor drains before unpleasant odors develop.',
       takeaways: [
         'Monitor washrooms and pantries at scheduled intervals during busy hours.',
         'Reset lounge seating, coffee stations, and meeting tables between uses.',
         'Keep entry mats clean to minimize tracked-in dust across common floors.',
         'Use structured housekeeping logs to track consumable replenishment.'
-      ]
+      ],
+      related: ['workplace', 'commercial-planning', 'deep-vs-routine']
     },
     'choosing-service': {
-      category: 'Commercial',
+      category: 'Cleaning Tips',
+      badgeClass: 'badge--lime',
       readTime: '6 min read',
       title: 'Choosing a Commercial Cleaning Service for Your Business Facility',
-      img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&q=80',
+      img: `${assetPrefix}images/blog-choosing-service.jpg`,
       intro: 'Selecting a cleaning partner is about more than an initial checklist — reliability, clear communication, site assessment thoroughness, and flexible scheduling make the long-term difference.',
       leadP2: 'Before committing to a cleaning plan, evaluate how thoroughly a provider inspects your premises and listens to your operational constraints.',
+      sec1Heading: 'Five Walkthrough Checks Every Provider Should Cover',
+      sec1P1: 'A dependable contractor never quotes from floor area alone. During an on-site walkthrough, look closely at whether they inspect flooring substrates, washroom fixture counts, water access points, and waste disposal routes.',
+      bullets: [
+        'Verify that daily, weekly, and monthly deliverables are itemized clearly rather than bundled vaguely.',
+        'Confirm color-coded cloth and mop separation between washrooms, kitchens, and general desks.',
+        'Ask how standby relief staff cover leave or absences so scheduled cleaning shifts are never missed.'
+      ],
       quote: 'The right cleaning partner asks detailed questions about your facility operations before proposing a schedule.',
+      sec2Heading: 'Evaluating Supervision Quality and Accountability',
+      sec2P1: 'An attractive quote loses value quickly if crews work without active supervision. Prioritize teams that assign an accountable supervisor, run routine quality audits, and respond rapidly to feedback.',
+      inlineImg: `${assetPrefix}images/service-maintenance.jpg`,
+      inlineAlt: 'Clean commercial amenity facility with standardized cleaning equipment cart and polished floor',
+      inlineCaption: 'Standardized commercial equipment setup and inspected high-gloss floor ready for handover.',
+      sec3Heading: 'Structuring a Smooth 30-Day Onboarding Handover',
+      sec3P1: 'A thoughtful transition plan covers key-holder sign-in, site inductions, safe chemical storage setup, and an early two-week walkthrough review to fine-tune scope before settling into long-term cadence.',
       takeaways: [
         'Request an on-site assessment so the cleaning scope reflects real facility conditions.',
         'Look for clear scope documentation covering daily, weekly, and periodic tasks.',
         'Confirm flexibility to adjust schedules as your team or facility footprint evolves.',
         'Prioritize responsive communication and regular service quality reviews.'
-      ]
+      ],
+      related: ['commercial-planning', 'productivity', 'deep-vs-routine']
     }
   };
+
+  function renderRelated(art) {
+    const grid = document.getElementById('bd-related-grid');
+    if (!grid || !art.related) return;
+    grid.innerHTML = art.related.map(relKey => {
+      const rel = articles[relKey];
+      if (!rel) return '';
+      return `
+        <article class="blog-card">
+          <div class="blog-card__image"><img src="${rel.img}" alt="${rel.title}" loading="lazy" /></div>
+          <div class="blog-card__body">
+            <div class="blog-card__meta"><span class="badge ${rel.badgeClass || 'badge--sage'}">${rel.category}</span><span class="blog-card__meta-sep"></span><span>${rel.readTime}</span></div>
+            <h3 class="blog-card__title"><a href="blog-details.html?article=${relKey}">${rel.title}</a></h3>
+            <div class="blog-card__footer"><span>CleanSphere Guide</span><a href="blog-details.html?article=${relKey}" class="btn btn--sm btn--secondary">Read</a></div>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
 
   function render(key) {
     const art = articles[key] || articles.productivity;
     const el = id => document.getElementById(id);
 
-    if (el('bd-cat')) el('bd-cat').textContent = art.category;
+    if (el('bd-cat')) {
+      el('bd-cat').textContent = art.category;
+      el('bd-cat').className = `badge ${art.badgeClass || 'badge--sage'}`;
+    }
     if (el('bd-breadcrumb-cat')) el('bd-breadcrumb-cat').textContent = art.category;
     if (el('bd-read-time')) el('bd-read-time').textContent = art.readTime;
     if (el('bd-title')) el('bd-title').textContent = art.title;
@@ -1119,7 +1253,24 @@ const BlogDetailsController = (() => {
     }
     if (el('bd-intro-lead')) el('bd-intro-lead').textContent = art.intro;
     if (el('bd-intro-p2')) el('bd-intro-p2').textContent = art.leadP2;
+    if (el('bd-sec1-heading')) el('bd-sec1-heading').textContent = art.sec1Heading;
+    if (el('bd-sec1-p1')) el('bd-sec1-p1').textContent = art.sec1P1;
+    if (el('bd-bullets') && art.bullets) {
+      el('bd-bullets').innerHTML = art.bullets.map(b => `<li>${b}</li>`).join('');
+    }
     if (el('bd-quote')) el('bd-quote').textContent = art.quote;
+    if (el('bd-sec2-heading')) el('bd-sec2-heading').textContent = art.sec2Heading;
+    if (el('bd-sec2-p1')) el('bd-sec2-p1').textContent = art.sec2P1;
+    if (el('bd-inline-img') && art.inlineImg) {
+      el('bd-inline-img').src = art.inlineImg;
+      el('bd-inline-img').alt = art.inlineAlt || art.title;
+      el('bd-inline-img').setAttribute('data-lightbox', art.inlineImg);
+    }
+    if (el('bd-inline-caption') && art.inlineCaption) {
+      el('bd-inline-caption').textContent = art.inlineCaption;
+    }
+    if (el('bd-sec3-heading')) el('bd-sec3-heading').textContent = art.sec3Heading;
+    if (el('bd-sec3-p1')) el('bd-sec3-p1').textContent = art.sec3P1;
     if (el('bd-takeaways')) {
       el('bd-takeaways').innerHTML = art.takeaways.map((t, idx) => `
         <div class="takeaway-item">
@@ -1128,6 +1279,7 @@ const BlogDetailsController = (() => {
         </div>
       `).join('');
     }
+    renderRelated(art);
     document.title = `${art.title} – CleanSphere Insights`;
   }
 
