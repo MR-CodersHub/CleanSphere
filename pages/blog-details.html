@@ -15,78 +15,1149 @@
   <link rel="stylesheet" href="../css/footer.css" />
   <link rel="stylesheet" href="../css/components.css" />
   <style>
-    .article-wrap { max-width: 820px; margin-inline: auto; }
-    .article-lead { font-size: clamp(0.96rem, 0.88rem + 0.5vw, 1.3rem); font-weight: 500; color: var(--text-primary); line-height: 1.7; margin-bottom: var(--space-5); }
-    .article-prose h2 { font-size: clamp(1.22rem, 0.9rem + 1.4vw, 1.85rem); margin-top: var(--space-10); margin-bottom: var(--space-4); }
-    .article-prose h3 { font-size: var(--text-xl); margin-top: var(--space-6); margin-bottom: var(--space-3); }
-    .article-prose p { margin-bottom: var(--space-5); }
-    .article-bullets { display: flex; flex-direction: column; gap: var(--space-3); margin-bottom: var(--space-6); padding-inline-start: var(--space-2); }
-    .article-bullets li { display: flex; align-items: flex-start; gap: var(--space-3); color: var(--text-secondary); font-size: var(--text-base); }
-    .article-bullets li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--color-emerald); flex-shrink: 0; margin-top: 9px; }
-    .article-quote {
-      border-inline-start: 4px solid var(--color-emerald);
-      background: var(--color-sage);
-      padding: var(--space-6);
-      border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
-      font-family: var(--font-display);
-      font-size: var(--text-lg);
+    /* ========================================================================
+       BLOG DETAILS PAGE — ARCHITECTURAL EDITORIAL ARTICLE & READER JOURNAL
+       Calibrated below flagship Home 2; dynamic hydration across 7 articles
+       ======================================================================== */
+    :root {
+      --bd-surface: #ffffff;
+      --bd-surface-soft: #f3f8f5;
+      --bd-surface-card: #ffffff;
+      --bd-surface-muted: #f7fbf8;
+      --bd-border: rgba(6, 78, 59, 0.11);
+      --bd-border-soft: rgba(6, 78, 59, 0.07);
+      --bd-border-strong: rgba(5, 150, 105, 0.3);
+      --bd-ink-muted: #475e53;
+      --bd-shadow-card: 0 14px 36px -14px rgba(6, 78, 59, 0.09), 0 2px 8px rgba(6, 78, 59, 0.04);
+      --bd-shadow-hover: 0 22px 48px -16px rgba(6, 78, 59, 0.16), 0 6px 16px -4px rgba(5, 150, 105, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bd-surface: #07140f;
+      --bd-surface-soft: #0a1b14;
+      --bd-surface-card: #0e241b;
+      --bd-surface-muted: #112a20;
+      --bd-border: rgba(110, 231, 183, 0.14);
+      --bd-border-soft: rgba(110, 231, 183, 0.09);
+      --bd-border-strong: rgba(110, 231, 183, 0.34);
+      --bd-ink-muted: #a7c4b5;
+      --bd-shadow-card: 0 18px 40px -16px rgba(0, 0, 0, 0.45);
+      --bd-shadow-hover: 0 26px 54px -14px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(110, 231, 183, 0.16);
+    }
+
+    /* ── Section 1: Article Editorial Split Hero ── */
+    .page-hero.bd-hero {
+      min-height: clamp(580px, 76vh, 740px);
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(ellipse 68% 60% at 80% 24%, rgba(16, 185, 129, 0.2), transparent 62%),
+        radial-gradient(ellipse 50% 48% at 14% 88%, rgba(163, 230, 53, 0.08), transparent 60%),
+        linear-gradient(164deg, #061811 0%, #09271c 52%, #0d3627 100%);
+      border-bottom: 1px solid rgba(110, 231, 183, 0.18);
+      padding-top: calc(var(--nav-height) + clamp(22px, 3.2vw, 48px));
+      padding-bottom: clamp(44px, 5.5vw, 72px);
+    }
+
+    .page-hero.bd-hero::before {
+      background: radial-gradient(circle at 22% 28%, rgba(16, 185, 129, 0.14), transparent 52%);
+    }
+
+    .page-hero.bd-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(140, 207, 178, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(140, 207, 178, 0.028) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 76% 74% at 72% 46%, rgba(0, 0, 0, 0.85), transparent 72%);
+      -webkit-mask-image: radial-gradient(ellipse 76% 74% at 72% 46%, rgba(0, 0, 0, 0.85), transparent 72%);
+    }
+
+    .page-hero.bd-hero .hero-bg img {
+      opacity: 0.11;
+      filter: saturate(0.7) contrast(1.06);
+    }
+
+    .page-hero.bd-hero .overlay {
+      background: linear-gradient(125deg, rgba(5, 22, 15, 0.92) 0%, rgba(7, 32, 22, 0.74) 55%, rgba(6, 26, 18, 0.86) 100%);
+    }
+
+    .bd-hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: clamp(32px, 4.6vw, 64px);
+      align-items: center;
+    }
+
+    .bd-hero-copy { min-width: 0; }
+
+    .bd-breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(110, 231, 183, 0.22);
+      font-size: 0.76rem;
+      color: rgba(236, 253, 245, 0.78);
+      margin-bottom: var(--space-5);
+    }
+
+    .bd-breadcrumb a {
+      color: #a7f3d0;
+      text-decoration: none;
       font-weight: 600;
-      color: var(--color-forest);
+    }
+
+    .bd-breadcrumb a:hover { color: var(--color-lime); }
+    .bd-breadcrumb__sep { opacity: 0.5; }
+
+    .bd-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: var(--space-4);
+    }
+
+    .bd-hero #bd-cat.badge {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(110, 231, 183, 0.34);
+      color: #a7f3d0;
+    }
+
+    .bd-read-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.075);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #ecfdf5;
+    }
+
+    .bd-read-pill svg { width: 14px; height: 14px; color: var(--color-lime); }
+
+    .bd-hero .hero-title {
+      font-size: clamp(1.7rem, 1.05rem + 2.25vw, 3.15rem);
+      line-height: 1.09;
+      letter-spacing: -0.028em;
+      margin-bottom: var(--space-5);
+      color: #ffffff;
+    }
+
+    .bd-pub-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: rgba(236, 253, 245, 0.78);
+      margin-bottom: var(--space-6);
+    }
+
+    .bd-pub-bar__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-lime);
+    }
+
+    .bd-hero-nav {
+      margin-top: var(--space-6);
+      padding-top: var(--space-5);
+      border-top: 1px solid rgba(110, 231, 183, 0.16);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .bd-hero-jump {
+      padding: 10px 13px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.068), rgba(255, 255, 255, 0.025));
+      border: 1px solid rgba(110, 231, 183, 0.16);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-decoration: none;
+      transition: border-color 0.24s ease, background 0.24s ease, transform 0.24s ease;
+    }
+
+    .bd-hero-jump:hover {
+      border-color: rgba(163, 230, 53, 0.4);
+      background: rgba(255, 255, 255, 0.095);
+      transform: translateY(-2px);
+    }
+
+    .bd-hero-jump__idx {
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--color-lime);
+      text-transform: uppercase;
+    }
+
+    .bd-hero-jump__label {
+      font-family: var(--font-display);
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .bd-hero-stage {
+      position: relative;
+      min-width: 0;
+    }
+
+    .bd-hero-stage::before {
+      content: '';
+      position: absolute;
+      inset-block: 14px -12px;
+      inset-inline: 14px -12px;
+      border-radius: 28px;
+      border: 1px solid rgba(110, 231, 183, 0.22);
+      pointer-events: none;
+    }
+
+    .bd-hero-frame {
+      position: relative;
+      padding: 10px;
+      border-radius: 26px;
+      background: linear-gradient(150deg, rgba(110, 231, 183, 0.22) 0%, rgba(255, 255, 255, 0.045) 55%, rgba(163, 230, 53, 0.16) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 32px 72px -12px rgba(2, 12, 8, 0.56);
+    }
+
+    .bd-hero-photo {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #071e15;
+      aspect-ratio: 16 / 10.8;
+    }
+
+    .bd-hero-photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(to top, rgba(4, 18, 13, 0.8) 0%, rgba(4, 18, 13, 0.1) 44%, rgba(4, 18, 13, 0.14) 100%);
+    }
+
+    .bd-hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bd-hero-frame:hover .bd-hero-photo img { transform: scale(1.03); }
+
+    .bd-hero-tag {
+      position: absolute;
+      top: 14px;
+      inset-inline-start: 14px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(5, 24, 16, 0.8);
+      border: 1px solid rgba(110, 231, 183, 0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ecfdf5;
+      font-family: var(--font-display);
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .bd-hero-tag__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-lime);
+      box-shadow: 0 0 8px rgba(163, 230, 53, 0.8);
+    }
+
+    .bd-hero-plaque {
+      position: relative;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: rgba(6, 24, 17, 0.84);
+      border: 1px solid rgba(110, 231, 183, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .bd-hero-plaque__icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(110, 231, 183, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-lime);
+      flex-shrink: 0;
+    }
+
+    .bd-hero-plaque__icon svg { width: 17px; height: 17px; }
+
+    .bd-hero-plaque__title {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .bd-hero-plaque__sub {
+      display: block;
+      font-size: 0.75rem;
+      color: rgba(236, 253, 245, 0.78);
+      margin-top: 2px;
+    }
+
+    /* ── Alternating Editorial Bands ── */
+    .bd-band {
+      padding: clamp(54px, 6vw, 86px) 0;
+      scroll-margin-top: 86px;
+    }
+
+    .bd-band--white { background: var(--bd-surface); }
+
+    .bd-band--sage {
+      background:
+        radial-gradient(ellipse 68% 52% at 88% 12%, rgba(16, 185, 129, 0.065), transparent 65%),
+        radial-gradient(ellipse 52% 45% at 10% 88%, rgba(163, 230, 53, 0.045), transparent 60%),
+        var(--bd-surface-soft);
+      border-top: 1px solid var(--bd-border-soft);
+      border-bottom: 1px solid var(--bd-border-soft);
+    }
+
+    /* ── Section 2: Executive Intro Card ── */
+    .bd-briefing-card {
+      position: relative;
+      max-width: 960px;
+      margin-inline: auto;
+      background: var(--bd-surface-card);
+      border: 1px solid var(--bd-border);
+      border-radius: 26px;
+      padding: clamp(26px, 4vw, 44px);
+      box-shadow: var(--bd-shadow-card);
+      overflow: hidden;
+    }
+
+    .bd-briefing-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      inset-inline: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #059669 0%, #10b981 55%, #a3e635 100%);
+    }
+
+    .bd-briefing-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      margin-bottom: var(--space-5);
+      border-bottom: 1px solid var(--bd-border-soft);
+    }
+
+    .bd-briefing-kicker {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #059669;
+    }
+
+    [data-theme="dark"] .bd-briefing-kicker { color: #6ee7b7; }
+
+    .bd-briefing-jump {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #047857;
+      text-decoration: none;
+    }
+
+    .bd-briefing-jump:hover { text-decoration: underline; }
+    [data-theme="dark"] .bd-briefing-jump { color: #6ee7b7; }
+
+    .article-lead {
+      font-size: clamp(1.04rem, 0.92rem + 0.55vw, 1.32rem);
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.66;
+      margin-bottom: var(--space-4);
+    }
+
+    .bd-intro-p2 {
+      font-size: 0.98rem;
+      line-height: 1.75;
+      color: var(--bd-ink-muted);
+      margin: 0;
+    }
+
+    /* ── Section 3: Two-Column Editorial Reading Canvas ── */
+    .bd-prose-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: clamp(28px, 4.5vw, 56px);
+      align-items: start;
+    }
+
+    .article-prose.bd-prose { min-width: 0; }
+
+    .bd-sec-kicker {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(5, 150, 105, 0.2);
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #047857;
+      margin-bottom: 10px;
+    }
+
+    [data-theme="dark"] .bd-sec-kicker {
+      background: rgba(110, 231, 183, 0.14);
+      border-color: rgba(110, 231, 183, 0.28);
+      color: #6ee7b7;
+    }
+
+    .article-prose h2 {
+      font-size: clamp(1.38rem, 1rem + 1.4vw, 1.95rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-top: 0;
+      margin-bottom: var(--space-4);
+      scroll-margin-top: 96px;
+    }
+
+    .article-prose h3 {
+      font-size: clamp(1.14rem, 0.95rem + 0.8vw, 1.38rem);
+      color: var(--text-primary);
+      margin-top: 0;
+      margin-bottom: var(--space-3);
+      scroll-margin-top: 96px;
+    }
+
+    .article-prose p {
+      font-size: 1rem;
+      line-height: 1.78;
+      color: var(--bd-ink-muted);
+      margin-bottom: var(--space-5);
+    }
+
+    .article-bullets {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: var(--space-7);
+      padding: 0;
+      list-style: none;
+    }
+
+    .article-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 15px 18px;
+      border-radius: 15px;
+      background: var(--bd-surface-muted);
+      border: 1px solid var(--bd-border-soft);
+      color: var(--text-primary);
+      font-size: 0.94rem;
+      line-height: 1.58;
+    }
+
+    .article-bullets li::before {
+      content: '';
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.16);
+      flex-shrink: 0;
+      margin-top: 8px;
+    }
+
+    .article-quote {
+      position: relative;
+      border-inline-start: 4px solid #059669;
+      background: var(--bd-surface-soft);
+      border-top: 1px solid var(--bd-border-soft);
+      border-bottom: 1px solid var(--bd-border-soft);
+      border-inline-end: 1px solid var(--bd-border-soft);
+      padding: clamp(22px, 3vw, 30px);
+      border-radius: 0 20px 20px 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.06rem, 1.5vw, 1.24rem);
+      font-weight: 600;
+      line-height: 1.55;
+      color: #064e3b;
       margin-block: var(--space-8);
     }
-    [data-theme="dark"] .article-quote { background: rgba(38, 150, 111, 0.14); color: var(--color-mint); }
+
+    [dir="rtl"] .article-quote {
+      border-radius: 20px 0 0 20px;
+    }
+
+    [data-theme="dark"] .article-quote {
+      background: rgba(16, 185, 129, 0.11);
+      color: #a7f3d0;
+    }
+
     .article-figure {
       margin-block: var(--space-8);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      border: 1px solid var(--border-light);
-      background: var(--bg-secondary);
+      padding: 10px;
+      border-radius: 22px;
+      border: 1px solid var(--bd-border);
+      background: var(--bd-surface-card);
+      box-shadow: var(--bd-shadow-card);
     }
-    .article-figure img {
+
+    .bd-figure-media {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      background: #071e15;
+    }
+
+    .bd-figure-media img {
       width: 100%;
-      aspect-ratio: 16/9;
+      aspect-ratio: 16 / 9;
       object-fit: cover;
       display: block;
+      cursor: zoom-in;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
+    .article-figure:hover .bd-figure-media img { transform: scale(1.025); }
+
+    .bd-figure-zoom {
+      position: absolute;
+      top: 12px;
+      inset-inline-end: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(5, 24, 16, 0.78);
+      border: 1px solid rgba(110, 231, 183, 0.25);
+      backdrop-filter: blur(8px);
+      color: #ecfdf5;
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .bd-figure-zoom svg { width: 12px; height: 12px; color: var(--color-lime); }
+
     .article-figure figcaption {
-      padding: 12px 18px;
-      font-size: var(--text-xs);
-      color: var(--text-muted);
-      border-top: 1px solid var(--border-light);
+      padding: 13px 12px 6px;
+      font-size: 0.82rem;
+      color: var(--bd-ink-muted);
       line-height: 1.5;
     }
-    .takeaways-box {
-      background: var(--color-sage);
-      border: 1px solid var(--border-medium);
-      border-radius: var(--radius-xl);
-      padding: clamp(28px, 4vw, 48px);
+
+    .bd-continuity-box {
+      margin-top: var(--space-8);
+      padding: clamp(22px, 3vw, 28px);
+      border-radius: 20px;
+      background: var(--bd-surface-muted);
+      border: 1px solid var(--bd-border);
     }
-    [data-theme="dark"] .takeaways-box { background: rgba(23, 76, 60, 0.35); border-color: var(--border-medium); }
-    .takeaways-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); margin-top: var(--space-6); }
+
+    .bd-continuity-box p:last-child { margin-bottom: 0; }
+
+    /* Sticky Reader Sidebar */
+    .bd-rail {
+      position: sticky;
+      top: calc(var(--nav-height) + 24px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .bd-rail-card {
+      background: var(--bd-surface-card);
+      border: 1px solid var(--bd-border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--bd-shadow-card);
+    }
+
+    .bd-rail-card__title {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #059669;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--bd-border-soft);
+    }
+
+    [data-theme="dark"] .bd-rail-card__title { color: #6ee7b7; }
+
+    .bd-outline-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bd-outline-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-family: var(--font-display);
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .bd-outline-link:hover {
+      background: var(--bd-surface-muted);
+      color: #059669;
+    }
+
+    [data-theme="dark"] .bd-outline-link:hover { color: #6ee7b7; }
+
+    .bd-outline-link--back {
+      margin-top: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--bd-border-soft);
+      border-radius: 0;
+      color: #059669;
+      font-weight: 700;
+    }
+
+    [data-theme="dark"] .bd-outline-link--back { color: #6ee7b7; }
+
+    .bd-rail-cta {
+      position: relative;
+      border-radius: 22px;
+      padding: 22px;
+      background:
+        radial-gradient(ellipse 80% 70% at 90% 10%, rgba(16, 185, 129, 0.24), transparent 60%),
+        linear-gradient(155deg, #062b1c 0%, #052116 60%, #03150d 100%);
+      border: 1px solid rgba(110, 231, 183, 0.24);
+      color: #ffffff;
+      box-shadow: var(--bd-shadow-card);
+    }
+
+    .bd-rail-cta__eyebrow {
+      font-family: var(--font-display);
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-lime);
+      margin-bottom: 6px;
+    }
+
+    .bd-rail-cta__title {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .bd-rail-cta__desc {
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: rgba(236, 253, 245, 0.8);
+      margin-bottom: 16px;
+    }
+
+    .bd-rail-cta__btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 999px;
+      background: var(--color-lime);
+      color: #052e16;
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      margin-bottom: 8px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .bd-rail-cta__btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .bd-rail-cta__btn:hover { background: #bef264; transform: translateY(-1px); }
+
+    .bd-rail-cta__sub {
+      display: block;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #a7f3d0;
+      text-decoration: none;
+      padding: 4px;
+    }
+
+    .bd-rail-cta__sub:hover { color: #ffffff; text-decoration: underline; }
+
+    /* ── Section 4: Key Takeaways Dossier ── */
+    .takeaways-box.bd-takeaways-box {
+      position: relative;
+      background: var(--bd-surface-card);
+      border: 1px solid var(--bd-border);
+      border-radius: 26px;
+      padding: clamp(26px, 4vw, 44px);
+      box-shadow: var(--bd-shadow-card);
+      overflow: hidden;
+    }
+
+    .takeaways-box.bd-takeaways-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      inset-inline: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #059669 0%, #10b981 55%, #a3e635 100%);
+    }
+
+    .bd-takeaways-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      margin-bottom: var(--space-6);
+      border-bottom: 1px solid var(--bd-border-soft);
+    }
+
+    .bd-takeaways-pill {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.11);
+      color: #047857;
+    }
+
+    [data-theme="dark"] .bd-takeaways-pill {
+      background: rgba(110, 231, 183, 0.15);
+      color: #6ee7b7;
+    }
+
+    .takeaways-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 0;
+    }
+
     .takeaway-item {
       display: flex;
-      gap: var(--space-4);
+      gap: 14px;
       align-items: flex-start;
-      background: var(--bg-primary);
-      padding: var(--space-5);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border-light);
+      background: var(--bd-surface-muted);
+      padding: 18px;
+      border-radius: 17px;
+      border: 1px solid var(--bd-border-soft);
+      transition: border-color 0.22s ease, transform 0.22s ease;
     }
+
+    .takeaway-item:hover {
+      border-color: var(--bd-border-strong);
+      transform: translateY(-2px);
+    }
+
     .takeaway-num {
       width: 34px;
       height: 34px;
-      border-radius: 50%;
-      background: var(--color-emerald);
-      color: #FFFFFF;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #064e3b, #059669);
+      color: #ffffff;
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: var(--text-xs);
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
-    @media (max-width: 768px) { .takeaways-grid { grid-template-columns: 1fr; } }
+
+    [data-theme="dark"] .takeaway-num {
+      background: rgba(163, 230, 53, 0.18);
+      border: 1px solid rgba(163, 230, 53, 0.34);
+      color: #bef264;
+    }
+
+    /* ── Section 5: Related Articles Grid (Styled for dynamic BlogDetailsController output) ── */
+    .bd-related-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: var(--space-8);
+      padding-bottom: var(--space-5);
+      border-bottom: 1px solid var(--bd-border);
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
+
+    #bd-related-grid.grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-6);
+      counter-reset: relcard;
+    }
+
+    #bd-related-grid .blog-card {
+      counter-increment: relcard;
+      position: relative;
+      background: var(--bd-surface-card);
+      border: 1px solid var(--bd-border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--bd-shadow-card);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, box-shadow 0.32s ease;
+    }
+
+    #bd-related-grid .blog-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      inset-inline: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #10b981, #a3e635);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.32s ease;
+      z-index: 3;
+    }
+
+    #bd-related-grid .blog-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--bd-border-strong);
+      box-shadow: var(--bd-shadow-hover);
+    }
+
+    #bd-related-grid .blog-card:hover::before { transform: scaleX(1); }
+
+    #bd-related-grid .blog-card__image {
+      position: relative;
+      height: 210px;
+      overflow: hidden;
+      background: #071e15;
+    }
+
+    #bd-related-grid .blog-card__image::before {
+      content: "0" counter(relcard);
+      position: absolute;
+      top: 12px;
+      inset-inline-start: 12px;
+      z-index: 2;
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #ecfdf5;
+      background: rgba(5, 28, 19, 0.78);
+      border: 1px solid rgba(110, 231, 183, 0.25);
+      backdrop-filter: blur(8px);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #bd-related-grid .blog-card__image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #bd-related-grid .blog-card:hover .blog-card__image img { transform: scale(1.05); }
+
+    #bd-related-grid .blog-card__body {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    #bd-related-grid .blog-card__title {
+      font-size: 1.05rem;
+      line-height: 1.38;
+      margin-bottom: var(--space-4);
+    }
+
+    #bd-related-grid .blog-card__footer {
+      margin-top: auto;
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--bd-border-soft);
+    }
+
+    /* ── Section 6: Sculpted Consultation CTA Canopy Card ── */
+    .cta-section.cta-section--blog-detail {
+      padding: clamp(56px, 6.5vw, 88px) 0 clamp(72px, 8vw, 104px);
+      background: var(--bd-surface);
+    }
+
+    .cta-section--blog-detail::before,
+    .cta-section--blog-detail::after { display: none; }
+
+    .bd-cta-box {
+      position: relative;
+      border-radius: 30px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 68% 85% at 18% 8%, rgba(16, 185, 129, 0.24), transparent 58%),
+        radial-gradient(ellipse 46% 60% at 88% 92%, rgba(163, 230, 53, 0.14), transparent 55%),
+        linear-gradient(135deg, #062b1c 0%, #052116 55%, #03150d 100%);
+      border: 1px solid rgba(110, 231, 183, 0.2);
+      padding: clamp(36px, 5vw, 66px) clamp(26px, 5vw, 62px);
+      display: grid;
+      grid-template-columns: 1.15fr auto;
+      gap: var(--space-8);
+      align-items: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 32px 64px -20px rgba(3, 22, 14, 0.42);
+    }
+
+    .bd-cta-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('../images/blog-bg.jpg') center / cover no-repeat;
+      opacity: 0.11;
+      mix-blend-mode: luminosity;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bd-cta-ring {
+      position: absolute;
+      inset-inline-end: -90px;
+      top: -110px;
+      width: 390px;
+      height: 390px;
+      border-radius: 50%;
+      border: 1px solid rgba(163, 230, 53, 0.18);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bd-cta-ring::after {
+      content: '';
+      position: absolute;
+      inset: 42px;
+      border-radius: 50%;
+      border: 1px dashed rgba(110, 231, 183, 0.16);
+    }
+
+    .bd-cta-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 590px;
+      text-align: start;
+    }
+
+    .bd-cta-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3.1vw, 2.45rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-4);
+    }
+
+    .bd-cta-desc {
+      font-size: 1rem;
+      color: rgba(236, 253, 245, 0.84);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .bd-cta-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 12px;
+      list-style: none;
+      padding: 0;
+      margin: var(--space-6) 0 0;
+    }
+
+    .bd-cta-points li {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid rgba(110, 231, 183, 0.18);
+      font-size: 0.775rem;
+      font-weight: 500;
+      color: #ecfdf5;
+    }
+
+    .bd-cta-points li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #a3e635;
+      flex-shrink: 0;
+    }
+
+    .bd-cta-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      min-width: 244px;
+    }
+
+    .bd-cta-btn-lime,
+    .bd-cta-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 26px;
+      min-height: 52px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      transition: transform 0.24s ease, box-shadow 0.24s ease, background 0.24s ease, border-color 0.24s ease;
+    }
+
+    .bd-cta-btn-lime svg,
+    .bd-cta-btn-ghost svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+    .bd-cta-btn-lime {
+      background: var(--color-lime);
+      color: #052e16;
+      border-color: var(--color-lime);
+      box-shadow: 0 12px 28px -8px rgba(163, 230, 53, 0.45);
+    }
+
+    .bd-cta-btn-lime:hover {
+      background: #bef264;
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px -8px rgba(163, 230, 53, 0.58);
+    }
+
+    .bd-cta-btn-ghost {
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.26);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .bd-cta-btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.17);
+      border-color: rgba(255, 255, 255, 0.44);
+      transform: translateY(-2px);
+    }
+
+    /* ── Responsive Breakpoints ── */
+    @media (max-width: 1040px) {
+      .bd-prose-shell { grid-template-columns: 1fr; }
+      .bd-rail { position: static; flex-direction: row; flex-wrap: wrap; }
+      .bd-rail-card,
+      .bd-rail-cta { flex: 1 1 280px; }
+      #bd-related-grid.grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 980px) {
+      .page-hero.bd-hero { min-height: auto; }
+      .bd-hero-grid,
+      .bd-cta-box { grid-template-columns: 1fr; }
+      .bd-hero-stage::before { display: none; }
+      .bd-hero-photo { width: 100%; aspect-ratio: auto; height: clamp(220px, 44vw, 340px); }
+      .bd-cta-actions { flex-direction: row; flex-wrap: wrap; min-width: 0; }
+    }
+
+    @media (max-width: 768px) {
+      .takeaways-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .bd-hero-nav {
+        grid-template-columns: 1fr;
+        gap: 7px;
+      }
+      .bd-hero-jump {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 9px 14px;
+      }
+      #bd-related-grid.grid-3 { grid-template-columns: 1fr; }
+      .bd-hero-photo { height: 220px; }
+      .bd-cta-actions { flex-direction: column; width: 100%; }
+      .bd-cta-actions a { width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -252,27 +1323,67 @@
 <!-- ══════════════════════════════════════
      SECTION 1: ARTICLE HEADER
 ══════════════════════════════════════ -->
-<section class="page-hero" aria-label="Article Header">
+<section class="page-hero bd-hero" aria-label="Article Header">
   <div class="hero-bg">
-    <img id="bd-hero-img" src="../images/blog-office-focus.jpg" alt="Featured article image" loading="eager" />
+    <img src="../images/blog-bg.jpg" alt="CleanSphere facility insights editorial backdrop" loading="eager" />
   </div>
   <div class="overlay"></div>
+  <div class="geo-circle" style="width:500px;height:500px;top:-160px;left:-120px;border-color:rgba(140,207,178,0.08)"></div>
   <div class="container" style="position:relative;z-index:2">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="../index.html">Home</a>
-      <span>/</span>
-      <a href="blog.html">Blog</a>
-      <span>/</span>
-      <span id="bd-breadcrumb-cat">Office Cleaning</span>
-    </nav>
-    <div style="max-width:820px">
-      <div style="display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap;margin-bottom:var(--space-5)">
-        <span id="bd-cat" class="badge badge--sage">Office Cleaning</span>
-        <span id="bd-read-time" style="font-size:var(--text-xs);color:rgba(255,255,255,0.78);font-weight:600">8 min read</span>
+    <div class="bd-hero-grid">
+      <div class="bd-hero-copy">
+        <nav class="bd-breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span class="bd-breadcrumb__sep">/</span>
+          <a href="blog.html">Blog</a>
+          <span class="bd-breadcrumb__sep">/</span>
+          <span id="bd-breadcrumb-cat">Office Cleaning</span>
+        </nav>
+
+        <div class="bd-meta-row">
+          <span id="bd-cat" class="badge badge--sage">Office Cleaning</span>
+          <span class="bd-read-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span id="bd-read-time" dir="ltr">8 min read</span></span>
+        </div>
+
+        <h1 id="bd-title" class="hero-title">Why Regular Office Cleaning Matters for Workplace Comfort and Focus</h1>
+
+        <div class="bd-pub-bar">
+          <span>CleanSphere Editorial Guide</span>
+          <span class="bd-pub-bar__dot" aria-hidden="true"></span>
+          <span>Facility Hygiene &amp; Operations</span>
+        </div>
+
+        <div class="bd-hero-nav" aria-label="Article Section Navigation">
+          <a href="#intro" class="bd-hero-jump">
+            <span class="bd-hero-jump__idx">Overview</span>
+            <span class="bd-hero-jump__label">Executive Briefing</span>
+          </a>
+          <a href="#article-body" class="bd-hero-jump">
+            <span class="bd-hero-jump__idx">Guide</span>
+            <span class="bd-hero-jump__label">Field Playbook</span>
+          </a>
+          <a href="#takeaways" class="bd-hero-jump">
+            <span class="bd-hero-jump__idx">Summary</span>
+            <span class="bd-hero-jump__label">Key Takeaways</span>
+          </a>
+        </div>
       </div>
-      <h1 id="bd-title" class="hero-title" style="font-size:clamp(1.55rem,0.95rem + 2.6vw,3.4rem);margin-bottom:0">
-        Why Regular Office Cleaning Matters for Workplace Comfort and Focus
-      </h1>
+
+      <div class="bd-hero-stage">
+        <div class="bd-hero-frame">
+          <div class="bd-hero-photo">
+            <img id="bd-hero-img" src="../images/blog-office-focus.jpg" alt="Featured article image" loading="eager" />
+            <span class="bd-hero-tag"><span class="bd-hero-tag__dot"></span>Featured Briefing</span>
+          </div>
+          <div class="bd-hero-plaque">
+            <div class="bd-hero-plaque__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+            <div>
+              <span class="bd-hero-plaque__title">CleanSphere Facility Insights</span>
+              <span class="bd-hero-plaque__sub">Structured cleaning guidance &amp; scheduling playbooks</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -280,15 +1391,15 @@
 <!-- ══════════════════════════════════════
      SECTION 2: ARTICLE INTRODUCTION
 ══════════════════════════════════════ -->
-<section class="section--sm" style="padding-bottom:0" aria-label="Article Introduction">
+<section class="bd-band bd-band--sage" id="intro" aria-label="Article Introduction">
   <div class="container">
-    <div class="article-wrap reveal">
-      <p id="bd-intro-lead" class="article-lead">
-        A clean, orderly office does far more than create a tidy appearance at reception — it supports daily workplace hygiene, reduces distractions, and reflects the standards an organization holds for both staff and visitors.
-      </p>
-      <p id="bd-intro-p2">
-        Across corporate offices, co-working suites, and business centres, consistency matters most. Sporadic cleanups quickly fall behind daily foot traffic, shared kitchen usage, and high-touch workstation wear.
-      </p>
+    <div class="bd-briefing-card">
+      <div class="bd-briefing-head">
+        <span class="bd-briefing-kicker">Editorial Overview</span>
+        <a href="#takeaways" class="bd-briefing-jump">Skip to Key Takeaways &darr;</a>
+      </div>
+      <p id="bd-intro-lead" class="article-lead">A clean, orderly office does far more than create a tidy appearance at reception — it supports daily workplace hygiene, reduces distractions, and reflects the standards an organization holds for both staff and visitors.</p>
+      <p id="bd-intro-p2" class="bd-intro-p2">Across corporate offices, co-working suites, and business centres, consistency matters most. Sporadic cleanups quickly fall behind daily foot traffic, shared kitchen usage, and high-touch workstation wear.</p>
     </div>
   </div>
 </section>
@@ -296,38 +1407,62 @@
 <!-- ══════════════════════════════════════
      SECTION 3: MAIN ARTICLE CONTENT
 ══════════════════════════════════════ -->
-<section class="section--sm" aria-label="Main Article Content">
+<section class="bd-band bd-band--white" id="article-body" aria-label="Main Article Content">
   <div class="container">
-    <div class="article-wrap article-prose">
-      <h2 id="bd-sec1-heading">Building Consistency Across Every Zone of Your Facility</h2>
-      <p id="bd-sec1-p1">
-        Every workplace contains distinct zones that age and accumulate dust at different speeds. Reception areas and client boardrooms set first impressions, while open workstations, pantries, and washrooms require reliable everyday hygiene routines.
-      </p>
+    <div class="bd-prose-shell">
+      <article class="article-prose bd-prose">
+        <span class="bd-sec-kicker">Section 01 // Framework</span>
+        <h2 id="bd-sec1-heading">Building Consistency Across Every Zone of Your Facility</h2>
+        <p id="bd-sec1-p1">Every workplace contains distinct zones that age and accumulate dust at different speeds. Reception areas and client boardrooms set first impressions, while open workstations, pantries, and washrooms require reliable everyday hygiene routines.</p>
 
-      <ul id="bd-bullets" class="article-bullets">
-        <li>Focus daily care on high-touch surfaces including door handles, meeting tables, desk zones, and breakroom counters.</li>
+        <ul id="bd-bullets" class="article-bullets">
+          <li>Focus daily care on high-touch surfaces including door handles, meeting tables, desk zones, and breakroom counters.</li>
         <li>Keep shared washrooms and consumables checked at consistent intervals aligned with staff occupancy.</li>
         <li>Pair routine floor vacuuming and mopping with periodic deep cleaning for carpets, glass partitions, and vents.</li>
-      </ul>
+        </ul>
 
-      <blockquote id="bd-quote" class="article-quote">
-        Consistent workplace cleaning is easiest to maintain when tasks are matched to how each zone of the office is actually used throughout the week.
-      </blockquote>
+        <blockquote id="bd-quote" class="article-quote">Consistent workplace cleaning is easiest to maintain when tasks are matched to how each zone of the office is actually used throughout the week.</blockquote>
 
-      <h2 id="bd-sec2-heading">Planning Around Real Operational Schedules</h2>
-      <p id="bd-sec2-p1">
-        A well-structured cleaning service should never disrupt staff productivity or client appointments. Before starting work, a site walkthrough clarifies access hours, key-holder routines, quiet periods, and priority rooms so cleaning teams operate seamlessly.
-      </p>
+        <span class="bd-sec-kicker">Section 02 // Scheduling &amp; Execution</span>
+        <h2 id="bd-sec2-heading">Planning Around Real Operational Schedules</h2>
+        <p id="bd-sec2-p1">A well-structured cleaning service should never disrupt staff productivity or client appointments. Before starting work, a site walkthrough clarifies access hours, key-holder routines, quiet periods, and priority rooms so cleaning teams operate seamlessly.</p>
 
-      <figure class="article-figure">
-        <img id="bd-inline-img" src="../images/hero-office-cleaning.jpg" alt="Commercial cleaning professionals detailing office glass and conference tables" loading="lazy" data-lightbox="../images/hero-office-cleaning.jpg" />
-        <figcaption id="bd-inline-caption">CleanSphere crew sanitizing boardroom glass partitions and executive workstations.</figcaption>
-      </figure>
+        <figure class="article-figure">
+          <div class="bd-figure-media">
+            <img id="bd-inline-img" src="../images/hero-office-cleaning.jpg" alt="Commercial cleaning professionals detailing office glass and conference tables" loading="lazy" data-lightbox="../images/hero-office-cleaning.jpg" />
+            <span class="bd-figure-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg><span>Inspect Photo</span></span>
+          </div>
+          <figcaption id="bd-inline-caption">CleanSphere crew sanitizing boardroom glass partitions and executive workstations.</figcaption>
+        </figure>
 
-      <h3 id="bd-sec3-heading">Reviewing Service Quality Over Time</h3>
-      <p id="bd-sec3-p1">
-        Building usage evolves as teams grow, meeting calendars change, or seasonal foot traffic rises. Periodic walkthrough reviews with your cleaning provider allow schedules and task checklists to adapt smoothly without unnecessary overhead.
-      </p>
+        <div class="bd-continuity-box">
+          <span class="bd-sec-kicker">Section 03 // Quality Continuity</span>
+          <h3 id="bd-sec3-heading">Reviewing Service Quality Over Time</h3>
+          <p id="bd-sec3-p1">Building usage evolves as teams grow, meeting calendars change, or seasonal foot traffic rises. Periodic walkthrough reviews with your cleaning provider allow schedules and task checklists to adapt smoothly without unnecessary overhead.</p>
+        </div>
+      </article>
+
+      <aside class="bd-rail" aria-label="Article Navigation and Consultation">
+        <div class="bd-rail-card">
+          <div class="bd-rail-card__title">On This Page</div>
+          <nav class="bd-outline-links" aria-label="Article Sections">
+            <a href="#intro" class="bd-outline-link"><span>01. Executive Briefing</span><span>&rarr;</span></a>
+            <a href="#bd-sec1-heading" class="bd-outline-link"><span>02. Zone Priorities</span><span>&rarr;</span></a>
+            <a href="#bd-sec2-heading" class="bd-outline-link"><span>03. Operational Timing</span><span>&rarr;</span></a>
+            <a href="#takeaways" class="bd-outline-link"><span>04. Key Takeaways</span><span>&rarr;</span></a>
+            <a href="#related" class="bd-outline-link"><span>05. Related Articles</span><span>&rarr;</span></a>
+            <a href="blog.html" class="bd-outline-link bd-outline-link--back"><span>&larr; All Insights</span></a>
+          </nav>
+        </div>
+
+        <div class="bd-rail-cta">
+          <div class="bd-rail-cta__eyebrow">Facility Support</div>
+          <div class="bd-rail-cta__title">Need a Tailored Cleaning Plan?</div>
+          <p class="bd-rail-cta__desc">Arrange an on-site assessment and scope quotation matched to your building schedule.</p>
+          <a href="contact.html#quote" class="bd-rail-cta__btn">Request a Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="services.html" class="bd-rail-cta__sub">Explore 6 Service Programs</a>
+        </div>
+      </aside>
     </div>
   </div>
 </section>
@@ -335,17 +1470,19 @@
 <!-- ══════════════════════════════════════
      SECTION 4: KEY TAKEAWAYS
 ══════════════════════════════════════ -->
-<section class="section--sm" aria-label="Key Takeaways">
+<section class="bd-band bd-band--sage" id="takeaways" aria-label="Key Takeaways">
   <div class="container">
-    <div class="article-wrap">
-      <div class="takeaways-box reveal">
-        <span class="section-label">Summary</span>
-        <h2 class="heading-md">Key Takeaways</h2>
+    <div style="max-width:960px;margin-inline:auto">
+      <div class="takeaways-box bd-takeaways-box">
+        <div class="bd-takeaways-head">
+          <div>
+            <div class="section-eyebrow" style="margin-bottom:var(--space-2)">Summary</div>
+            <h2 class="heading-md" style="margin:0">Key Takeaways</h2>
+          </div>
+          <span class="bd-takeaways-pill">4 Core Actions</span>
+        </div>
         <div id="bd-takeaways" class="takeaways-grid">
-          <div class="takeaway-item"><div class="takeaway-num">01</div><p style="margin:0;color:var(--text-primary);font-size:var(--text-sm)">Prioritize high-touch surfaces such as door handles, meeting tables, and shared appliances every service visit.</p></div>
-          <div class="takeaway-item"><div class="takeaway-num">02</div><p style="margin:0;color:var(--text-primary);font-size:var(--text-sm)">Coordinate cleaning schedules around peak staff hours so work continues without disruption.</p></div>
-          <div class="takeaway-item"><div class="takeaway-num">03</div><p style="margin:0;color:var(--text-primary);font-size:var(--text-sm)">Combine daily routine upkeep with scheduled periodic deep cleaning for carpets, glass, and vents.</p></div>
-          <div class="takeaway-item"><div class="takeaway-num">04</div><p style="margin:0;color:var(--text-primary);font-size:var(--text-sm)">Establish a clear checklist between your facility coordinator and cleaning team.</p></div>
+          <div class="takeaway-item"><div class="takeaway-num">01
         </div>
       </div>
     </div>
@@ -355,59 +1492,43 @@
 <!-- ══════════════════════════════════════
      SECTION 5: RELATED ARTICLES
 ══════════════════════════════════════ -->
-<section class="section bg-secondary" aria-label="Related Articles">
+<section class="bd-band bd-band--white" id="related" aria-label="Related Articles">
   <div class="container">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-8);flex-wrap:wrap;gap:var(--space-4)">
+    <div class="bd-related-head">
       <div>
-        <span class="section-label">Keep Reading</span>
-        <h2 class="heading-md">Related Articles</h2>
+        <div class="section-eyebrow" style="margin-bottom:var(--space-2)">Keep Reading</div>
+        <h2 class="heading-md" style="margin:0">Related Articles</h2>
       </div>
       <a href="blog.html" class="btn btn--secondary btn--sm">View All Articles</a>
     </div>
 
     <div id="bd-related-grid" class="grid-3">
       <article class="blog-card reveal">
-        <div class="blog-card__image"><img src="../images/blog-commercial-planning.jpg" alt="Commercial Cleaning Planning" loading="lazy" /></div>
-        <div class="blog-card__body">
-          <div class="blog-card__meta"><span class="badge badge--sage">Commercial</span><span class="blog-card__meta-sep"></span><span>5 min read</span></div>
-          <h3 class="blog-card__title"><a href="blog-details.html?article=commercial-planning">Commercial Cleaning Planning: Building an Effective Service Schedule</a></h3>
-          <div class="blog-card__footer"><span>CleanSphere Guide</span><a href="blog-details.html?article=commercial-planning" class="btn btn--sm btn--secondary">Read</a></div>
-        </div>
-      </article>
-
-      <article class="blog-card reveal reveal--delay-1">
-        <div class="blog-card__image"><img src="../images/blog-shared-spaces.jpg" alt="Maintaining Clean Shared Spaces" loading="lazy" /></div>
-        <div class="blog-card__body">
-          <div class="blog-card__meta"><span class="badge badge--green">Housekeeping</span><span class="blog-card__meta-sep"></span><span>4 min read</span></div>
-          <h3 class="blog-card__title"><a href="blog-details.html?article=shared-spaces">Maintaining Clean Shared Spaces: A Practical Guide</a></h3>
-          <div class="blog-card__footer"><span>CleanSphere Guide</span><a href="blog-details.html?article=shared-spaces" class="btn btn--sm btn--secondary">Read</a></div>
-        </div>
-      </article>
-
-      <article class="blog-card reveal reveal--delay-2">
-        <div class="blog-card__image"><img src="../images/blog-deep-vs-routine.jpg" alt="Deep Cleaning vs Routine Cleaning" loading="lazy" /></div>
-        <div class="blog-card__body">
-          <div class="blog-card__meta"><span class="badge badge--lime">Maintenance</span><span class="blog-card__meta-sep"></span><span>5 min read</span></div>
-          <h3 class="blog-card__title"><a href="blog-details.html?article=deep-vs-routine">Deep Cleaning vs Routine Cleaning: Knowing When You Need Each</a></h3>
-          <div class="blog-card__footer"><span>CleanSphere Guide</span><a href="blog-details.html?article=deep-vs-routine" class="btn btn--sm btn--secondary">Read</a></div>
-        </div>
-      </article>
+        <div class="blog-card__image"><img src="../images/blog-commercial-planning.jpg" alt="Commercial Cleaning Planning" loading="lazy" />
     </div>
   </div>
 </section>
 
 <!-- ══════════════════════════════════════
-     SECTION 6: CTA
+     SECTION 6: CONSULTATION CTA
 ══════════════════════════════════════ -->
-<section class="section cta-section cta-section--blog" aria-label="Consultation CTA">
+<section class="cta-section cta-section--blog-detail" aria-label="Consultation CTA">
   <div class="container">
-    <div class="cta-inner">
-      <span class="section-label section-label--center section-label--light" style="margin-bottom:var(--space-5)">CleanSphere Services</span>
-      <h2 class="cta-title reveal">Ready to Plan a Cleaner Facility?</h2>
-      <p class="cta-desc reveal reveal--delay-1">Explore CleanSphere's service plans or request a site consultation for your workplace or commercial premises.</p>
-      <div class="cta-buttons reveal reveal--delay-2">
-        <a href="services.html" class="btn btn--primary btn--lg">Explore Our Services</a>
-        <a href="contact.html#quote" class="btn btn--ghost btn--lg">Request a Consultation</a>
+    <div class="bd-cta-box">
+      <div class="bd-cta-ring" aria-hidden="true"></div>
+      <div class="bd-cta-copy">
+        <div class="section-eyebrow" style="color:#a7f3d0;margin-bottom:var(--space-3)">CleanSphere Services</div>
+        <h2 class="bd-cta-title">Ready to Plan a Cleaner Facility?</h2>
+        <p class="bd-cta-desc">Explore CleanSphere's service plans or request a site consultation for your workplace or commercial premises.</p>
+        <ul class="bd-cta-points">
+          <li>Structured Service Programs</li>
+          <li>Site-Assessed Scope</li>
+          <li>Predictable Scheduling</li>
+        </ul>
+      </div>
+      <div class="bd-cta-actions">
+        <a href="services.html" class="bd-cta-btn-lime">Explore Our Services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <a href="contact.html#quote" class="bd-cta-btn-ghost">Request a Consultation</a>
       </div>
     </div>
   </div>

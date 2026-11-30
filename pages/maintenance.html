@@ -14,17 +14,74 @@
   <link rel="stylesheet" href="../css/navbar.css" />
   <link rel="stylesheet" href="../css/components.css" />
   <style>
-    .maint-shell {
-      min-height: 100vh;
-      background:
-        linear-gradient(145deg, rgba(23, 76, 60, 0.94) 0%, rgba(12, 38, 31, 0.9) 100%),
-        url('../images/maintenance-bg.jpg') center / cover no-repeat;
+    /* ========================================================================
+       MAINTENANCE PAGE — ARCHITECTURAL OPERATIONS & STATUS BRIEFING
+       Calibrated below flagship Home 2; harmonized across CleanSphere inner pages
+       ======================================================================== */
+    :root {
+      --mt-surface: #ffffff;
+      --mt-surface-soft: #f3f8f5;
+      --mt-surface-card: #ffffff;
+      --mt-border: rgba(6, 78, 59, 0.11);
+      --mt-border-soft: rgba(6, 78, 59, 0.07);
+      --mt-border-strong: rgba(5, 150, 105, 0.3);
+      --mt-ink-muted: #475e53;
+      --mt-shadow-card: 0 14px 36px -14px rgba(6, 78, 59, 0.09), 0 2px 8px rgba(6, 78, 59, 0.04);
+      --mt-shadow-hover: 0 22px 48px -16px rgba(6, 78, 59, 0.16), 0 6px 16px -4px rgba(5, 150, 105, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --mt-surface: #07140f;
+      --mt-surface-soft: #0a1b14;
+      --mt-surface-card: #0e241b;
+      --mt-border: rgba(110, 231, 183, 0.14);
+      --mt-border-soft: rgba(110, 231, 183, 0.09);
+      --mt-border-strong: rgba(110, 231, 183, 0.34);
+      --mt-ink-muted: #a7c4b5;
+      --mt-shadow-card: 0 18px 40px -16px rgba(0, 0, 0, 0.45);
+      --mt-shadow-hover: 0 26px 54px -14px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(110, 231, 183, 0.16);
+    }
+
+    /* ── Band 1: Maintenance Command Canopy ── */
+    .maint-hero {
       position: relative;
       overflow: hidden;
+      min-height: clamp(660px, 86vh, 840px);
       display: flex;
       flex-direction: column;
-      padding: 0 var(--container-pad) 48px;
+      background:
+        radial-gradient(ellipse 68% 60% at 80% 22%, rgba(16, 185, 129, 0.2), transparent 62%),
+        radial-gradient(ellipse 50% 48% at 14% 88%, rgba(163, 230, 53, 0.08), transparent 60%),
+        linear-gradient(164deg, #061811 0%, #09271c 52%, #0d3627 100%);
+      border-bottom: 1px solid rgba(110, 231, 183, 0.18);
+      padding: 0 var(--container-pad) clamp(48px, 6vw, 76px);
     }
+
+    .maint-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('../images/maintenance-bg.jpg') center / cover no-repeat;
+      opacity: 0.12;
+      filter: saturate(0.75) contrast(1.06);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .maint-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(140, 207, 178, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(140, 207, 178, 0.028) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 76% 74% at 72% 46%, rgba(0, 0, 0, 0.85), transparent 72%);
+      -webkit-mask-image: radial-gradient(ellipse 76% 74% at 72% 46%, rgba(0, 0, 0, 0.85), transparent 72%);
+    }
+
     .maint-top-bar {
       position: relative;
       width: 100%;
@@ -35,105 +92,715 @@
       justify-content: space-between;
       align-items: center;
       gap: var(--space-4);
+      border-bottom: 1px solid rgba(110, 231, 183, 0.12);
       z-index: 3;
     }
+
+    .mt-top-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mt-top-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(110, 231, 183, 0.22);
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #a7f3d0;
+      white-space: nowrap;
+    }
+
+    .mt-top-status__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-lime);
+      box-shadow: 0 0 8px rgba(163, 230, 53, 0.85);
+    }
+
+    .mt-top-toggles {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .maint-grid {
       position: relative;
       z-index: 2;
       width: 100%;
       max-width: 1120px;
       margin: auto;
-      padding-top: var(--space-6);
+      padding-top: clamp(28px, 4vw, 48px);
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: clamp(32px, 5vw, 72px);
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      gap: clamp(30px, 4.6vw, 64px);
       align-items: center;
     }
-    .maint-vector-card {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(140, 207, 178, 0.22);
-      border-radius: var(--radius-xl);
-      padding: clamp(24px, 3.5vw, 40px);
-      backdrop-filter: blur(10px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+
+    .mt-copy { min-width: 0; }
+
+    .mt-copy .hero-eyebrow {
+      display: inline-flex;
+      margin-bottom: var(--space-4);
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid rgba(110, 231, 183, 0.28);
+      color: #a7f3d0;
     }
-    .maint-vector-card svg {
-      width: 100%;
-      max-width: 420px;
-      height: auto;
+
+    .mt-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 1.08rem + 2.35vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      margin-bottom: var(--space-4);
     }
+
+    .mt-title .accent {
+      background: linear-gradient(96deg, #a7f3d0 0%, #6ee7b7 52%, #bef264 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .mt-subtitle {
+      color: rgba(236, 253, 245, 0.84);
+      font-size: clamp(0.95rem, 0.88rem + 0.35vw, 1.075rem);
+      line-height: 1.65;
+      max-width: 530px;
+      margin-bottom: var(--space-6);
+    }
+
+    /* Countdown Grid (populated by js/main.js Countdown.init()) */
     .cd-grid {
+      direction: ltr;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: var(--space-3);
-      margin-block: var(--space-7);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: var(--space-6);
     }
+
     .cd-block {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: var(--space-4) var(--space-2);
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(140, 207, 178, 0.22);
-      border-radius: var(--radius-lg);
+      padding: 15px 8px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.03));
+      border: 1px solid rgba(110, 231, 183, 0.22);
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      overflow: hidden;
     }
+
+    .cd-block::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      inset-inline: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #10b981, #a3e635);
+      opacity: 0.78;
+    }
+
     .cd-num {
       font-family: var(--font-display);
-      font-size: clamp(1.35rem, 0.9rem + 1.9vw, 2.5rem);
+      font-size: clamp(1.35rem, 0.95rem + 1.75vw, 2.25rem);
       font-weight: 800;
-      color: var(--color-mint);
+      color: #ecfdf5;
+      font-variant-numeric: tabular-nums;
       letter-spacing: -0.04em;
       line-height: 1;
     }
+
     .cd-label {
-      font-size: clamp(9.5px, 8.5px + 0.2vw, 11px);
+      font-family: var(--font-display);
+      font-size: 0.67rem;
+      font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.65);
+      color: var(--color-lime);
       margin-top: 6px;
     }
+
     .cd-sep { display: none; }
-    .notify-form {
-      display: flex;
-      gap: var(--space-3);
+
+    /* Notify Box */
+    .mt-notify-card {
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: rgba(6, 26, 18, 0.62);
+      border: 1px solid rgba(110, 231, 183, 0.2);
       margin-bottom: var(--space-6);
     }
+
+    .mt-notify-label {
+      font-family: var(--font-display);
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: #a7f3d0;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .notify-form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 0;
+    }
+
     .notify-input {
       flex: 1;
-      padding: 14px 20px;
-      border-radius: var(--radius-full);
+      min-width: 0;
+      padding: 12px 18px;
+      border-radius: 999px;
       border: 1px solid rgba(140, 207, 178, 0.3);
       background: rgba(255, 255, 255, 0.08);
-      color: #FFFFFF;
-      font-size: var(--text-sm);
+      color: #ffffff;
+      font-size: 0.875rem;
       outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
-    .notify-input::placeholder { color: rgba(255, 255, 255, 0.55); }
-    .notify-input:focus { border-color: var(--color-mint); background: rgba(255, 255, 255, 0.12); }
-    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-    .svg-gear-cw { transform-origin: 300px 128px; animation: spinSlow 24s linear infinite; }
-    .svg-gear-ccw { transform-origin: 344px 168px; animation: spinReverse 18s linear infinite; }
-    @media (prefers-reduced-motion: reduce) {
-      .svg-gear-cw, .svg-gear-ccw { animation: none; }
+
+    .notify-input::placeholder { color: rgba(236, 253, 245, 0.56); }
+    .notify-input:focus { border-color: var(--color-lime); background: rgba(255, 255, 255, 0.13); }
+
+    .mt-hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
-    @media (max-width: 900px) {
-      .maint-grid { grid-template-columns: 1fr; text-align: center; }
-      .maint-vector-card { order: -1; }
-      .notify-form { max-width: 460px; margin-inline: auto; }
+
+    .mt-hero-actions .btn {
+      padding: 11px 18px;
+      min-height: 44px;
+      font-size: 0.86rem;
     }
-    @media (max-width: 520px) {
+
+    .mt-hero-actions .btn--primary {
+      background: linear-gradient(135deg, #22a073 0%, #158059 100%);
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 12px 26px -6px rgba(16, 185, 129, 0.36);
+    }
+
+    .mt-hero-actions .btn--ghost {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .mt-hero-actions .btn--ghost:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(110, 231, 183, 0.44);
+    }
+
+    /* Framed Architectural Visual Stage */
+    .mt-hero-stage {
+      position: relative;
+      min-width: 0;
+    }
+
+    .mt-hero-stage::before {
+      content: '';
+      position: absolute;
+      inset-block: 14px -12px;
+      inset-inline: 14px -12px;
+      border-radius: 28px;
+      border: 1px solid rgba(110, 231, 183, 0.22);
+      pointer-events: none;
+    }
+
+    .mt-hero-frame {
+      position: relative;
+      padding: 10px;
+      border-radius: 26px;
+      background: linear-gradient(150deg, rgba(110, 231, 183, 0.22) 0%, rgba(255, 255, 255, 0.045) 55%, rgba(163, 230, 53, 0.16) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 32px 72px -12px rgba(2, 12, 8, 0.56);
+    }
+
+    .mt-hero-photo {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #071e15;
+      aspect-ratio: 16 / 10.6;
+    }
+
+    .mt-hero-photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(to top, rgba(4, 18, 13, 0.72) 0%, rgba(4, 18, 13, 0.08) 46%, rgba(4, 18, 13, 0.16) 100%);
+    }
+
+    .mt-hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      display: block;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mt-hero-frame:hover .mt-hero-photo img { transform: scale(1.03); }
+
+    .mt-hero-tag {
+      position: absolute;
+      top: 14px;
+      inset-inline-start: 14px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(5, 24, 16, 0.82);
+      border: 1px solid rgba(110, 231, 183, 0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ecfdf5;
+      font-family: var(--font-display);
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .mt-hero-tag__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-lime);
+      box-shadow: 0 0 8px rgba(163, 230, 53, 0.8);
+    }
+
+    .mt-stage-telemetry {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .mt-tele-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: rgba(6, 24, 17, 0.86);
+      border: 1px solid rgba(110, 231, 183, 0.2);
+    }
+
+    .mt-tele-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(110, 231, 183, 0.26);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-lime);
+      flex-shrink: 0;
+    }
+
+    .mt-tele-icon svg { width: 15px; height: 15px; }
+
+    .mt-tele-kicker {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: rgba(167, 243, 208, 0.76);
+    }
+
+    .mt-tele-val {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 1px;
+    }
+
+    /* ── Band 2: Operational Continuity Strip ── */
+    .mt-band--sage {
+      padding: clamp(54px, 6vw, 84px) 0;
+      background:
+        radial-gradient(ellipse 68% 52% at 88% 12%, rgba(16, 185, 129, 0.065), transparent 65%),
+        radial-gradient(ellipse 52% 45% at 10% 88%, rgba(163, 230, 53, 0.045), transparent 60%),
+        var(--mt-surface-soft);
+      border-bottom: 1px solid var(--mt-border-soft);
+    }
+
+    .mt-container {
+      width: 100%;
+      max-width: 1120px;
+      margin-inline: auto;
+      padding-inline: var(--container-pad);
+    }
+
+    .mt-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: var(--space-5);
+      margin-bottom: var(--space-6);
+      border-bottom: 1px solid var(--mt-border);
+      flex-wrap: wrap;
+    }
+
+    .mt-kicker {
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #059669;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    [data-theme="dark"] .mt-kicker { color: #6ee7b7; }
+
+    .mt-status-note {
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--mt-ink-muted);
+    }
+
+    .mt-status-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .mt-status-card {
+      position: relative;
+      background: var(--mt-surface-card);
+      border: 1px solid var(--mt-border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--mt-shadow-card);
+      overflow: hidden;
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+
+    .mt-status-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--mt-shadow-hover);
+      border-color: var(--mt-border-strong);
+    }
+
+    .mt-status-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      inset-inline: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #059669, #a3e635);
+    }
+
+    .mt-status-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .mt-status-card__idx {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #059669;
+    }
+
+    [data-theme="dark"] .mt-status-card__idx { color: #6ee7b7; }
+
+    .mt-status-card__icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(5, 150, 105, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #047857;
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .mt-status-card__icon {
+      background: rgba(110, 231, 183, 0.12);
+      border-color: rgba(110, 231, 183, 0.22);
+      color: #6ee7b7;
+    }
+
+    .mt-status-card__icon svg { width: 16px; height: 16px; }
+
+    .mt-status-card__title {
+      font-family: var(--font-display);
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .mt-status-card__desc {
+      font-size: 0.87rem;
+      line-height: 1.62;
+      color: var(--mt-ink-muted);
+      margin: 0;
+    }
+
+    /* ── Band 3: Direct Support Canopy Card & Slim Footer Bar ── */
+    .mt-band--white {
+      padding: clamp(54px, 6vw, 84px) 0 clamp(36px, 4.5vw, 56px);
+      background: var(--mt-surface);
+    }
+
+    .mt-cta-box {
+      position: relative;
+      border-radius: 30px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 68% 85% at 18% 8%, rgba(16, 185, 129, 0.24), transparent 58%),
+        radial-gradient(ellipse 46% 60% at 88% 92%, rgba(163, 230, 53, 0.14), transparent 55%),
+        linear-gradient(135deg, #062b1c 0%, #052116 55%, #03150d 100%);
+      border: 1px solid rgba(110, 231, 183, 0.2);
+      padding: clamp(34px, 4.8vw, 60px) clamp(26px, 4.8vw, 56px);
+      display: grid;
+      grid-template-columns: 1.15fr auto;
+      gap: var(--space-8);
+      align-items: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 32px 64px -20px rgba(3, 22, 14, 0.42);
+    }
+
+    .mt-cta-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('../images/maintenance-bg.jpg') center / cover no-repeat;
+      opacity: 0.11;
+      mix-blend-mode: luminosity;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .mt-cta-ring {
+      position: absolute;
+      inset-inline-end: -90px;
+      top: -110px;
+      width: 390px;
+      height: 390px;
+      border-radius: 50%;
+      border: 1px solid rgba(163, 230, 53, 0.18);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .mt-cta-ring::after {
+      content: '';
+      position: absolute;
+      inset: 42px;
+      border-radius: 50%;
+      border: 1px dashed rgba(110, 231, 183, 0.16);
+    }
+
+    .mt-cta-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 580px;
+      text-align: start;
+    }
+
+    .mt-cta-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-4);
+    }
+
+    .mt-cta-desc {
+      font-size: 0.98rem;
+      color: rgba(236, 253, 245, 0.84);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .mt-cta-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 12px;
+      list-style: none;
+      padding: 0;
+      margin: var(--space-5) 0 0;
+    }
+
+    .mt-cta-points li {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid rgba(110, 231, 183, 0.18);
+      font-size: 0.775rem;
+      font-weight: 500;
+      color: #ecfdf5;
+    }
+
+    .mt-cta-points li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #a3e635;
+      flex-shrink: 0;
+    }
+
+    .mt-cta-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      min-width: 244px;
+    }
+
+    .mt-cta-btn-lime,
+    .mt-cta-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 26px;
+      min-height: 52px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      transition: transform 0.24s ease, box-shadow 0.24s ease, background 0.24s ease, border-color 0.24s ease;
+    }
+
+    .mt-cta-btn-lime svg,
+    .mt-cta-btn-ghost svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+    .mt-cta-btn-lime {
+      background: var(--color-lime);
+      color: #052e16;
+      border-color: var(--color-lime);
+      box-shadow: 0 12px 28px -8px rgba(163, 230, 53, 0.45);
+    }
+
+    .mt-cta-btn-lime:hover {
+      background: #bef264;
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px -8px rgba(163, 230, 53, 0.58);
+    }
+
+    .mt-cta-btn-ghost {
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.26);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .mt-cta-btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.17);
+      border-color: rgba(255, 255, 255, 0.44);
+      transform: translateY(-2px);
+    }
+
+    .mt-mini-foot {
+      margin-top: clamp(28px, 4vw, 44px);
+      padding-top: var(--space-5);
+      border-top: 1px solid var(--mt-border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--mt-ink-muted);
+    }
+
+    .mt-mini-foot__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .mt-mini-foot__links a {
+      color: #059669;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    [data-theme="dark"] .mt-mini-foot__links a { color: #6ee7b7; }
+    .mt-mini-foot__links a:hover { text-decoration: underline; }
+
+    /* ── Responsive Breakpoints ── */
+    @media (max-width: 980px) {
+      .maint-hero { min-height: auto; }
+      .maint-grid,
+      .mt-cta-box { grid-template-columns: 1fr; }
+      .mt-hero-stage::before { display: none; }
+      .mt-hero-photo { width: 100%; aspect-ratio: auto; height: clamp(230px, 42vw, 340px); }
+      .mt-status-grid { grid-template-columns: 1fr; }
+      .mt-cta-actions { flex-direction: row; flex-wrap: wrap; min-width: 0; }
+    }
+
+    @media (max-width: 640px) {
+      .mt-top-status { display: none; }
       .cd-grid { grid-template-columns: repeat(2, 1fr); }
       .notify-form { flex-direction: column; }
+      .notify-form .btn { width: 100%; }
+      .mt-hero-actions { flex-direction: column; align-items: stretch; }
+      .mt-hero-actions .btn { width: 100%; }
+      .mt-stage-telemetry { grid-template-columns: 1fr; }
+      .mt-cta-actions { flex-direction: column; width: 100%; }
+      .mt-cta-actions a { width: 100%; }
     }
   </style>
 </head>
 <body>
 
-<main class="maint-shell">
+<main>
+<!-- ════════════════════════════════════════════════════
+     BAND 1: MAINTENANCE COMMAND CANOPY
+     ════════════════════════════════════════════════════ -->
+<section class="maint-hero" aria-label="Scheduled maintenance status">
   <div class="maint-top-bar">
     <a href="../index.html" class="nav-logo" aria-label="CleanSphere Home">
       <div class="nav-logo-mark"><svg width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="mt_sp" cx="30%" cy="22%" r="78%"><stop offset="0%" stop-color="#30BA87"/><stop offset="46%" stop-color="#19634B"/><stop offset="100%" stop-color="#0A2B20"/></radialGradient><linearGradient id="mt_rm" x1="5" y1="5" x2="43" y2="43" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#D4EC7A"/><stop offset="45%" stop-color="#8CCFB2"/><stop offset="100%" stop-color="#1E7B5A"/></linearGradient><linearGradient id="mt_wa" x1="10" y1="10" x2="34" y2="36" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#C6EFE0"/></linearGradient><linearGradient id="mt_wb" x1="14" y1="36" x2="40" y2="12" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#7FD0AE"/><stop offset="52%" stop-color="#28A076"/><stop offset="100%" stop-color="#C4D96B"/></linearGradient><linearGradient id="mt_pr" x1="20" y1="18" x2="28" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#DFF5A8"/></linearGradient></defs><circle cx="24" cy="24" r="22.5" fill="url(#mt_sp)"/><circle cx="24" cy="24" r="21.75" stroke="url(#mt_rm)" stroke-width="1.5" stroke-opacity="0.92"/><path d="M12.5 11.5C15.8 8.8 19.8 7.5 24 7.5C28.2 7.5 32.2 8.8 35.5 11.5" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1" stroke-linecap="round"/><path d="M35.2 14.3C30.8 9.2 23.2 8.2 17.2 11.7C10.9 15.3 8.3 22.9 11 29.6C12.2 32.6 14.4 34.9 17 36.3C14.7 32.7 14.3 27.7 16.5 23.4C19.1 18.3 24.8 15.7 30.5 16.8C32.4 17.2 34 15.8 35.2 14.3Z" fill="url(#mt_wa)"/><path d="M12.8 33.7C17.2 38.8 24.8 39.8 30.8 36.3C37.1 32.7 39.7 25.1 37 18.4C35.8 15.4 33.6 13.1 31 11.7C33.3 15.3 33.7 20.3 31.5 24.6C28.9 29.7 23.2 32.3 17.5 31.2C15.6 30.8 14 32.2 12.8 33.7Z" fill="url(#mt_wb)"/><path d="M24 18.2C24.7 21.8 26.2 23.3 29.8 24C26.2 24.7 24.7 26.2 24 29.8C23.3 26.2 21.8 24.7 18.2 24C21.8 23.3 23.3 21.8 24 18.2Z" fill="url(#mt_pr)"/></svg></div>
@@ -142,79 +809,157 @@
         <span class="nav-logo-tagline" style="color:rgba(255,255,255,0.72)">Commercial Facility Care</span>
       </div>
     </a>
-    <div style="display:flex;gap:8px">
-      <button type="button" class="nav-toggle-btn" data-theme-toggle aria-label="Toggle theme"><span data-theme-icon><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button>
-      <button type="button" class="nav-toggle-btn" data-dir-toggle aria-label="Toggle RTL/LTR">RTL</button>
+
+    <div class="mt-top-right">
+      <div class="mt-top-status"><span class="mt-top-status__dot" aria-hidden="true"></span>Field Teams Active</div>
+      <div class="mt-top-toggles">
+        <button type="button" class="nav-toggle-btn" data-theme-toggle aria-label="Toggle theme"><span data-theme-icon><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button>
+        <button type="button" class="nav-toggle-btn" data-dir-toggle aria-label="Toggle RTL/LTR">RTL</button>
+      </div>
     </div>
   </div>
 
-  <div class="geo-circle" style="width:680px;height:680px;top:-220px;right:-200px;border-color:rgba(140,207,178,0.1)"></div>
-  <div class="geo-circle" style="width:440px;height:440px;bottom:-160px;left:-140px;border-color:rgba(196,217,107,0.1)"></div>
-
   <div class="maint-grid">
-    <div>
-      <div class="hero-eyebrow" style="margin-bottom:var(--space-5)"><span class="hero-eyebrow-dot"></span>Scheduled Site Maintenance</div>
-      <h1 style="font-size:clamp(1.65rem,0.95rem + 2.6vw,3.4rem);color:#FFFFFF;margin-bottom:var(--space-4)">We're Refreshing CleanSphere Online.</h1>
-      <p style="color:rgba(255,255,255,0.8);font-size:var(--text-lg);margin-bottom:var(--space-2)">
+    <div class="mt-copy">
+      <div class="hero-eyebrow"><span class="dot"></span>Scheduled Site Maintenance</div>
+      <h1 class="mt-title">We&rsquo;re Refreshing CleanSphere <span class="accent">Online.</span></h1>
+      <p class="mt-subtitle">
         Our website is undergoing scheduled updates to keep service resources fast and organized. Regular on-site commercial cleaning and facility maintenance operations remain unaffected.
       </p>
 
       <div id="countdown" class="cd-grid" aria-label="Maintenance countdown timer"></div>
 
-      <p style="font-size:var(--text-sm);color:var(--color-mint);font-weight:600;margin-bottom:var(--space-3)">Request a notification when updates finish:</p>
-      <form class="notify-form" data-notify-form novalidate>
-        <input type="email" class="notify-input" placeholder="Enter your business email" aria-label="Email address for notification" />
-        <button type="submit" class="btn btn--primary">Notify Me</button>
-      </form>
+      <div class="mt-notify-card">
+        <span class="mt-notify-label">Request a notification when updates finish:</span>
+        <form class="notify-form" data-notify-form novalidate>
+          <input type="email" class="notify-input" placeholder="Enter your business email" aria-label="Email address for notification" />
+          <button type="submit" class="btn btn--primary">Notify Me</button>
+        </form>
+      </div>
 
-      <div style="display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap;justify-content:flex-start">
-        <a href="../index.html" class="btn btn--ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Back to Home</a>
+      <div class="mt-hero-actions">
         <a href="contact.html" class="btn btn--primary">Contact CleanSphere</a>
+        <a href="../index.html" class="btn btn--ghost">Back to Home</a>
         <a href="sitemap.html" class="btn btn--ghost">View Sitemap</a>
       </div>
     </div>
 
-    <!-- Custom Vector Maintenance Illustration -->
-    <div class="maint-vector-card">
-      <svg viewBox="0 0 420 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vector illustration of CleanSphere facility maintenance and system update">
-        <circle cx="210" cy="180" r="150" fill="#174C3C" stroke="#8CCFB2" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="6 6"/>
-        <circle cx="210" cy="180" r="112" fill="#26966F" fill-opacity="0.16" stroke="#8CCFB2" stroke-opacity="0.35" stroke-width="1.5"/>
-        <!-- Facility building silhouette -->
-        <rect x="116" y="138" width="140" height="122" rx="14" fill="#0E2F26" stroke="#8CCFB2" stroke-width="2"/>
-        <rect x="134" y="158" width="32" height="24" rx="4" fill="#26966F" fill-opacity="0.55" stroke="#8CCFB2" stroke-width="1.2"/>
-        <rect x="176" y="158" width="32" height="24" rx="4" fill="#26966F" fill-opacity="0.55" stroke="#8CCFB2" stroke-width="1.2"/>
-        <rect x="134" y="192" width="32" height="24" rx="4" fill="#8CCFB2" fill-opacity="0.25" stroke="#8CCFB2" stroke-width="1.2"/>
-        <rect x="176" y="192" width="32" height="24" rx="4" fill="#8CCFB2" fill-opacity="0.25" stroke="#8CCFB2" stroke-width="1.2"/>
-        <rect x="158" y="226" width="38" height="34" rx="4" fill="#26966F"/>
-        <!-- CleanSphere status card -->
-        <rect x="218" y="188" width="124" height="84" rx="12" fill="#F7F9F6" stroke="#8CCFB2" stroke-width="2"/>
-        <circle cx="242" cy="212" r="10" fill="#DCECE3"/>
-        <path d="M238 212L241 215L247 209" stroke="#174C3C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="260" y="206" width="66" height="6" rx="3" fill="#174C3C" fill-opacity="0.8"/>
-        <rect x="260" y="216" width="46" height="5" rx="2.5" fill="#26966F" fill-opacity="0.5"/>
-        <rect x="232" y="236" width="96" height="10" rx="5" fill="#DCECE3"/>
-        <rect x="232" y="236" width="68" height="10" rx="5" fill="#26966F"/>
-        <rect x="232" y="254" width="76" height="5" rx="2.5" fill="#8CCFB2"/>
-        <!-- Animated maintenance gears -->
-        <g class="svg-gear-cw">
-          <circle cx="300" cy="128" r="24" fill="#C4D96B" fill-opacity="0.18" stroke="#C4D96B" stroke-width="2.5"/>
-          <circle cx="300" cy="128" r="9" fill="#0E2F26" stroke="#C4D96B" stroke-width="2"/>
-          <path d="M300 96V104M300 152V160M268 128H276M324 128H332M277 105L283 111M317 145L323 151M323 105L317 111M283 145L277 151" stroke="#C4D96B" stroke-width="3" stroke-linecap="round"/>
-        </g>
-        <g class="svg-gear-ccw">
-          <circle cx="344" cy="168" r="15" fill="#8CCFB2" fill-opacity="0.18" stroke="#8CCFB2" stroke-width="2"/>
-          <circle cx="344" cy="168" r="5" fill="#0E2F26" stroke="#8CCFB2" stroke-width="1.8"/>
-          <path d="M344 148V153M344 183V188M324 168H329M359 168H364" stroke="#8CCFB2" stroke-width="2.4" stroke-linecap="round"/>
-        </g>
-        <!-- Clean shield accent -->
-        <circle cx="116" cy="112" r="24" fill="#26966F"/>
-        <path d="M116 100L125 104V111C125 117 121 122 116 124C111 122 107 117 107 111V104L116 100Z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M112.5 112L115 114.5L120 109.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- Ground baseline -->
-        <line x1="76" y1="278" x2="344" y2="278" stroke="#8CCFB2" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
-      </svg>
+    <div class="mt-hero-stage">
+      <div class="mt-hero-frame">
+        <div class="mt-hero-photo">
+          <img src="../images/maintenance-bg.jpg" alt="CleanSphere commercial facility care crew maintaining floors and glass surfaces" />
+          <span class="mt-hero-tag"><span class="mt-hero-tag__dot" aria-hidden="true"></span>Site Refresh in Progress</span>
+        </div>
+        <div class="mt-stage-telemetry">
+          <div class="mt-tele-item">
+            <span class="mt-tele-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <div>
+              <span class="mt-tele-kicker">On-Site Crews</span>
+              <span class="mt-tele-val">Operating as Scheduled</span>
+            </div>
+          </div>
+          <div class="mt-tele-item">
+            <span class="mt-tele-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            <div>
+              <span class="mt-tele-kicker">Direct Desk</span>
+              <span class="mt-tele-val"><span dir="ltr">+91 484 200 0100</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     BAND 2: OPERATIONAL CONTINUITY MATRIX
+     ════════════════════════════════════════════════════ -->
+<section class="mt-band--sage" aria-label="Operational continuity briefing">
+  <div class="mt-container">
+    <div class="mt-head">
+      <div>
+        <span class="mt-kicker">Continuity Briefing</span>
+        <h2 class="heading-md" style="margin:0">What Continues Without Interruption</h2>
+      </div>
+      <span class="mt-status-note">Zero Impact on On-Site Teams</span>
+    </div>
+
+    <div class="mt-status-grid">
+      <div class="mt-status-card">
+        <div class="mt-status-card__top">
+          <span class="mt-status-card__idx">01 // Field Operations</span>
+          <span class="mt-status-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </span>
+        </div>
+        <h3 class="mt-status-card__title">Scheduled Facility Shifts</h3>
+        <p class="mt-status-card__desc">All daily, weekly, and specialized office, commercial, hospitality, and industrial cleaning teams remain active on schedule.</p>
+      </div>
+
+      <div class="mt-status-card">
+        <div class="mt-status-card__top">
+          <span class="mt-status-card__idx">02 // Site Assessments</span>
+          <span class="mt-status-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/></svg>
+          </span>
+        </div>
+        <h3 class="mt-status-card__title">Walkthroughs &amp; Proposals</h3>
+        <p class="mt-status-card__desc">On-site facility inspections in Kochi and tailored service scope quotations continue without delay through our coordination desk.</p>
+      </div>
+
+      <div class="mt-status-card">
+        <div class="mt-status-card__top">
+          <span class="mt-status-card__idx">03 // Website Refresh</span>
+          <span class="mt-status-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </span>
+        </div>
+        <h3 class="mt-status-card__title">Resource Enhancements</h3>
+        <p class="mt-status-card__desc">We are streamlining service documentation, package matrices, and booking workflows so pages stay fast across devices.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     BAND 3: DIRECT SUPPORT CANOPY CTA & UTILITY STRIP
+     ════════════════════════════════════════════════════ -->
+<section class="mt-band--white" aria-label="Direct facility assistance">
+  <div class="mt-container">
+    <div class="mt-cta-box">
+      <div class="mt-cta-ring" aria-hidden="true"></div>
+      <div class="mt-cta-copy">
+        <div class="hero-eyebrow" style="background:rgba(255,255,255,0.08);border-color:rgba(163,230,53,0.32);color:#ecfdf5;margin-bottom:var(--space-4)">Customer Coordination</div>
+        <h2 class="mt-cta-title">Need Immediate Facility Support?</h2>
+        <p class="mt-cta-desc">Reach our Kochi coordination desk directly by telephone, email, or enquiry page while our online refresh completes.</p>
+        <ul class="mt-cta-points">
+          <li><span dir="ltr">+91 484 200 0100</span></li>
+          <li><span dir="ltr">contact@cleansphere.com</span></li>
+          <li>Kochi, Kerala</li>
+        </ul>
+      </div>
+      <div class="mt-cta-actions">
+        <a href="tel:+914842000100" class="mt-cta-btn-lime">Call Coordination Desk <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <a href="contact.html" class="mt-cta-btn-ghost">Open Contact Page</a>
+      </div>
+    </div>
+
+    <div class="mt-mini-foot">
+      <span>&copy; 2026 CleanSphere. All rights reserved.</span>
+      <div class="mt-mini-foot__links">
+        <a href="../index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="sitemap.html">Sitemap</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
 <div class="toast-container" aria-live="polite"></div>

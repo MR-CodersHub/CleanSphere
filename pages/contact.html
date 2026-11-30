@@ -15,85 +15,648 @@
   <link rel="stylesheet" href="../css/footer.css" />
   <link rel="stylesheet" href="../css/components.css" />
   <style>
-    .contact-info-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: var(--space-4);
+    /* ========================================================================
+       CONTACT PAGE — ARCHITECTURAL ENQUIRY PORTAL & WALKTHROUGH SCHEDULING
+       Calibrated below flagship Home 2; harmonious across Light, Dark & RTL
+       ======================================================================== */
+    :root {
+      --ct-surface: #ffffff;
+      --ct-surface-soft: #f3f8f5;
+      --ct-surface-card: #ffffff;
+      --ct-surface-muted: #f7fbf8;
+      --ct-border: rgba(6, 78, 59, 0.11);
+      --ct-border-soft: rgba(6, 78, 59, 0.07);
+      --ct-border-strong: rgba(5, 150, 105, 0.3);
+      --ct-ink-muted: #475e53;
+      --ct-shadow-card: 0 14px 34px -14px rgba(6, 78, 59, 0.09), 0 2px 8px rgba(6, 78, 59, 0.04);
+      --ct-shadow-hover: 0 22px 48px -16px rgba(6, 78, 59, 0.16), 0 6px 16px -4px rgba(5, 150, 105, 0.08);
     }
-    .contact-card {
-      background: var(--bg-primary);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      padding: var(--space-6);
+
+    [data-theme="dark"] {
+      --ct-surface: #07140f;
+      --ct-surface-soft: #0a1b14;
+      --ct-surface-card: #0e241b;
+      --ct-surface-muted: #112a20;
+      --ct-border: rgba(110, 231, 183, 0.14);
+      --ct-border-soft: rgba(110, 231, 183, 0.09);
+      --ct-border-strong: rgba(110, 231, 183, 0.34);
+      --ct-ink-muted: #a7c4b5;
+      --ct-shadow-card: 0 18px 40px -16px rgba(0, 0, 0, 0.45);
+      --ct-shadow-hover: 0 26px 54px -14px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(110, 231, 183, 0.16);
+    }
+
+    /* ── Section 1: Contact Architectural Split Hero ── */
+    .page-hero.ct-hero {
+      min-height: clamp(620px, 82vh, 780px);
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(ellipse 68% 60% at 80% 24%, rgba(16, 185, 129, 0.2), transparent 62%),
+        radial-gradient(ellipse 50% 48% at 14% 88%, rgba(163, 230, 53, 0.08), transparent 60%),
+        linear-gradient(164deg, #061811 0%, #09271c 52%, #0d3627 100%);
+      border-bottom: 1px solid rgba(110, 231, 183, 0.18);
+      padding-top: calc(var(--nav-height) + clamp(22px, 3.2vw, 52px));
+      padding-bottom: clamp(44px, 5.5vw, 76px);
+    }
+
+    .page-hero.ct-hero::before {
+      background: radial-gradient(circle at 22% 28%, rgba(16, 185, 129, 0.14), transparent 52%);
+    }
+
+    .page-hero.ct-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(140, 207, 178, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(140, 207, 178, 0.028) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 76% 74% at 72% 46%, rgba(0, 0, 0, 0.85), transparent 72%);
+      -webkit-mask-image: radial-gradient(ellipse 76% 74% at 72% 46%, rgba(0, 0, 0, 0.85), transparent 72%);
+    }
+
+    .page-hero.ct-hero .hero-bg img {
+      opacity: 0.13;
+      filter: saturate(0.75) contrast(1.06);
+    }
+
+    .page-hero.ct-hero .overlay {
+      background: linear-gradient(125deg, rgba(5, 22, 15, 0.9) 0%, rgba(7, 32, 22, 0.72) 55%, rgba(6, 26, 18, 0.84) 100%);
+    }
+
+    .ct-hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      gap: clamp(32px, 4.6vw, 68px);
+      align-items: center;
+    }
+
+    .ct-hero-copy { min-width: 0; }
+
+    .ct-hero .hero-eyebrow {
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid rgba(110, 231, 183, 0.28);
+      color: #a7f3d0;
+    }
+
+    .ct-hero .hero-title {
+      font-size: clamp(1.75rem, 1.1rem + 2.25vw, 3.25rem);
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      margin-bottom: var(--space-5);
+      color: #ffffff;
+    }
+
+    .ct-hero .hero-title .accent {
+      background: linear-gradient(96deg, #a7f3d0 0%, #6ee7b7 52%, #bef264 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .ct-hero .hero-subtitle {
+      color: rgba(236, 253, 245, 0.84);
+      max-width: 550px;
+      margin-bottom: clamp(24px, 3vw, var(--space-8));
+    }
+
+    .ct-hero .hero-ctas .btn--primary {
+      background: linear-gradient(135deg, #22a073 0%, #158059 100%);
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 14px 30px -6px rgba(16, 185, 129, 0.38);
+    }
+
+    .ct-hero .hero-ctas .btn--primary:hover {
+      background: linear-gradient(135deg, #28b482 0%, #199166 100%);
+      transform: translateY(-2px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 18px 36px -6px rgba(16, 185, 129, 0.48);
+    }
+
+    .ct-hero .hero-ctas .btn--ghost {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .ct-hero .hero-ctas .btn--ghost:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(110, 231, 183, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .ct-hero-routes {
+      margin-top: var(--space-8);
+      padding-top: var(--space-6);
+      border-top: 1px solid rgba(110, 231, 183, 0.16);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .ct-hero-route {
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.068), rgba(255, 255, 255, 0.025));
+      border: 1px solid rgba(110, 231, 183, 0.16);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       display: flex;
       flex-direction: column;
-      gap: var(--space-3);
+      gap: 3px;
       text-decoration: none;
-      color: inherit;
-      cursor: pointer;
-      transition: all var(--transition-normal);
+      transition: border-color 0.24s ease, background 0.24s ease, transform 0.24s ease;
     }
-    .contact-card p { color: var(--text-secondary); }
-    .contact-card:hover { border-color: var(--color-emerald); box-shadow: var(--shadow-md); transform: translateY(-3px); }
-    .contact-card__icon {
-      width: 44px;
-      height: 44px;
-      border-radius: var(--radius-md);
-      background: var(--color-sage);
+
+    .ct-hero-route:hover {
+      border-color: rgba(163, 230, 53, 0.4);
+      background: rgba(255, 255, 255, 0.095);
+      transform: translateY(-2px);
+    }
+
+    .ct-hero-route__idx {
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--color-lime);
+      text-transform: uppercase;
+    }
+
+    .ct-hero-route__title {
+      font-family: var(--font-display);
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .ct-hero-stage {
+      position: relative;
+      min-width: 0;
+    }
+
+    .ct-hero-stage::before {
+      content: '';
+      position: absolute;
+      inset-block: 14px -12px;
+      inset-inline: 14px -12px;
+      border-radius: 28px;
+      border: 1px solid rgba(110, 231, 183, 0.22);
+      pointer-events: none;
+    }
+
+    .ct-hero-frame {
+      position: relative;
+      padding: 10px;
+      border-radius: 26px;
+      background: linear-gradient(150deg, rgba(110, 231, 183, 0.22) 0%, rgba(255, 255, 255, 0.045) 55%, rgba(163, 230, 53, 0.16) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 32px 72px -12px rgba(2, 12, 8, 0.56);
+    }
+
+    .ct-hero-photo {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #071e15;
+      aspect-ratio: 4 / 3.85;
+    }
+
+    .ct-hero-photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(to top, rgba(4, 18, 13, 0.84) 0%, rgba(4, 18, 13, 0.14) 46%, rgba(4, 18, 13, 0.16) 100%);
+    }
+
+    .ct-hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      display: block;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ct-hero-frame:hover .ct-hero-photo img { transform: scale(1.03); }
+
+    .ct-hero-tag {
+      position: absolute;
+      top: 16px;
+      inset-inline-start: 16px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(5, 24, 16, 0.8);
+      border: 1px solid rgba(110, 231, 183, 0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ecfdf5;
+      font-family: var(--font-display);
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .ct-hero-tag__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-lime);
+      box-shadow: 0 0 8px rgba(163, 230, 53, 0.8);
+    }
+
+    .ct-hero-plaque {
+      position: absolute;
+      inset-inline: 16px;
+      bottom: 16px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 15px;
+      background: rgba(6, 24, 17, 0.84);
+      border: 1px solid rgba(110, 231, 183, 0.24);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 12px 28px rgba(0, 0, 0, 0.34);
+    }
+
+    .ct-hero-plaque__icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(110, 231, 183, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--color-emerald);
+      color: var(--color-lime);
+      flex-shrink: 0;
     }
-    [data-theme="dark"] .contact-card__icon { background: rgba(140, 207, 178, 0.14); color: var(--color-mint); }
-    .checkbox-grid {
+
+    .ct-hero-plaque__icon svg { width: 18px; height: 18px; }
+
+    .ct-hero-plaque__title {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .ct-hero-plaque__sub {
+      display: block;
+      font-size: 0.77rem;
+      color: rgba(236, 253, 245, 0.78);
+      margin-top: 2px;
+    }
+
+    /* ── Alternating Section Surfaces ── */
+    .ct-band {
+      padding: clamp(56px, 6vw, 88px) 0;
+      scroll-margin-top: 86px;
+    }
+
+    .ct-band--white {
+      background: var(--ct-surface);
+    }
+
+    .ct-band--sage {
+      background:
+        radial-gradient(ellipse 68% 52% at 88% 12%, rgba(16, 185, 129, 0.065), transparent 65%),
+        radial-gradient(ellipse 52% 45% at 10% 88%, rgba(163, 230, 53, 0.045), transparent 60%),
+        var(--ct-surface-soft);
+      border-top: 1px solid var(--ct-border-soft);
+      border-bottom: 1px solid var(--ct-border-soft);
+    }
+
+    .ct-band-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding-bottom: var(--space-5);
+      margin-bottom: var(--space-7);
+      border-bottom: 1px solid var(--ct-border);
+      flex-wrap: wrap;
+    }
+
+    .ct-band-head__meta {
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #059669;
+    }
+
+    [data-theme="dark"] .ct-band-head__meta { color: #6ee7b7; }
+
+    /* ── Section 2: Direct Contact Dossier Grid ── */
+    .contact-info-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--space-3);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
     }
-    .checkbox-pill {
+
+    .contact-card.ct-info-card {
+      position: relative;
+      background: var(--ct-surface-card);
+      border: 1px solid var(--ct-border);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--ct-shadow-card);
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .contact-card.ct-info-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      inset-inline: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #059669, #a3e635);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.28s ease;
+    }
+
+    .contact-card.ct-info-card:hover {
+      border-color: var(--ct-border-strong);
+      box-shadow: var(--ct-shadow-hover);
+      transform: translateY(-4px);
+    }
+
+    .contact-card.ct-info-card:hover::before { transform: scaleX(1); }
+
+    .ct-info-card__top {
       display: flex;
       align-items: center;
-      gap: var(--space-2);
-      padding: 10px 14px;
-      border: 1.5px solid var(--border-light);
-      border-radius: var(--radius-md);
-      background: var(--bg-secondary);
-      font-size: var(--text-sm);
-      cursor: pointer;
+      justify-content: space-between;
+      margin-bottom: var(--space-4);
     }
-    .checkbox-pill input { accent-color: var(--color-emerald); }
-    .location-faq-grid {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: clamp(32px, 5vw, 64px);
-      align-items: start;
+
+    .contact-card__icon.ct-info-card__icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.11);
+      border: 1px solid rgba(5, 150, 105, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #059669;
+      transition: background 0.24s ease, color 0.24s ease, border-color 0.24s ease;
     }
-    .map-embed {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-md);
-      background: var(--bg-primary);
+
+    [data-theme="dark"] .contact-card__icon.ct-info-card__icon {
+      background: rgba(110, 231, 183, 0.14);
+      border-color: rgba(110, 231, 183, 0.26);
+      color: #6ee7b7;
     }
-    .map-embed iframe {
-      display: block;
-      width: 100%;
-      height: 100%;
-      border: 0;
+
+    .contact-card.ct-info-card:hover .ct-info-card__icon {
+      background: #064e3b;
+      border-color: #064e3b;
+      color: var(--color-lime);
     }
-    .map-embed-link {
+
+    [data-theme="dark"] .contact-card.ct-info-card:hover .ct-info-card__icon {
+      background: var(--color-lime);
+      border-color: var(--color-lime);
+      color: #052e16;
+    }
+
+    .ct-info-card__num {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--ct-ink-muted);
+      opacity: 0.75;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ct-info-card__title {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .ct-info-card__desc {
+      font-size: 0.81rem;
+      line-height: 1.55;
+      color: var(--ct-ink-muted);
+      margin: 0 0 14px;
+      flex: 1;
+    }
+
+    .ct-info-card__action {
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #059669;
       display: inline-flex;
       align-items: center;
-      gap: var(--space-2);
-      margin-top: var(--space-3);
-      font-size: var(--text-sm);
-      font-weight: 600;
-      color: var(--color-emerald);
+      gap: 5px;
+      padding-top: 10px;
+      border-top: 1px solid var(--ct-border-soft);
     }
-    .map-embed-link:hover { text-decoration: underline; }
+
+    [data-theme="dark"] .ct-info-card__action { color: #6ee7b7; }
+
+    /* ── Section 3: Interactive Enquiry Switcher ── */
+    .ct-selector-head {
+      text-align: center;
+      max-width: 620px;
+      margin-inline: auto;
+      margin-bottom: var(--space-8);
+    }
+
+    .ct-selector-head .heading-md {
+      margin-bottom: var(--space-2);
+    }
+
+    .ct-selector-head p {
+      color: var(--ct-ink-muted);
+      margin: 0;
+    }
+
+    .enquiry-selector.ct-selector {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-6);
+    }
+
+    .enquiry-option-card.ct-option-card {
+      position: relative;
+      background: var(--ct-surface-card);
+      border: 1.5px solid var(--ct-border);
+      border-radius: 22px;
+      padding: clamp(22px, 3vw, 30px);
+      text-align: start;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--ct-shadow-card);
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .enquiry-option-card.ct-option-card:hover {
+      border-color: var(--ct-border-strong);
+      box-shadow: var(--ct-shadow-hover);
+      transform: translateY(-3px);
+    }
+
+    .enquiry-option-card.ct-option-card.active {
+      background: linear-gradient(148deg, #062b1c 0%, #052116 58%, #03150e 100%);
+      border-color: rgba(110, 231, 183, 0.34);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 24px 48px -16px rgba(4, 28, 19, 0.35);
+      color: #ffffff;
+    }
+
+    .ct-option-card__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .ct-option-card__icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(5, 150, 105, 0.22);
+      color: #059669;
+      margin: 0;
+    }
+
+    [data-theme="dark"] .ct-option-card__icon {
+      color: #6ee7b7;
+      border-color: rgba(110, 231, 183, 0.26);
+    }
+
+    .ct-option-card.active .ct-option-card__icon {
+      background: rgba(163, 230, 53, 0.16);
+      border-color: rgba(163, 230, 53, 0.36);
+      color: var(--color-lime);
+    }
+
+    .ct-option-card__badge {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--ct-surface-muted);
+      border: 1px solid var(--ct-border);
+      color: var(--ct-ink-muted);
+    }
+
+    .ct-option-card.active .ct-option-card__badge {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(110, 231, 183, 0.28);
+      color: #bef264;
+    }
+
+    .ct-option-card__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .ct-option-card.active .ct-option-card__title { color: #ffffff; }
+
+    .ct-option-card__desc {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--ct-ink-muted);
+      margin: 0;
+    }
+
+    .ct-option-card.active .ct-option-card__desc { color: rgba(236, 253, 245, 0.82); }
+
+    .ct-option-card__foot {
+      width: 100%;
+      padding-top: 12px;
+      border-top: 1px solid var(--ct-border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #059669;
+    }
+
+    [data-theme="dark"] .ct-option-card__foot { color: #6ee7b7; }
+    .ct-option-card.active .ct-option-card__foot {
+      border-top-color: rgba(110, 231, 183, 0.18);
+      color: var(--color-lime);
+    }
+
+    .ct-option-card__state::after { content: attr(data-idle-label); }
+    .ct-option-card.active .ct-option-card__state::after { content: attr(data-active-label); }
+
+    /* ── Sections 4 & 5: Architectural Form Dossiers ── */
+    .enquiry-panel-wrapper.ct-panel {
+      position: relative;
+      background: var(--ct-surface-card);
+      border: 1px solid var(--ct-border);
+      border-radius: 26px;
+      padding: clamp(24px, 4vw, 44px);
+      box-shadow: var(--ct-shadow-card);
+      overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .enquiry-panel-wrapper.ct-panel.is-active {
+      border-color: var(--ct-border-strong);
+      box-shadow: var(--ct-shadow-hover);
+    }
+
+    .enquiry-panel-wrapper.ct-panel.is-active::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      inset-inline: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #059669 0%, #10b981 55%, #a3e635 100%);
+    }
+
+    .enquiry-panel-wrapper.ct-panel.is-collapsed {
+      padding-block: clamp(20px, 2.8vw, 28px);
+      background: var(--ct-surface-card);
+    }
+
     .enquiry-panel-header {
       display: flex;
       align-items: center;
@@ -101,13 +664,345 @@
       gap: var(--space-4);
       flex-wrap: wrap;
     }
+
+    .ct-panel__header-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ct-panel__badge-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ct-panel__pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(5, 150, 105, 0.24);
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #047857;
+    }
+
+    [data-theme="dark"] .ct-panel__pill {
+      background: rgba(110, 231, 183, 0.14);
+      border-color: rgba(110, 231, 183, 0.28);
+      color: #6ee7b7;
+    }
+
+    .ct-panel__tag {
+      font-size: 0.78rem;
+      color: var(--ct-ink-muted);
+    }
+
     .enquiry-panel-wrapper.is-active .enquiry-expand-btn { display: none; }
-    .enquiry-panel-wrapper:not(.is-collapsed) .enquiry-panel-body { margin-top: var(--space-6); }
-    @media (max-width: 1120px) { .contact-info-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 900px) { .location-faq-grid { grid-template-columns: 1fr; } }
-    @media (max-width: 640px) {
-      .contact-info-grid { grid-template-columns: 1fr; }
+    .enquiry-panel-wrapper:not(.is-collapsed) .enquiry-panel-body {
+      margin-top: var(--space-6);
+      padding-top: var(--space-6);
+      border-top: 1px solid var(--ct-border-soft);
+    }
+
+    .demo-notice.ct-notice {
+      background: var(--ct-surface-muted);
+      border: 1px solid var(--ct-border);
+      border-radius: 15px;
+      padding: 14px 18px;
+      color: var(--ct-ink-muted);
+      margin-bottom: var(--space-6);
+    }
+
+    .demo-notice.ct-notice svg { color: #059669; }
+    [data-theme="dark"] .demo-notice.ct-notice svg { color: #6ee7b7; }
+    .demo-notice.ct-notice strong { color: var(--text-primary); }
+
+    .ct-panel .form-label {
+      font-family: var(--font-display);
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 7px;
+    }
+
+    .ct-panel .form-control {
+      border-radius: 12px;
+      border: 1px solid var(--ct-border);
+      background: var(--ct-surface-muted);
+      color: var(--text-primary);
+      padding: 12px 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    [data-theme="dark"] .ct-panel .form-control {
+      background: #0a1f16;
+      border-color: rgba(110, 231, 183, 0.18);
+      color-scheme: dark;
+    }
+
+    .ct-panel .form-control:focus {
+      outline: none;
+      background: var(--ct-surface-card);
+      border-color: #059669;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+    }
+
+    [data-theme="dark"] .ct-panel .form-control:focus {
+      background: #0f291e;
+      border-color: #6ee7b7;
+      box-shadow: 0 0 0 3px rgba(110, 231, 183, 0.14);
+    }
+
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .checkbox-pill {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 14px;
+      border: 1px solid var(--ct-border);
+      border-radius: 12px;
+      background: var(--ct-surface-muted);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .checkbox-pill:hover { border-color: var(--ct-border-strong); }
+    .checkbox-pill:has(input:checked) {
+      border-color: #059669;
+      background: rgba(16, 185, 129, 0.1);
+    }
+    .checkbox-pill input { accent-color: var(--color-emerald); }
+
+    /* ── Section 6: Location Map Card & FAQ Accordion ── */
+    .location-faq-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: clamp(28px, 4.5vw, 56px);
+      align-items: start;
+    }
+
+    .ct-map-card {
+      background: var(--ct-surface-card);
+      border: 1px solid var(--ct-border);
+      border-radius: 24px;
+      padding: clamp(22px, 3vw, 30px);
+      box-shadow: var(--ct-shadow-card);
+    }
+
+    .ct-map-card p {
+      color: var(--ct-ink-muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+      margin-bottom: var(--space-5);
+    }
+
+    .map-embed {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border: 1px solid var(--ct-border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--ct-surface-muted);
+    }
+
+    .map-embed iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .ct-map-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: var(--space-4);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--ct-border-soft);
+    }
+
+    .ct-map-region {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ct-ink-muted);
+    }
+
+    .ct-map-region__dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+    }
+
+    .map-embed-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: var(--ct-surface-muted);
+      border: 1px solid var(--ct-border-strong);
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #047857;
+      text-decoration: none;
+      transition: all 0.22s ease;
+    }
+
+    [data-theme="dark"] .map-embed-link { color: #6ee7b7; }
+
+    .map-embed-link:hover {
+      background: #059669;
+      border-color: #059669;
+      color: #ffffff;
+    }
+
+    .ct-faq-wrap { min-width: 0; }
+
+    .ct-faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .accordion-item.ct-faq-item {
+      background: var(--ct-surface-card);
+      border: 1px solid var(--ct-border);
+      border-radius: 17px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px -12px rgba(6, 78, 59, 0.08);
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .accordion-item.ct-faq-item:hover {
+      border-color: var(--ct-border-strong);
+    }
+
+    .accordion-trigger.ct-faq-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 17px 20px;
+      text-align: start;
+      font-family: var(--font-display);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .ct-faq-trigger__num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.11);
+      color: #059669;
+      font-size: 0.72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .ct-faq-trigger__num { color: #6ee7b7; }
+
+    .ct-faq-trigger__q { flex: 1; line-height: 1.35; }
+
+    .ct-faq-trigger__icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--ct-surface-muted);
+      border: 1px solid var(--ct-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #059669;
+      flex-shrink: 0;
+      transition: transform 0.25s ease, background 0.22s ease;
+    }
+
+    [data-theme="dark"] .ct-faq-trigger__icon { color: #6ee7b7; }
+
+    .ct-faq-trigger[aria-expanded="true"] .ct-faq-trigger__icon {
+      transform: rotate(45deg);
+      background: #064e3b;
+      border-color: #064e3b;
+      color: var(--color-lime);
+    }
+
+    .accordion-body.ct-faq-body {
+      padding: 0 20px 18px 61px;
+      font-size: 0.89rem;
+      line-height: 1.66;
+      color: var(--ct-ink-muted);
+    }
+
+    [dir="rtl"] .accordion-body.ct-faq-body {
+      padding: 0 61px 18px 20px;
+    }
+
+    /* ── Responsive Breakpoints ── */
+    @media (max-width: 1180px) {
+      .contact-info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contact-info-grid .contact-card.ct-info-card:last-child { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 980px) {
+      .page-hero.ct-hero { min-height: auto; }
+      .ct-hero-grid,
+      .location-faq-grid { grid-template-columns: 1fr; }
+      .ct-hero-stage::before { display: none; }
+      .ct-hero-photo { width: 100%; aspect-ratio: auto; height: clamp(230px, 44vw, 350px); }
+    }
+
+    @media (max-width: 720px) {
+      .enquiry-selector.ct-selector { grid-template-columns: 1fr; }
       .checkbox-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .ct-hero-routes {
+        grid-template-columns: 1fr;
+        gap: 7px;
+        margin-top: var(--space-5);
+        padding-top: var(--space-4);
+      }
+      .ct-hero-route {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 9px 14px;
+      }
+      .contact-info-grid { grid-template-columns: 1fr; }
+      .contact-info-grid .contact-card.ct-info-card:last-child { grid-column: auto; }
+      .ct-hero-photo { height: 220px; }
+      .checkbox-grid { grid-template-columns: 1fr; }
+      .accordion-body.ct-faq-body { padding: 0 18px 16px 18px; }
+      [dir="rtl"] .accordion-body.ct-faq-body { padding: 0 18px 16px 18px; }
     }
   </style>
 </head>
@@ -274,27 +1169,52 @@
 <!-- ══════════════════════════════════════
      SECTION 1: CONTACT HERO
 ══════════════════════════════════════ -->
-<section class="page-hero page-hero--split" aria-label="Contact Hero">
+<section class="page-hero ct-hero" aria-label="Contact Hero">
   <div class="hero-bg">
     <img src="../images/contact-bg.jpg" alt="CleanSphere housekeeping and facility care team working indoors" loading="eager" />
   </div>
   <div class="overlay"></div>
-  <div class="hero-side-image">
-    <img src="../images/contact-hero.jpg" alt="CleanSphere commercial team operating a walk-behind scrubber and vacuum in a glass atrium" loading="eager" style="object-position: center 45%" />
-  </div>
   <div class="geo-circle" style="width:520px;height:520px;top:-160px;left:-120px;border-color:rgba(140,207,178,0.09)"></div>
   <div class="container" style="position:relative;z-index:2">
-    <div>
-      <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span>Quotations &amp; Facility Walkthroughs</div>
-      <h1 class="hero-title" style="font-size:clamp(1.625rem,0.98rem + 2.5vw,3.35rem)">
-        Let's Make Your Facility Cleaner and Better Maintained.
-      </h1>
-      <p class="hero-subtitle">
-        Tell us about your building, cleaning preferences, and operational schedule. Choose below whether you'd like to request a cleaning quote or arrange an on-site facility assessment.
-      </p>
-      <div class="hero-ctas">
-        <a href="#quote" class="btn btn--primary btn--lg">Request a Cleaning Quote</a>
-        <a href="#visit" class="btn btn--ghost btn--lg">Schedule a Site Visit</a>
+    <div class="ct-hero-grid">
+      <div class="ct-hero-copy">
+        <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span>Quotations & Facility Walkthroughs</div>
+        <h1 class="hero-title">Let's Make Your Facility <span class="accent">Cleaner and Better Maintained.</span></h1>
+        <p class="hero-subtitle">Tell us about your building, cleaning preferences, and operational schedule. Choose below whether you'd like to request a cleaning quote or arrange an on-site facility assessment.</p>
+        <div class="hero-ctas">
+          <a href="#quote" class="btn btn--primary btn--lg">Request a Cleaning Quote</a>
+          <a href="#visit" class="btn btn--ghost btn--lg">Schedule a Site Visit</a>
+        </div>
+        <div class="ct-hero-routes" aria-label="Quick Contact Navigation">
+          <a href="#quote" class="ct-hero-route">
+            <span class="ct-hero-route__idx">Form 01</span>
+            <span class="ct-hero-route__title">Quotation Enquiry</span>
+          </a>
+          <a href="#visit" class="ct-hero-route">
+            <span class="ct-hero-route__idx">Form 02</span>
+            <span class="ct-hero-route__title">Site Visit Request</span>
+          </a>
+          <a href="#faq" class="ct-hero-route">
+            <span class="ct-hero-route__idx">Support</span>
+            <span class="ct-hero-route__title">Location &amp; FAQ</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="ct-hero-stage">
+        <div class="ct-hero-frame">
+          <div class="ct-hero-photo">
+            <img src="../images/contact-hero.jpg" alt="CleanSphere commercial team operating a walk-behind scrubber and vacuum in a glass atrium" style="object-position:center 45%" loading="eager" />
+            <span class="ct-hero-tag"><span class="ct-hero-tag__dot"></span>Site Visits &amp; Proposals</span>
+            <div class="ct-hero-plaque">
+              <div class="ct-hero-plaque__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+              <div>
+                <span class="ct-hero-plaque__title">Kochi &amp; Surrounding Areas</span>
+                <span class="ct-hero-plaque__sub">Mon-Fri: 8:30 AM - 6:00 PM &middot; Sat: 9:00 AM - 2:00 PM</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -303,42 +1223,61 @@
 <!-- ══════════════════════════════════════
      SECTION 2: CONTACT INFORMATION
 ══════════════════════════════════════ -->
-<section class="section--sm bg-secondary" aria-label="Contact Information">
+<section class="ct-band ct-band--white" aria-label="Contact Information">
   <div class="container">
-    <div style="margin-bottom:var(--space-6)">
-      <span class="section-label reveal">Direct Contact</span>
-      <h2 class="heading-md reveal reveal--delay-1">Contact Information</h2>
+    <div class="ct-band-head">
+      <div>
+        <div class="section-eyebrow" style="margin-bottom:var(--space-2)">Direct Contact</div>
+        <h2 class="heading-md" style="margin:0">Contact Information</h2>
+      </div>
+      <span class="ct-band-head__meta">5 Direct Channels</span>
     </div>
 
     <div class="contact-info-grid">
-      <a href="https://www.google.com/maps/search/?api=1&query=Kochi%2C%20Kerala%2C%20India" target="_blank" rel="noopener noreferrer" class="contact-card reveal">
-        <div class="contact-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-        <h3 style="font-size:var(--text-sm)">Office Address</h3>
-        <p style="font-size:var(--text-xs);margin:0">Kochi<br>Kerala, India</p>
+      <a href="https://www.google.com/maps/search/?api=1&query=Kochi%2C%20Kerala%2C%20India" target="_blank" rel="noopener noreferrer" class="contact-card ct-info-card">
+        <div class="ct-info-card__top">
+          <div class="contact-card__icon ct-info-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <span class="ct-info-card__num">01</span>
+        </div>
+        <h3 class="ct-info-card__title">Office Address</h3>
+        <p class="ct-info-card__desc">Kochi<br>Kerala, India</p>
+        <span class="ct-info-card__action">Open Maps <span aria-hidden="true">&rarr;</span></span>
       </a>
-
-      <a href="tel:+914842000100" class="contact-card reveal reveal--delay-1">
-        <div class="contact-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42C1.5 2.84 1.99 2.3 2.61 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L6.91 9.91a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
-        <h3 style="font-size:var(--text-sm)">Phone Number</h3>
-        <p style="font-size:var(--text-xs);margin:0">+91 484 200 0100<br>Enquiries &amp; Scheduling</p>
+      <a href="tel:+914842000100" class="contact-card ct-info-card">
+        <div class="ct-info-card__top">
+          <div class="contact-card__icon ct-info-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42C1.5 2.84 1.99 2.3 2.61 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L6.91 9.91a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <span class="ct-info-card__num">02</span>
+        </div>
+        <h3 class="ct-info-card__title">Phone Number</h3>
+        <p class="ct-info-card__desc">+91 484 200 0100<br>Enquiries &amp; Scheduling</p>
+        <span class="ct-info-card__action">Call Office <span aria-hidden="true">&rarr;</span></span>
       </a>
-
-      <a href="mailto:contact@cleansphere.com" class="contact-card reveal reveal--delay-2">
-        <div class="contact-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
-        <h3 style="font-size:var(--text-sm)">Email Address</h3>
-        <p style="font-size:var(--text-xs);margin:0">contact@cleansphere.com<br>Quotations &amp; Facility Care</p>
+      <a href="mailto:contact@cleansphere.com" class="contact-card ct-info-card">
+        <div class="ct-info-card__top">
+          <div class="contact-card__icon ct-info-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <span class="ct-info-card__num">03</span>
+        </div>
+        <h3 class="ct-info-card__title">Email Address</h3>
+        <p class="ct-info-card__desc">contact@cleansphere.com<br>Quotations &amp; Facility Care</p>
+        <span class="ct-info-card__action">Send Email <span aria-hidden="true">&rarr;</span></span>
       </a>
-
-      <a href="#visit" class="contact-card reveal reveal--delay-3">
-        <div class="contact-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-        <h3 style="font-size:var(--text-sm)">Business Hours</h3>
-        <p style="font-size:var(--text-xs);margin:0">Mon–Fri: 8:30 AM – 6:00 PM<br>Sat: 9:00 AM – 2:00 PM</p>
+      <a href="#visit" class="contact-card ct-info-card">
+        <div class="ct-info-card__top">
+          <div class="contact-card__icon ct-info-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <span class="ct-info-card__num">04</span>
+        </div>
+        <h3 class="ct-info-card__title">Business Hours</h3>
+        <p class="ct-info-card__desc">Mon–Fri: 8:30 AM – 6:00 PM<br>Sat: 9:00 AM – 2:00 PM</p>
+        <span class="ct-info-card__action">Book Visit <span aria-hidden="true">&rarr;</span></span>
       </a>
-
-      <a href="https://wa.me/919846000100?text=Hello%20CleanSphere%2C%20I%20would%20like%20to%20enquire%20about%20cleaning%20services." target="_blank" rel="noopener noreferrer" class="contact-card reveal reveal--delay-4">
-        <div class="contact-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
-        <h3 style="font-size:var(--text-sm)">WhatsApp</h3>
-        <p style="font-size:var(--text-xs);margin:0">+91 98460 00100<br>Quick Enquiries &amp; Support</p>
+      <a href="https://wa.me/919846000100?text=Hello%20CleanSphere%2C%20I%20would%20like%20to%20enquire%20about%20cleaning%20services." target="_blank" rel="noopener noreferrer" class="contact-card ct-info-card">
+        <div class="ct-info-card__top">
+          <div class="contact-card__icon ct-info-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+          <span class="ct-info-card__num">05</span>
+        </div>
+        <h3 class="ct-info-card__title">WhatsApp</h3>
+        <p class="ct-info-card__desc">+91 98460 00100<br>Quick Enquiries &amp; Support</p>
+        <span class="ct-info-card__action">Open WhatsApp <span aria-hidden="true">&rarr;</span></span>
       </a>
     </div>
   </div>
@@ -347,28 +1286,41 @@
 <!-- ══════════════════════════════════════
      SECTION 3: ENQUIRY TYPE SELECTION
 ══════════════════════════════════════ -->
-<section class="section--sm" aria-label="Enquiry Type Selection">
+<section class="ct-band ct-band--sage" aria-label="Enquiry Type Selection">
   <div class="container">
-    <div style="text-align:center;max-width:600px;margin-inline:auto;margin-bottom:var(--space-8)">
-      <span class="section-label section-label--center reveal">Select Enquiry Type</span>
-      <h2 class="heading-md reveal reveal--delay-1">How Would You Like to Proceed?</h2>
-      <p class="reveal reveal--delay-2">Select an option below to focus on the matching enquiry form.</p>
+    <div class="ct-selector-head">
+      <div class="section-eyebrow" style="margin-bottom:var(--space-2)">Select Enquiry Type</div>
+      <h2 class="heading-md">How Would You Like to Proceed?</h2>
+      <p>Select an option below to focus on the matching enquiry form.</p>
     </div>
 
-    <div class="enquiry-selector reveal" role="group" aria-label="Choose enquiry form">
-      <button type="button" class="enquiry-option-card active" data-enquiry="quote" aria-pressed="true">
-        <div class="service-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-        <div>
-          <h3 style="font-size:var(--text-xl);margin-bottom:var(--space-2)">Request a Cleaning Quote</h3>
-          <p style="font-size:var(--text-sm);margin:0">Share your facility size, service category, and preferred cleaning frequency for a proposal enquiry.</p>
+    <div class="enquiry-selector ct-selector" role="group" aria-label="Choose enquiry form">
+      <button type="button" class="enquiry-option-card ct-option-card active" data-enquiry="quote" aria-pressed="true">
+        <div class="ct-option-card__head">
+          <div class="service-card__icon ct-option-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <span class="ct-option-card__badge">Option 01</span>
+        </div>
+        <div class="ct-option-card__body">
+          <h3 class="ct-option-card__title">Request a Cleaning Quote</h3>
+          <p class="ct-option-card__desc">Share your facility size, service category, and preferred cleaning frequency for a proposal enquiry.</p>
+        </div>
+        <div class="ct-option-card__foot">
+          <span class="ct-option-card__state" data-active-label="Selected Form" data-idle-label="Focus This Form"></span>
+          <span class="ct-option-card__arrow" aria-hidden="true">&rarr;</span>
         </div>
       </button>
-
-      <button type="button" class="enquiry-option-card" data-enquiry="visit" aria-pressed="false">
-        <div class="service-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
-        <div>
-          <h3 style="font-size:var(--text-xl);margin-bottom:var(--space-2)">Schedule a Site Visit</h3>
-          <p style="font-size:var(--text-sm);margin:0">Request an on-site walkthrough so our team can assess surfaces, access, and operational conditions.</p>
+      <button type="button" class="enquiry-option-card ct-option-card" data-enquiry="visit" aria-pressed="false">
+        <div class="ct-option-card__head">
+          <div class="service-card__icon ct-option-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+          <span class="ct-option-card__badge">Option 02</span>
+        </div>
+        <div class="ct-option-card__body">
+          <h3 class="ct-option-card__title">Schedule a Site Visit</h3>
+          <p class="ct-option-card__desc">Request an on-site walkthrough so our team can assess surfaces, access, and operational conditions.</p>
+        </div>
+        <div class="ct-option-card__foot">
+          <span class="ct-option-card__state" data-active-label="Selected Form" data-idle-label="Focus This Form"></span>
+          <span class="ct-option-card__arrow" aria-hidden="true">&rarr;</span>
         </div>
       </button>
     </div>
@@ -378,20 +1330,23 @@
 <!-- ══════════════════════════════════════
      SECTION 4: QUOTATION ENQUIRY FORM
 ══════════════════════════════════════ -->
-<section class="section--sm bg-secondary" id="quote" data-enquiry-panel="quote" aria-label="Quotation Enquiry Form">
+<section class="ct-band ct-band--white" id="quote" data-enquiry-panel="quote" aria-label="Quotation Enquiry Form">
   <div class="container container--narrow">
-    <div class="enquiry-panel-wrapper is-active">
+    <div class="enquiry-panel-wrapper ct-panel is-active">
       <div class="enquiry-panel-header">
-        <div>
-          <span class="badge badge--green" style="margin-bottom:var(--space-2)">Form 01</span>
-          <h2 class="heading-md">Quotation Enquiry Form</h2>
+        <div class="ct-panel__header-copy">
+          <div class="ct-panel__badge-row">
+            <span class="ct-panel__pill">Form 01</span>
+            <span class="ct-panel__tag">Custom Scope Proposal</span>
+          </div>
+          <h2 class="heading-md" style="margin:0">Quotation Enquiry Form</h2>
         </div>
         <button type="button" class="btn btn--secondary btn--sm enquiry-expand-btn" data-expand-enquiry="quote">Open Quotation Form</button>
       </div>
 
       <div class="enquiry-panel-body">
-        <div class="demo-notice" style="margin-bottom:var(--space-6)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div class="demo-notice ct-notice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
           <div><strong>Tailored Quotations:</strong> Share your facility details and preferred cleaning frequency below. Our commercial team will review your requirements and contact you soon.</div>
         </div>
 
@@ -513,20 +1468,23 @@
 <!-- ══════════════════════════════════════
      SECTION 5: SITE VISIT REQUEST FORM
 ══════════════════════════════════════ -->
-<section class="section--sm" id="visit" data-enquiry-panel="visit" aria-label="Site Visit Request Form">
+<section class="ct-band ct-band--sage" id="visit" data-enquiry-panel="visit" aria-label="Site Visit Request Form">
   <div class="container container--narrow">
-    <div class="enquiry-panel-wrapper is-collapsed">
+    <div class="enquiry-panel-wrapper ct-panel is-collapsed">
       <div class="enquiry-panel-header">
-        <div>
-          <span class="badge badge--sage" style="margin-bottom:var(--space-2)">Form 02</span>
-          <h2 class="heading-md">Site Visit Request Form</h2>
+        <div class="ct-panel__header-copy">
+          <div class="ct-panel__badge-row">
+            <span class="ct-panel__pill">Form 02</span>
+            <span class="ct-panel__tag">On-Site Assessment Scheduling</span>
+          </div>
+          <h2 class="heading-md" style="margin:0">Site Visit Request Form</h2>
         </div>
         <button type="button" class="btn btn--secondary btn--sm enquiry-expand-btn" data-expand-enquiry="visit">Open Site Visit Form</button>
       </div>
 
       <div class="enquiry-panel-body">
-        <div class="demo-notice" style="margin-bottom:var(--space-6)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div class="demo-notice ct-notice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
           <div><strong>On-Site Assessments:</strong> Let us know your facility address and preferred time window below. Our representative will contact you soon to confirm your walkthrough.</div>
         </div>
 
@@ -624,13 +1582,13 @@
 <!-- ══════════════════════════════════════
      SECTION 6: LOCATION & FAQ
 ══════════════════════════════════════ -->
-<section class="section bg-secondary" id="faq" aria-label="Location and FAQ">
+<section class="ct-band ct-band--white" id="faq" aria-label="Location and FAQ">
   <div class="container">
     <div class="location-faq-grid">
-      <div class="reveal reveal--left">
-        <span class="section-label">Location</span>
-        <h2 class="heading-md" style="margin-bottom:var(--space-5)">Our Service Area</h2>
-        <p style="margin-bottom:var(--space-5)">CleanSphere supports commercial facilities across Kochi and the surrounding region. Drop a pin or reach out to arrange an on-site assessment.</p>
+      <div class="ct-map-card">
+        <div class="section-eyebrow" style="margin-bottom:var(--space-2)">Location</div>
+        <h2 class="heading-md" style="margin-bottom:var(--space-4)">Our Service Area</h2>
+        <p>CleanSphere supports commercial facilities across Kochi and the surrounding region. Drop a pin or reach out to arrange an on-site assessment.</p>
         <div class="map-embed">
           <iframe
             src="https://www.google.com/maps?q=Kochi%2C%20Kerala%2C%20India&output=embed"
@@ -639,70 +1597,75 @@
             referrerpolicy="no-referrer-when-downgrade"
             allowfullscreen></iframe>
         </div>
-        <a class="map-embed-link" href="https://www.google.com/maps/search/?api=1&query=Kochi%2C%20Kerala%2C%20India" target="_blank" rel="noopener noreferrer">
-          View on Google Maps
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
+        <div class="ct-map-footer">
+          <span class="ct-map-region"><span class="ct-map-region__dot" aria-hidden="true"></span>Kochi, Kerala, India</span>
+          <a class="map-embed-link" href="https://www.google.com/maps/search/?api=1&query=Kochi%2C%20Kerala%2C%20India" target="_blank" rel="noopener noreferrer">
+            View on Google Maps <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
       </div>
 
-      <div class="reveal reveal--right" data-accordion-group>
-        <span class="section-label">Frequently Asked Questions</span>
+      <div class="ct-faq-wrap" data-accordion-group>
+        <div class="section-eyebrow" style="margin-bottom:var(--space-2)">Frequently Asked Questions</div>
         <h2 class="heading-md" style="margin-bottom:var(--space-6)">Common Questions</h2>
 
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="true">
-            What types of facilities do you clean?
-            <span class="accordion-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
-          </button>
-          <div class="accordion-content is-open"><div class="accordion-body">CleanSphere services corporate offices, co-working spaces, retail venues, hospitality properties, educational institutions, general healthcare areas, warehouses, and industrial premises.</div></div>
-        </div>
-
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            Do you provide daily office cleaning?
-            <span class="accordion-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
-          </button>
-          <div class="accordion-content"><div class="accordion-body">Yes. We arrange daily, multi-day weekly, weekly, monthly, or custom cleaning frequencies tailored to your workplace occupancy and operating hours.</div></div>
-        </div>
-
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            Can cleaning schedules be customized?
-            <span class="accordion-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
-          </button>
-          <div class="accordion-content"><div class="accordion-body">Yes. Each cleaning plan is shaped around your facility layout, preferred shift timing, area priorities, and periodic deep-cleaning requirements.</div></div>
-        </div>
-
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            Do you provide industrial cleaning?
-            <span class="accordion-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
-          </button>
-          <div class="accordion-content"><div class="accordion-body">Yes, for factories, warehouses, production areas, and storage spaces — subject to an on-site assessment, safety review, and agreed operational conditions.</div></div>
-        </div>
-
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            Can I request a site visit before receiving a quote?
-            <span class="accordion-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
-          </button>
-          <div class="accordion-content"><div class="accordion-body">Yes. In fact, a site visit helps us inspect surfaces, measure zones, and understand access conditions so the recommended cleaning plan matches your facility accurately.</div></div>
-        </div>
-
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            Do you provide one-time deep cleaning?
-            <span class="accordion-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
-          </button>
-          <div class="accordion-content"><div class="accordion-body">Yes. One-time intensive deep cleaning can be arranged for workplaces, commercial venues, handovers, or periodic hygiene resets.</div></div>
-        </div>
-
-        <div class="accordion-item">
-          <button type="button" class="accordion-trigger" aria-expanded="false">
-            How is the cleaning service quotation prepared?
-            <span class="accordion-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
-          </button>
-          <div class="accordion-content"><div class="accordion-body">Quotations are prepared based on facility size, property type, location, required cleaning scope, preferred frequency, and findings from a site assessment.</div></div>
+        <div class="ct-faq-list">
+          <div class="accordion-item ct-faq-item">
+            <button type="button" class="accordion-trigger ct-faq-trigger" aria-expanded="true">
+              <span class="ct-faq-trigger__num">01</span>
+              <span class="ct-faq-trigger__q">What types of facilities do you clean?</span>
+              <span class="accordion-icon ct-faq-trigger__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </button>
+            <div class="accordion-content is-open"><div class="accordion-body ct-faq-body">CleanSphere services corporate offices, co-working spaces, retail venues, hospitality properties, educational institutions, general healthcare areas, warehouses, and industrial premises.</div></div>
+          </div>
+          <div class="accordion-item ct-faq-item">
+            <button type="button" class="accordion-trigger ct-faq-trigger" aria-expanded="false">
+              <span class="ct-faq-trigger__num">02</span>
+              <span class="ct-faq-trigger__q">Do you provide daily office cleaning?</span>
+              <span class="accordion-icon ct-faq-trigger__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </button>
+            <div class="accordion-content"><div class="accordion-body ct-faq-body">Yes. We arrange daily, multi-day weekly, weekly, monthly, or custom cleaning frequencies tailored to your workplace occupancy and operating hours.</div></div>
+          </div>
+          <div class="accordion-item ct-faq-item">
+            <button type="button" class="accordion-trigger ct-faq-trigger" aria-expanded="false">
+              <span class="ct-faq-trigger__num">03</span>
+              <span class="ct-faq-trigger__q">Can cleaning schedules be customized?</span>
+              <span class="accordion-icon ct-faq-trigger__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </button>
+            <div class="accordion-content"><div class="accordion-body ct-faq-body">Yes. Each cleaning plan is shaped around your facility layout, preferred shift timing, area priorities, and periodic deep-cleaning requirements.</div></div>
+          </div>
+          <div class="accordion-item ct-faq-item">
+            <button type="button" class="accordion-trigger ct-faq-trigger" aria-expanded="false">
+              <span class="ct-faq-trigger__num">04</span>
+              <span class="ct-faq-trigger__q">Do you provide industrial cleaning?</span>
+              <span class="accordion-icon ct-faq-trigger__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </button>
+            <div class="accordion-content"><div class="accordion-body ct-faq-body">Yes, for factories, warehouses, production areas, and storage spaces — subject to an on-site assessment, safety review, and agreed operational conditions.</div></div>
+          </div>
+          <div class="accordion-item ct-faq-item">
+            <button type="button" class="accordion-trigger ct-faq-trigger" aria-expanded="false">
+              <span class="ct-faq-trigger__num">05</span>
+              <span class="ct-faq-trigger__q">Can I request a site visit before receiving a quote?</span>
+              <span class="accordion-icon ct-faq-trigger__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </button>
+            <div class="accordion-content"><div class="accordion-body ct-faq-body">Yes. In fact, a site visit helps us inspect surfaces, measure zones, and understand access conditions so the recommended cleaning plan matches your facility accurately.</div></div>
+          </div>
+          <div class="accordion-item ct-faq-item">
+            <button type="button" class="accordion-trigger ct-faq-trigger" aria-expanded="false">
+              <span class="ct-faq-trigger__num">06</span>
+              <span class="ct-faq-trigger__q">Do you provide one-time deep cleaning?</span>
+              <span class="accordion-icon ct-faq-trigger__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </button>
+            <div class="accordion-content"><div class="accordion-body ct-faq-body">Yes. One-time intensive deep cleaning can be arranged for workplaces, commercial venues, handovers, or periodic hygiene resets.</div></div>
+          </div>
+          <div class="accordion-item ct-faq-item">
+            <button type="button" class="accordion-trigger ct-faq-trigger" aria-expanded="false">
+              <span class="ct-faq-trigger__num">07</span>
+              <span class="ct-faq-trigger__q">How is the cleaning service quotation prepared?</span>
+              <span class="accordion-icon ct-faq-trigger__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </button>
+            <div class="accordion-content"><div class="accordion-body ct-faq-body">Quotations are prepared based on facility size, property type, location, required cleaning scope, preferred frequency, and findings from a site assessment.</div></div>
+          </div>
         </div>
       </div>
     </div>

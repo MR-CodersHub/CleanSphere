@@ -14,10 +14,752 @@
   <link rel="stylesheet" href="../css/navbar.css" />
   <link rel="stylesheet" href="../css/footer.css" />
   <link rel="stylesheet" href="../css/components.css" />
+  <style>
+    /* ========================================================================
+       404 PAGE — ARCHITECTURAL RECOVERY HUB & CLEAN ROUTE DIRECTORY
+       Harmonized across CleanSphere inner pages; calibrated below Home 2
+       ======================================================================== */
+    :root {
+      --er-surface: #ffffff;
+      --er-surface-soft: #f3f8f5;
+      --er-surface-card: #ffffff;
+      --er-surface-muted: #f7fbf8;
+      --er-border: rgba(6, 78, 59, 0.11);
+      --er-border-soft: rgba(6, 78, 59, 0.07);
+      --er-border-strong: rgba(5, 150, 105, 0.3);
+      --er-ink-muted: #475e53;
+      --er-shadow-card: 0 14px 36px -14px rgba(6, 78, 59, 0.09), 0 2px 8px rgba(6, 78, 59, 0.04);
+      --er-shadow-hover: 0 22px 48px -16px rgba(6, 78, 59, 0.16), 0 6px 16px -4px rgba(5, 150, 105, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --er-surface: #07140f;
+      --er-surface-soft: #0a1b14;
+      --er-surface-card: #0e241b;
+      --er-surface-muted: #112a20;
+      --er-border: rgba(110, 231, 183, 0.14);
+      --er-border-soft: rgba(110, 231, 183, 0.09);
+      --er-border-strong: rgba(110, 231, 183, 0.34);
+      --er-ink-muted: #a7c4b5;
+      --er-shadow-card: 0 18px 40px -16px rgba(0, 0, 0, 0.45);
+      --er-shadow-hover: 0 26px 54px -14px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(110, 231, 183, 0.16);
+    }
+
+    /* ── Band 1: Split Architectural 404 Hero ── */
+    .page-hero.er-hero {
+      min-height: clamp(610px, 80vh, 780px);
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(ellipse 68% 60% at 80% 24%, rgba(16, 185, 129, 0.2), transparent 62%),
+        radial-gradient(ellipse 50% 48% at 14% 88%, rgba(163, 230, 53, 0.08), transparent 60%),
+        linear-gradient(164deg, #061811 0%, #09271c 52%, #0d3627 100%);
+      border-bottom: 1px solid rgba(110, 231, 183, 0.18);
+      padding-top: calc(var(--nav-height) + clamp(24px, 3.2vw, 50px));
+      padding-bottom: clamp(46px, 5.6vw, 76px);
+    }
+
+    .page-hero.er-hero::before {
+      background: radial-gradient(circle at 22% 28%, rgba(16, 185, 129, 0.14), transparent 52%);
+    }
+
+    .page-hero.er-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(140, 207, 178, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(140, 207, 178, 0.028) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 76% 74% at 72% 46%, rgba(0, 0, 0, 0.85), transparent 72%);
+      -webkit-mask-image: radial-gradient(ellipse 76% 74% at 72% 46%, rgba(0, 0, 0, 0.85), transparent 72%);
+    }
+
+    .page-hero.er-hero .hero-bg img {
+      opacity: 0.13;
+      filter: saturate(0.75) contrast(1.06);
+    }
+
+    .page-hero.er-hero .overlay {
+      background: linear-gradient(125deg, rgba(5, 22, 15, 0.9) 0%, rgba(7, 32, 22, 0.72) 55%, rgba(6, 26, 18, 0.84) 100%);
+    }
+
+    .er-hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      gap: clamp(32px, 4.6vw, 64px);
+      align-items: center;
+    }
+
+    .er-hero-copy { min-width: 0; }
+
+    .er-hero .hero-eyebrow {
+      display: inline-flex;
+      margin-bottom: var(--space-3);
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid rgba(110, 231, 183, 0.28);
+      color: #a7f3d0;
+    }
+
+    .er-code-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: var(--space-3);
+    }
+
+    .er-code-badge {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 0.95;
+      background: linear-gradient(125deg, #ecfdf5 0%, #6ee7b7 52%, #bef264 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .er-code-rule {
+      width: 36px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #6ee7b7, #a3e635);
+      opacity: 0.72;
+    }
+
+    .er-code-label {
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(167, 243, 208, 0.86);
+    }
+
+    .er-hero .hero-title {
+      font-size: clamp(1.75rem, 1.1rem + 2.35vw, 3.35rem);
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      margin-bottom: var(--space-5);
+      color: #ffffff;
+    }
+
+    .er-hero .hero-title .accent {
+      background: linear-gradient(96deg, #a7f3d0 0%, #6ee7b7 52%, #bef264 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .er-hero .hero-subtitle {
+      color: rgba(236, 253, 245, 0.84);
+      max-width: 540px;
+      margin-bottom: clamp(24px, 3vw, var(--space-8));
+    }
+
+    .er-hero .hero-ctas .btn--primary {
+      background: linear-gradient(135deg, #22a073 0%, #158059 100%);
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 14px 30px -6px rgba(16, 185, 129, 0.38);
+    }
+
+    .er-hero .hero-ctas .btn--primary:hover {
+      background: linear-gradient(135deg, #28b482 0%, #199166 100%);
+      transform: translateY(-2px);
+    }
+
+    .er-hero .hero-ctas .btn--ghost {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .er-hero .hero-ctas .btn--ghost:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(110, 231, 183, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .er-hero-shortcuts {
+      margin-top: var(--space-8);
+      padding-top: var(--space-6);
+      border-top: 1px solid rgba(110, 231, 183, 0.16);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .er-hero-shortcut {
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.068), rgba(255, 255, 255, 0.025));
+      border: 1px solid rgba(110, 231, 183, 0.16);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      text-decoration: none;
+      transition: border-color 0.24s ease, background 0.24s ease, transform 0.24s ease;
+    }
+
+    .er-hero-shortcut:hover {
+      border-color: rgba(163, 230, 53, 0.4);
+      background: rgba(255, 255, 255, 0.095);
+      transform: translateY(-2px);
+    }
+
+    .er-hero-shortcut__kicker {
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--color-lime);
+      text-transform: uppercase;
+    }
+
+    .er-hero-shortcut__title {
+      font-family: var(--font-display);
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* Framed Architectural Visual Stage */
+    .er-hero-stage {
+      position: relative;
+      min-width: 0;
+    }
+
+    .er-hero-stage::before {
+      content: '';
+      position: absolute;
+      inset-block: 14px -12px;
+      inset-inline: 14px -12px;
+      border-radius: 28px;
+      border: 1px solid rgba(110, 231, 183, 0.22);
+      pointer-events: none;
+    }
+
+    .er-hero-frame {
+      position: relative;
+      padding: 10px;
+      border-radius: 26px;
+      background: linear-gradient(150deg, rgba(110, 231, 183, 0.22) 0%, rgba(255, 255, 255, 0.045) 55%, rgba(163, 230, 53, 0.16) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 32px 72px -12px rgba(2, 12, 8, 0.56);
+    }
+
+    .er-hero-photo {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #071e15;
+      aspect-ratio: 4 / 3.55;
+    }
+
+    .er-hero-photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(to top, rgba(4, 18, 13, 0.78) 0%, rgba(4, 18, 13, 0.1) 48%, rgba(4, 18, 13, 0.14) 100%);
+    }
+
+    .er-hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 32%;
+      display: block;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .er-hero-frame:hover .er-hero-photo img { transform: scale(1.03); }
+
+    .er-hero-tag {
+      position: absolute;
+      top: 14px;
+      inset-inline-start: 14px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(5, 24, 16, 0.8);
+      border: 1px solid rgba(110, 231, 183, 0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ecfdf5;
+      font-family: var(--font-display);
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .er-hero-tag__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-lime);
+      box-shadow: 0 0 8px rgba(163, 230, 53, 0.8);
+    }
+
+    .er-hero-plaque {
+      position: relative;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 15px;
+      border-radius: 14px;
+      background: rgba(6, 24, 17, 0.86);
+      border: 1px solid rgba(110, 231, 183, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .er-hero-plaque__badge {
+      min-width: 44px;
+      height: 36px;
+      padding-inline: 8px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(110, 231, 183, 0.3);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--color-lime);
+      flex-shrink: 0;
+    }
+
+    .er-hero-plaque__title {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .er-hero-plaque__sub {
+      display: block;
+      font-size: 0.75rem;
+      color: rgba(236, 253, 245, 0.78);
+      margin-top: 2px;
+    }
+
+    /* ── Band 2: Verified Destination Recovery Grid ── */
+    .er-band--sage {
+      padding: clamp(56px, 6.2vw, 88px) 0;
+      background:
+        radial-gradient(ellipse 68% 52% at 88% 12%, rgba(16, 185, 129, 0.065), transparent 65%),
+        radial-gradient(ellipse 52% 45% at 10% 88%, rgba(163, 230, 53, 0.045), transparent 60%),
+        var(--er-surface-soft);
+      border-top: 1px solid var(--er-border-soft);
+      border-bottom: 1px solid var(--er-border-soft);
+    }
+
+    .er-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: var(--space-5);
+      margin-bottom: var(--space-6);
+      border-bottom: 1px solid var(--er-border);
+      flex-wrap: wrap;
+    }
+
+    .er-kicker {
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #059669;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    [data-theme="dark"] .er-kicker { color: #6ee7b7; }
+
+    .er-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .er-filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--er-border);
+      background: var(--er-surface-card);
+      font-family: var(--font-display);
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--er-ink-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .er-filter-btn:hover {
+      border-color: var(--er-border-strong);
+      color: var(--text-primary);
+    }
+
+    .er-filter-btn.is-active {
+      background: linear-gradient(135deg, #1b7f5a 0%, #115e42 100%);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 8px 18px -6px rgba(17, 94, 66, 0.42);
+    }
+
+    [data-theme="dark"] .er-filter-btn.is-active {
+      background: linear-gradient(135deg, #22a073 0%, #158059 100%);
+      color: #ffffff;
+    }
+
+    .er-dest-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .er-dest-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 24px;
+      border-radius: 22px;
+      background: var(--er-surface-card);
+      border: 1px solid var(--er-border);
+      box-shadow: var(--er-shadow-card);
+      text-decoration: none;
+      overflow: hidden;
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+
+    .er-dest-card[hidden] { display: none; }
+
+    .er-dest-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      inset-inline: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #059669, #a3e635);
+      opacity: 0.85;
+    }
+
+    .er-dest-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--er-shadow-hover);
+      border-color: var(--er-border-strong);
+    }
+
+    .er-dest-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .er-dest-card__num {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #059669;
+    }
+
+    [data-theme="dark"] .er-dest-card__num { color: #6ee7b7; }
+
+    .er-dest-card__icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(5, 150, 105, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #047857;
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .er-dest-card__icon {
+      background: rgba(110, 231, 183, 0.12);
+      border-color: rgba(110, 231, 183, 0.22);
+      color: #6ee7b7;
+    }
+
+    .er-dest-card__icon svg { width: 16px; height: 16px; }
+
+    .er-dest-card__title {
+      font-family: var(--font-display);
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .er-dest-card__desc {
+      font-size: 0.87rem;
+      line-height: 1.62;
+      color: var(--er-ink-muted);
+      margin: 0;
+    }
+
+    .er-dest-card__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #047857;
+      padding-top: 12px;
+      border-top: 1px solid var(--er-border-soft);
+    }
+
+    [data-theme="dark"] .er-dest-card__cta { color: #6ee7b7; }
+
+    .er-dest-card:hover .er-dest-card__cta svg {
+      transform: translateX(3px);
+    }
+
+    [dir="rtl"] .er-dest-card:hover .er-dest-card__cta svg {
+      transform: translateX(-3px);
+    }
+
+    .er-dest-card__cta svg {
+      width: 15px;
+      height: 15px;
+      transition: transform 0.2s ease;
+    }
+
+    /* ── Band 3: Sculpted Support Canopy Card ── */
+    .cta-section.cta-section--error {
+      padding: clamp(56px, 6.5vw, 88px) 0 clamp(72px, 8vw, 104px);
+      background: var(--er-surface);
+    }
+
+    .cta-section--error::before,
+    .cta-section--error::after { display: none; }
+
+    .er-cta-box {
+      position: relative;
+      border-radius: 30px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 68% 85% at 18% 8%, rgba(16, 185, 129, 0.24), transparent 58%),
+        radial-gradient(ellipse 46% 60% at 88% 92%, rgba(163, 230, 53, 0.14), transparent 55%),
+        linear-gradient(135deg, #062b1c 0%, #052116 55%, #03150d 100%);
+      border: 1px solid rgba(110, 231, 183, 0.2);
+      padding: clamp(36px, 5vw, 64px) clamp(26px, 5vw, 60px);
+      display: grid;
+      grid-template-columns: 1.15fr auto;
+      gap: var(--space-8);
+      align-items: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 32px 64px -20px rgba(3, 22, 14, 0.42);
+    }
+
+    .er-cta-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('../images/404-bg.jpg') center / cover no-repeat;
+      opacity: 0.11;
+      mix-blend-mode: luminosity;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .er-cta-ring {
+      position: absolute;
+      inset-inline-end: -90px;
+      top: -110px;
+      width: 390px;
+      height: 390px;
+      border-radius: 50%;
+      border: 1px solid rgba(163, 230, 53, 0.18);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .er-cta-ring::after {
+      content: '';
+      position: absolute;
+      inset: 42px;
+      border-radius: 50%;
+      border: 1px dashed rgba(110, 231, 183, 0.16);
+    }
+
+    .er-cta-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 590px;
+      text-align: start;
+    }
+
+    .er-cta-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3.1vw, 2.45rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-4);
+    }
+
+    .er-cta-desc {
+      font-size: 1rem;
+      color: rgba(236, 253, 245, 0.84);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .er-cta-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 12px;
+      list-style: none;
+      padding: 0;
+      margin: var(--space-6) 0 0;
+    }
+
+    .er-cta-points li {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid rgba(110, 231, 183, 0.18);
+      font-size: 0.775rem;
+      font-weight: 500;
+      color: #ecfdf5;
+    }
+
+    .er-cta-points li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #a3e635;
+      flex-shrink: 0;
+    }
+
+    .er-cta-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      min-width: 244px;
+    }
+
+    .er-cta-btn-lime,
+    .er-cta-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 26px;
+      min-height: 52px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      transition: transform 0.24s ease, box-shadow 0.24s ease, background 0.24s ease, border-color 0.24s ease;
+    }
+
+    .er-cta-btn-lime svg,
+    .er-cta-btn-ghost svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+    .er-cta-btn-lime {
+      background: var(--color-lime);
+      color: #052e16;
+      border-color: var(--color-lime);
+      box-shadow: 0 12px 28px -8px rgba(163, 230, 53, 0.45);
+    }
+
+    .er-cta-btn-lime:hover {
+      background: #bef264;
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px -8px rgba(163, 230, 53, 0.58);
+    }
+
+    .er-cta-btn-ghost {
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.26);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .er-cta-btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.17);
+      border-color: rgba(255, 255, 255, 0.44);
+      transform: translateY(-2px);
+    }
+
+    /* ── Responsive Breakpoints ── */
+    @media (max-width: 980px) {
+      .page-hero.er-hero { min-height: auto; }
+      .er-hero-grid,
+      .er-cta-box { grid-template-columns: 1fr; }
+      .er-hero-stage::before { display: none; }
+      .er-hero-photo { width: 100%; aspect-ratio: auto; height: clamp(230px, 44vw, 350px); }
+      .er-dest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .er-cta-actions { flex-direction: row; flex-wrap: wrap; min-width: 0; }
+    }
+
+    @media (max-width: 680px) {
+      .er-dest-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .er-hero-shortcuts {
+        grid-template-columns: 1fr;
+        gap: 7px;
+        margin-top: var(--space-5);
+        padding-top: var(--space-4);
+      }
+      .er-hero-shortcut {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 9px 14px;
+      }
+      .er-hero-photo { height: 220px; }
+      .er-cta-actions { flex-direction: column; width: 100%; }
+      .er-cta-actions a { width: 100%; }
+    }
+  </style>
 </head>
 <body>
 
-<nav class="navbar navbar--light" aria-label="Main navigation">
+<nav class="navbar navbar--transparent" aria-label="Main navigation">
   <div class="nav-inner">
     <a href="../index.html" class="nav-logo" aria-label="CleanSphere Home">
       <div class="nav-logo-mark">
@@ -174,33 +916,199 @@
   </div>
 </nav>
 
-<main class="error-page">
-  <div class="error-geo" style="width:620px;height:620px;top:-160px;left:-160px"></div>
-  <div class="error-geo" style="width:420px;height:420px;bottom:-120px;right:-100px"></div>
+<main>
+<!-- ════════════════════════════════════════════════════
+     BAND 1: SPLIT ARCHITECTURAL 404 HERO
+     ════════════════════════════════════════════════════ -->
+<section class="page-hero er-hero" aria-label="Page not found hero">
+  <div class="hero-bg">
+    <img src="../images/404-bg.jpg" alt="" aria-hidden="true" />
+    <div class="overlay"></div>
+  </div>
 
-  <div class="container" style="position:relative;z-index:2;max-width:680px">
-    <!-- CleanSphere geometric cleanliness visual -->
-    <div style="margin:0 auto var(--space-6);width:110px;height:110px;display:flex;align-items:center;justify-content:center">
-      <svg width="110" height="110" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-        <circle cx="60" cy="60" r="54" stroke="var(--color-mint)" stroke-width="2" stroke-dasharray="6 6"/>
-        <circle cx="60" cy="60" r="38" fill="var(--color-sage)"/>
-        <path d="M60 32V42M60 78V88M32 60H42M78 60H88" stroke="var(--color-emerald)" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="60" cy="60" r="12" fill="var(--color-forest)"/>
-        <circle cx="60" cy="60" r="5" fill="#FFFFFF"/>
-      </svg>
-    </div>
+  <div class="container">
+    <div class="er-hero-grid">
+      <div class="er-hero-copy">
+        <div class="hero-eyebrow"><span class="dot"></span>Route Recovery</div>
 
-    <div class="error-404-num" aria-hidden="true">404</div>
-    <h1 class="heading-lg" style="margin-bottom:var(--space-4)">This Page Has Been Cleared Away</h1>
-    <p style="font-size:var(--text-lg);margin-bottom:var(--space-8)">
-      The page you're looking for may have moved or doesn't exist. Let's bring you back to a clean starting point.
-    </p>
+        <div class="er-code-row" aria-label="Error 404">
+          <span class="er-code-badge">404</span>
+          <span class="er-code-rule" aria-hidden="true"></span>
+          <span class="er-code-label">Page Not Found</span>
+        </div>
 
-    <div class="cta-buttons">
-      <a href="../index.html" class="btn btn--primary btn--lg">Back to Home</a>
-      <a href="contact.html" class="btn btn--secondary btn--lg">Contact Us</a>
+        <h1 class="hero-title">This Page Has Been <span class="accent">Cleared Away.</span></h1>
+        <p class="hero-subtitle">The page you&rsquo;re looking for may have moved or doesn&rsquo;t exist. Let&rsquo;s bring you back to a verified starting point across our facility care services.</p>
+
+        <div class="hero-ctas">
+          <a href="../index.html" class="btn btn--primary btn--lg">Back to Home</a>
+          <a href="sitemap.html" class="btn btn--ghost btn--lg">View Full Sitemap</a>
+        </div>
+
+        <div class="er-hero-shortcuts" aria-label="Primary route recovery shortcuts">
+          <a href="services.html" class="er-hero-shortcut">
+            <span class="er-hero-shortcut__kicker">Core Scope</span>
+            <span class="er-hero-shortcut__title">Services Directory</span>
+          </a>
+          <a href="pricing.html" class="er-hero-shortcut">
+            <span class="er-hero-shortcut__kicker">Packages</span>
+            <span class="er-hero-shortcut__title">Plans &amp; Estimates</span>
+          </a>
+          <a href="contact.html" class="er-hero-shortcut">
+            <span class="er-hero-shortcut__kicker">Direct Desk</span>
+            <span class="er-hero-shortcut__title">Contact CleanSphere</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="er-hero-stage">
+        <div class="er-hero-frame">
+          <div class="er-hero-photo">
+            <img src="../images/404-bg.jpg" alt="CleanSphere commercial facility care crew maintaining a bright office reception lounge" />
+            <span class="er-hero-tag"><span class="er-hero-tag__dot" aria-hidden="true"></span>HTTP 404 &middot; Clean Recovery</span>
+          </div>
+          <div class="er-hero-plaque">
+            <span class="er-hero-plaque__badge" aria-hidden="true">404</span>
+            <div>
+              <strong class="er-hero-plaque__title">Active Operations Continue Normally</strong>
+              <span class="er-hero-plaque__sub">Navigate via verified routes below or request a site visit directly.</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     BAND 2: VERIFIED DESTINATIONS MATRIX
+     ════════════════════════════════════════════════════ -->
+<section class="er-band--sage" id="destinations" aria-label="Verified destinations">
+  <div class="container">
+    <div class="er-head">
+      <div>
+        <span class="er-kicker">Verified Routes</span>
+        <h2 class="heading-md" style="margin:0">Where Would You Like to Go?</h2>
+      </div>
+      <div class="er-filter-bar" role="group" aria-label="Filter destination routes">
+        <button type="button" class="er-filter-btn is-active" data-er-filter="all" aria-pressed="true">All Routes</button>
+        <button type="button" class="er-filter-btn" data-er-filter="services" aria-pressed="false">Cleaning Programs</button>
+        <button type="button" class="er-filter-btn" data-er-filter="support" aria-pressed="false">Company &amp; Support</button>
+      </div>
+    </div>
+
+    <div class="er-dest-grid" id="erDestGrid">
+      <a href="services.html" class="er-dest-card" data-er-cat="services">
+        <div>
+          <div class="er-dest-card__top">
+            <span class="er-dest-card__num">01 // Services Overview</span>
+            <span class="er-dest-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            </span>
+          </div>
+          <h3 class="er-dest-card__title">Commercial &amp; Industrial Services</h3>
+          <p class="er-dest-card__desc">Explore office upkeep, retail hygiene, factory floor care, housekeeping, deep restoration, and building maintenance.</p>
+        </div>
+        <span class="er-dest-card__cta">Explore Programs <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+
+      <a href="pricing.html" class="er-dest-card" data-er-cat="services">
+        <div>
+          <div class="er-dest-card__top">
+            <span class="er-dest-card__num">02 // Package Tiers</span>
+            <span class="er-dest-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            </span>
+          </div>
+          <h3 class="er-dest-card__title">Cleaning Packages &amp; Plans</h3>
+          <p class="er-dest-card__desc">Review Essential, Professional, and Comprehensive maintenance scopes configurable around your facility schedule.</p>
+        </div>
+        <span class="er-dest-card__cta">Compare Packages <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+
+      <a href="home2.html" class="er-dest-card" data-er-cat="services">
+        <div>
+          <div class="er-dest-card__top">
+            <span class="er-dest-card__num">03 // Sector Matrix</span>
+            <span class="er-dest-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+            </span>
+          </div>
+          <h3 class="er-dest-card__title">Specialized Facility Solutions</h3>
+          <p class="er-dest-card__desc">See dedicated sector protocols for corporate offices, hospitality venues, warehouses, schools, and clinics.</p>
+        </div>
+        <span class="er-dest-card__cta">View Solutions Hub <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+
+      <a href="about.html" class="er-dest-card" data-er-cat="support">
+        <div>
+          <div class="er-dest-card__top">
+            <span class="er-dest-card__num">04 // Our Approach</span>
+            <span class="er-dest-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+          </div>
+          <h3 class="er-dest-card__title">About CleanSphere Standards</h3>
+          <p class="er-dest-card__desc">Learn about our safety checklists, supervisor inspections, staff training, and operational governance model.</p>
+        </div>
+        <span class="er-dest-card__cta">Read Company Profile <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+
+      <a href="blog.html" class="er-dest-card" data-er-cat="support">
+        <div>
+          <div class="er-dest-card__top">
+            <span class="er-dest-card__num">05 // Facility Insights</span>
+            <span class="er-dest-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </span>
+          </div>
+          <h3 class="er-dest-card__title">CleanSphere Blog &amp; Guides</h3>
+          <p class="er-dest-card__desc">Practical articles covering workplace cleaning schedules, industrial dust control, and deep cleaning frequency.</p>
+        </div>
+        <span class="er-dest-card__cta">Browse Articles <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+
+      <a href="contact.html" class="er-dest-card" data-er-cat="support">
+        <div>
+          <div class="er-dest-card__top">
+            <span class="er-dest-card__num">06 // Site Assessment</span>
+            <span class="er-dest-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+          </div>
+          <h3 class="er-dest-card__title">Contact &amp; Site Visit Booking</h3>
+          <p class="er-dest-card__desc">Speak directly with our Kochi facility coordination desk for written quotations and scheduled walkthroughs.</p>
+        </div>
+        <span class="er-dest-card__cta">Contact Team <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     BAND 3: SCULPTED DIRECT SUPPORT CANOPY CTA
+     ════════════════════════════════════════════════════ -->
+<section class="cta-section cta-section--error" aria-label="Direct facility assistance">
+  <div class="container">
+    <div class="er-cta-box">
+      <div class="er-cta-ring" aria-hidden="true"></div>
+      <div class="er-cta-copy">
+        <div class="hero-eyebrow" style="background:rgba(255,255,255,0.08);border-color:rgba(163,230,53,0.32);color:#ecfdf5;margin-bottom:var(--space-4)">Direct Support Desk</div>
+        <h2 class="er-cta-title">Still Haven&rsquo;t Found the Right Page?</h2>
+        <p class="er-cta-desc">Connect with our commercial coordination team in Kochi or schedule a facility walkthrough so we can point you directly to the service scope you need.</p>
+        <ul class="er-cta-points">
+          <li>Verified Commercial Scopes</li>
+          <li>Safety-First Site Reviews</li>
+          <li>Tailored Facility Quotes</li>
+        </ul>
+      </div>
+      <div class="er-cta-actions">
+        <a href="contact.html#visit" class="er-cta-btn-lime">Schedule Site Visit <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <a href="contact.html" class="er-cta-btn-ghost">Contact CleanSphere</a>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer class="footer" aria-label="Site footer">
@@ -328,5 +1236,26 @@
 
 <div class="toast-container" aria-live="polite"></div>
 <script src="../js/main.js"></script>
+<script>
+  (function () {
+    const btns = document.querySelectorAll('[data-er-filter]');
+    const cards = document.querySelectorAll('.er-dest-card[data-er-cat]');
+    if (!btns.length || !cards.length) return;
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-er-filter');
+        btns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        cards.forEach((card) => {
+          const match = filter === 'all' || card.getAttribute('data-er-cat') === filter;
+          card.hidden = !match;
+        });
+      });
+    });
+  })();
+</script>
 </body>
 </html>

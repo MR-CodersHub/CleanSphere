@@ -15,61 +15,869 @@
   <link rel="stylesheet" href="../css/footer.css" />
   <link rel="stylesheet" href="../css/components.css" />
   <style>
-    .legal-layout {
+    /* ========================================================================
+       PRIVACY POLICY PAGE — ARCHITECTURAL GOVERNANCE & TRANSPARENCY DOSSIER
+       Calibrated below flagship Home 2; harmonious across Light, Dark & RTL
+       ======================================================================== */
+    :root {
+      --pv-surface: #ffffff;
+      --pv-surface-soft: #f3f8f5;
+      --pv-surface-card: #ffffff;
+      --pv-surface-muted: #f7fbf8;
+      --pv-border: rgba(6, 78, 59, 0.11);
+      --pv-border-soft: rgba(6, 78, 59, 0.07);
+      --pv-border-strong: rgba(5, 150, 105, 0.3);
+      --pv-ink-muted: #475e53;
+      --pv-shadow-card: 0 14px 36px -14px rgba(6, 78, 59, 0.09), 0 2px 8px rgba(6, 78, 59, 0.04);
+      --pv-shadow-hover: 0 22px 48px -16px rgba(6, 78, 59, 0.16), 0 6px 16px -4px rgba(5, 150, 105, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --pv-surface: #07140f;
+      --pv-surface-soft: #0a1b14;
+      --pv-surface-card: #0e241b;
+      --pv-surface-muted: #112a20;
+      --pv-border: rgba(110, 231, 183, 0.14);
+      --pv-border-soft: rgba(110, 231, 183, 0.09);
+      --pv-border-strong: rgba(110, 231, 183, 0.34);
+      --pv-ink-muted: #a7c4b5;
+      --pv-shadow-card: 0 18px 40px -16px rgba(0, 0, 0, 0.45);
+      --pv-shadow-hover: 0 26px 54px -14px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(110, 231, 183, 0.16);
+    }
+
+    /* ── Section 1: Privacy Split Hero ── */
+    .page-hero.pv-hero {
+      min-height: clamp(600px, 78vh, 760px);
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(ellipse 68% 60% at 80% 24%, rgba(16, 185, 129, 0.2), transparent 62%),
+        radial-gradient(ellipse 50% 48% at 14% 88%, rgba(163, 230, 53, 0.08), transparent 60%),
+        linear-gradient(164deg, #061811 0%, #09271c 52%, #0d3627 100%);
+      border-bottom: 1px solid rgba(110, 231, 183, 0.18);
+      padding-top: calc(var(--nav-height) + clamp(22px, 3.2vw, 48px));
+      padding-bottom: clamp(44px, 5.5vw, 72px);
+    }
+
+    .page-hero.pv-hero::before {
+      background: radial-gradient(circle at 22% 28%, rgba(16, 185, 129, 0.14), transparent 52%);
+    }
+
+    .page-hero.pv-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(140, 207, 178, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(140, 207, 178, 0.028) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 76% 74% at 72% 46%, rgba(0, 0, 0, 0.85), transparent 72%);
+      -webkit-mask-image: radial-gradient(ellipse 76% 74% at 72% 46%, rgba(0, 0, 0, 0.85), transparent 72%);
+    }
+
+    .page-hero.pv-hero .hero-bg img {
+      opacity: 0.13;
+      filter: saturate(0.75) contrast(1.06);
+    }
+
+    .page-hero.pv-hero .overlay {
+      background: linear-gradient(125deg, rgba(5, 22, 15, 0.9) 0%, rgba(7, 32, 22, 0.72) 55%, rgba(6, 26, 18, 0.84) 100%);
+    }
+
+    .pv-hero-grid {
+      position: relative;
+      z-index: 2;
       display: grid;
-      grid-template-columns: 260px 1fr;
-      gap: clamp(32px, 5vw, 64px);
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      gap: clamp(32px, 4.6vw, 64px);
+      align-items: center;
+    }
+
+    .pv-hero-copy { min-width: 0; }
+
+    .pv-hero .hero-eyebrow {
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid rgba(110, 231, 183, 0.28);
+      color: #a7f3d0;
+    }
+
+    .pv-hero .hero-title {
+      font-size: clamp(1.75rem, 1.1rem + 2.4vw, 3.4rem);
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      margin-bottom: var(--space-5);
+      color: #ffffff;
+    }
+
+    .pv-hero .hero-title .accent {
+      background: linear-gradient(96deg, #a7f3d0 0%, #6ee7b7 52%, #bef264 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .pv-hero .hero-subtitle {
+      color: rgba(236, 253, 245, 0.84);
+      max-width: 540px;
+      margin-bottom: clamp(24px, 3vw, var(--space-8));
+    }
+
+    .pv-hero .hero-ctas .btn--primary {
+      background: linear-gradient(135deg, #22a073 0%, #158059 100%);
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 14px 30px -6px rgba(16, 185, 129, 0.38);
+    }
+
+    .pv-hero .hero-ctas .btn--primary:hover {
+      background: linear-gradient(135deg, #28b482 0%, #199166 100%);
+      transform: translateY(-2px);
+    }
+
+    .pv-hero .hero-ctas .btn--ghost {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .pv-hero .hero-ctas .btn--ghost:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(110, 231, 183, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .pv-hero-pillars {
+      margin-top: var(--space-8);
+      padding-top: var(--space-6);
+      border-top: 1px solid rgba(110, 231, 183, 0.16);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .pv-hero-pillar {
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.068), rgba(255, 255, 255, 0.025));
+      border: 1px solid rgba(110, 231, 183, 0.16);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      text-decoration: none;
+      transition: border-color 0.24s ease, background 0.24s ease, transform 0.24s ease;
+    }
+
+    .pv-hero-pillar:hover {
+      border-color: rgba(163, 230, 53, 0.4);
+      background: rgba(255, 255, 255, 0.095);
+      transform: translateY(-2px);
+    }
+
+    .pv-hero-pillar__idx {
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--color-lime);
+      text-transform: uppercase;
+    }
+
+    .pv-hero-pillar__title {
+      font-family: var(--font-display);
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .pv-hero-stage {
+      position: relative;
+      min-width: 0;
+    }
+
+    .pv-hero-stage::before {
+      content: '';
+      position: absolute;
+      inset-block: 14px -12px;
+      inset-inline: 14px -12px;
+      border-radius: 28px;
+      border: 1px solid rgba(110, 231, 183, 0.22);
+      pointer-events: none;
+    }
+
+    .pv-hero-frame {
+      position: relative;
+      padding: 10px;
+      border-radius: 26px;
+      background: linear-gradient(150deg, rgba(110, 231, 183, 0.22) 0%, rgba(255, 255, 255, 0.045) 55%, rgba(163, 230, 53, 0.16) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 32px 72px -12px rgba(2, 12, 8, 0.56);
+    }
+
+    .pv-hero-photo {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #071e15;
+      aspect-ratio: 4 / 3.75;
+    }
+
+    .pv-hero-photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(to top, rgba(4, 18, 13, 0.84) 0%, rgba(4, 18, 13, 0.14) 46%, rgba(4, 18, 13, 0.16) 100%);
+    }
+
+    .pv-hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+      display: block;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pv-hero-frame:hover .pv-hero-photo img { transform: scale(1.03); }
+
+    .pv-hero-tag {
+      position: absolute;
+      top: 14px;
+      inset-inline-start: 14px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(5, 24, 16, 0.8);
+      border: 1px solid rgba(110, 231, 183, 0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ecfdf5;
+      font-family: var(--font-display);
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .pv-hero-tag__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-lime);
+      box-shadow: 0 0 8px rgba(163, 230, 53, 0.8);
+    }
+
+    .pv-hero-plaque {
+      position: relative;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 15px;
+      border-radius: 14px;
+      background: rgba(6, 24, 17, 0.84);
+      border: 1px solid rgba(110, 231, 183, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .pv-hero-plaque__icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(110, 231, 183, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-lime);
+      flex-shrink: 0;
+    }
+
+    .pv-hero-plaque__icon svg { width: 17px; height: 17px; }
+
+    .pv-hero-plaque__title {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .pv-hero-plaque__sub {
+      display: block;
+      font-size: 0.75rem;
+      color: rgba(236, 253, 245, 0.78);
+      margin-top: 2px;
+    }
+
+    /* ── Alternating Sections ── */
+    .pv-band {
+      padding: clamp(56px, 6vw, 88px) 0;
+      scroll-margin-top: 86px;
+    }
+
+    .pv-band--white { background: var(--pv-surface); }
+
+    .pv-band--sage {
+      background:
+        radial-gradient(ellipse 68% 52% at 88% 12%, rgba(16, 185, 129, 0.065), transparent 65%),
+        radial-gradient(ellipse 52% 45% at 10% 88%, rgba(163, 230, 53, 0.045), transparent 60%),
+        var(--pv-surface-soft);
+      border-top: 1px solid var(--pv-border-soft);
+      border-bottom: 1px solid var(--pv-border-soft);
+    }
+
+    /* ── Section 2: At-a-Glance Summary Strip ── */
+    .pv-summary-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: var(--space-5);
+      margin-bottom: var(--space-6);
+      border-bottom: 1px solid var(--pv-border);
+      flex-wrap: wrap;
+    }
+
+    .pv-summary-tag {
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #059669;
+    }
+
+    [data-theme="dark"] .pv-summary-tag { color: #6ee7b7; }
+
+    .pv-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .pv-summary-card {
+      position: relative;
+      background: var(--pv-surface-card);
+      border: 1px solid var(--pv-border);
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: var(--pv-shadow-card);
+      overflow: hidden;
+    }
+
+    .pv-summary-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      inset-inline: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #059669, #a3e635);
+    }
+
+    .pv-summary-card__idx {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      color: #059669;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    [data-theme="dark"] .pv-summary-card__idx { color: #6ee7b7; }
+
+    .pv-summary-card__title {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .pv-summary-card__desc {
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: var(--pv-ink-muted);
+      margin: 0;
+    }
+
+    /* ── Section 3: Architectural Policy Document + Sticky Sidebar ── */
+    .legal-layout.pv-legal-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: clamp(28px, 4.5vw, 56px);
       align-items: start;
     }
-    .legal-toc {
+
+    .pv-sidebar {
       position: sticky;
-      top: 96px;
-      background: var(--bg-primary);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-xl);
-      padding: var(--space-6);
+      top: calc(var(--nav-height) + 24px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
+
+    .legal-toc.pv-toc {
+      position: static;
+      background: var(--pv-surface-card);
+      border: 1px solid var(--pv-border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--pv-shadow-card);
+    }
+
+    .pv-toc-head {
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--pv-border-soft);
+    }
+
     .legal-toc-list {
       display: flex;
       flex-direction: column;
-      gap: var(--space-2);
-      margin-top: var(--space-4);
+      gap: 6px;
+      margin-top: 0;
     }
-    .legal-toc-link {
-      font-size: var(--text-sm);
-      color: var(--text-secondary);
-      padding: 8px 12px;
-      border-radius: var(--radius-md);
-      transition: all var(--transition-fast);
+
+    .legal-toc-link.pv-toc-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      padding: 9px 11px;
+      border-radius: 11px;
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
-    .legal-toc-link:hover {
-      background: var(--bg-secondary);
-      color: var(--color-emerald);
+
+    .legal-toc-link.pv-toc-link:hover {
+      background: var(--pv-surface-muted);
+      color: #059669;
+      transform: translateX(3px);
     }
-    .legal-doc {
-      background: var(--bg-primary);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-xl);
-      padding: clamp(28px, 4vw, 52px);
+
+    [dir="rtl"] .legal-toc-link.pv-toc-link:hover { transform: translateX(-3px); }
+    [data-theme="dark"] .legal-toc-link.pv-toc-link:hover { color: #6ee7b7; }
+
+    .pv-toc-link__num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 22px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.11);
+      color: #059669;
+      font-size: 0.68rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
     }
-    .legal-block {
-      padding-bottom: var(--space-8);
-      margin-bottom: var(--space-8);
-      border-bottom: 1px solid var(--border-light);
+
+    [data-theme="dark"] .pv-toc-link__num { color: #6ee7b7; }
+
+    .pv-related-card {
+      background: var(--pv-surface-card);
+      border: 1px solid var(--pv-border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--pv-shadow-card);
     }
-    .legal-block:last-child {
+
+    .pv-related-card__title {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--pv-ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .pv-related-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pv-related-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--pv-surface-muted);
+      border: 1px solid var(--pv-border-soft);
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #047857;
+      text-decoration: none;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    [data-theme="dark"] .pv-related-link { color: #6ee7b7; }
+    .pv-related-link:hover { border-color: var(--pv-border-strong); transform: translateX(3px); }
+    [dir="rtl"] .pv-related-link:hover { transform: translateX(-3px); }
+
+    /* Document Container */
+    .legal-doc.pv-doc {
+      position: relative;
+      background: var(--pv-surface-card);
+      border: 1px solid var(--pv-border);
+      border-radius: 26px;
+      padding: clamp(26px, 4vw, 48px);
+      box-shadow: var(--pv-shadow-card);
+      overflow: hidden;
+    }
+
+    .legal-doc.pv-doc::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      inset-inline: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #059669 0%, #10b981 55%, #a3e635 100%);
+    }
+
+    .pv-doc-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: var(--space-7);
+      border-bottom: 1px solid var(--pv-border);
+      flex-wrap: wrap;
+    }
+
+    .pv-doc-meta__kicker {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #059669;
+    }
+
+    [data-theme="dark"] .pv-doc-meta__kicker { color: #6ee7b7; }
+
+    .pv-doc-meta__count {
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.11);
+      color: #047857;
+    }
+
+    [data-theme="dark"] .pv-doc-meta__count {
+      background: rgba(110, 231, 183, 0.15);
+      color: #6ee7b7;
+    }
+
+    .legal-block.pv-block {
+      padding-bottom: var(--space-7);
+      margin-bottom: var(--space-7);
+      border-bottom: 1px solid var(--pv-border-soft);
+      scroll-margin-top: 96px;
+    }
+
+    .legal-block.pv-block:last-child {
       padding-bottom: 0;
       margin-bottom: 0;
       border-bottom: none;
     }
-    .legal-block h2 {
-      font-size: var(--text-xl);
-      margin-bottom: var(--space-3);
+
+    .pv-block__head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
     }
-    .legal-block p + p { margin-top: var(--space-3); }
-    @media (max-width: 900px) {
-      .legal-layout { grid-template-columns: 1fr; }
-      .legal-toc { position: static; }
+
+    .pv-block__num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      height: 28px;
+      border-radius: 9px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(5, 150, 105, 0.22);
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #047857;
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .pv-block__num {
+      background: rgba(110, 231, 183, 0.14);
+      border-color: rgba(110, 231, 183, 0.28);
+      color: #6ee7b7;
+    }
+
+    .pv-block__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.16rem, 1.5vw, 1.38rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .pv-block__body p {
+      font-size: 0.96rem;
+      line-height: 1.72;
+      color: var(--pv-ink-muted);
+      margin: 0;
+    }
+
+    .pv-block__body p + p {
+      margin-top: 12px;
+    }
+
+    .pv-block__body code {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 7px;
+      background: var(--pv-surface-muted);
+      border: 1px solid var(--pv-border);
+      font-size: 0.84em;
+      font-weight: 600;
+      color: #065f46;
+    }
+
+    [data-theme="dark"] .pv-block__body code {
+      color: #a7f3d0;
+    }
+
+    .pv-block__body a {
+      color: #059669;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    [data-theme="dark"] .pv-block__body a { color: #6ee7b7; }
+
+    /* ── Section 4: Sculpted Privacy CTA Canopy Card ── */
+    .cta-section.cta-section--privacy {
+      padding: clamp(56px, 6.5vw, 88px) 0 clamp(72px, 8vw, 104px);
+      background: var(--pv-surface);
+    }
+
+    .cta-section--privacy::before,
+    .cta-section--privacy::after { display: none; }
+
+    .pv-cta-box {
+      position: relative;
+      border-radius: 30px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 68% 85% at 18% 8%, rgba(16, 185, 129, 0.24), transparent 58%),
+        radial-gradient(ellipse 46% 60% at 88% 92%, rgba(163, 230, 53, 0.14), transparent 55%),
+        linear-gradient(135deg, #062b1c 0%, #052116 55%, #03150d 100%);
+      border: 1px solid rgba(110, 231, 183, 0.2);
+      padding: clamp(36px, 5vw, 64px) clamp(26px, 5vw, 60px);
+      display: grid;
+      grid-template-columns: 1.15fr auto;
+      gap: var(--space-8);
+      align-items: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 32px 64px -20px rgba(3, 22, 14, 0.42);
+    }
+
+    .pv-cta-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('../images/privacy-bg.jpg') center / cover no-repeat;
+      opacity: 0.11;
+      mix-blend-mode: luminosity;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .pv-cta-ring {
+      position: absolute;
+      inset-inline-end: -90px;
+      top: -110px;
+      width: 390px;
+      height: 390px;
+      border-radius: 50%;
+      border: 1px solid rgba(163, 230, 53, 0.18);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .pv-cta-ring::after {
+      content: '';
+      position: absolute;
+      inset: 42px;
+      border-radius: 50%;
+      border: 1px dashed rgba(110, 231, 183, 0.16);
+    }
+
+    .pv-cta-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 590px;
+      text-align: start;
+    }
+
+    .pv-cta-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3.1vw, 2.45rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-4);
+    }
+
+    .pv-cta-desc {
+      font-size: 1rem;
+      color: rgba(236, 253, 245, 0.84);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .pv-cta-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 12px;
+      list-style: none;
+      padding: 0;
+      margin: var(--space-6) 0 0;
+    }
+
+    .pv-cta-points li {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid rgba(110, 231, 183, 0.18);
+      font-size: 0.775rem;
+      font-weight: 500;
+      color: #ecfdf5;
+    }
+
+    .pv-cta-points li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #a3e635;
+      flex-shrink: 0;
+    }
+
+    .pv-cta-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      min-width: 244px;
+    }
+
+    .pv-cta-btn-lime,
+    .pv-cta-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 26px;
+      min-height: 52px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      transition: transform 0.24s ease, box-shadow 0.24s ease, background 0.24s ease, border-color 0.24s ease;
+    }
+
+    .pv-cta-btn-lime svg,
+    .pv-cta-btn-ghost svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+    .pv-cta-btn-lime {
+      background: var(--color-lime);
+      color: #052e16;
+      border-color: var(--color-lime);
+      box-shadow: 0 12px 28px -8px rgba(163, 230, 53, 0.45);
+    }
+
+    .pv-cta-btn-lime:hover {
+      background: #bef264;
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px -8px rgba(163, 230, 53, 0.58);
+    }
+
+    .pv-cta-btn-ghost {
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.26);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .pv-cta-btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.17);
+      border-color: rgba(255, 255, 255, 0.44);
+      transform: translateY(-2px);
+    }
+
+    /* ── Responsive Breakpoints ── */
+    @media (max-width: 980px) {
+      .page-hero.pv-hero { min-height: auto; }
+      .pv-hero-grid,
+      .legal-layout.pv-legal-layout,
+      .pv-cta-box { grid-template-columns: 1fr; }
+      .pv-hero-stage::before { display: none; }
+      .pv-hero-photo { width: 100%; aspect-ratio: auto; height: clamp(230px, 44vw, 350px); }
+      .pv-sidebar { position: static; flex-direction: row; flex-wrap: wrap; }
+      .legal-toc.pv-toc,
+      .pv-related-card { flex: 1 1 280px; }
+      .pv-cta-actions { flex-direction: row; flex-wrap: wrap; min-width: 0; }
+    }
+
+    @media (max-width: 768px) {
+      .pv-summary-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .pv-hero-pillars {
+        grid-template-columns: 1fr;
+        gap: 7px;
+        margin-top: var(--space-5);
+        padding-top: var(--space-4);
+      }
+      .pv-hero-pillar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 9px 14px;
+      }
+      .pv-hero-photo { height: 220px; }
+      .pv-cta-actions { flex-direction: column; width: 100%; }
+      .pv-cta-actions a { width: 100%; }
     }
   </style>
 </head>
@@ -233,70 +1041,231 @@
 </nav>
 
 <main>
-<section class="page-hero" aria-label="Privacy Policy Hero">
+<!-- ══════════════════════════════════════
+     SECTION 1: PRIVACY POLICY HERO
+══════════════════════════════════════ -->
+<section class="page-hero pv-hero" aria-label="Privacy Policy Hero">
   <div class="hero-bg">
     <img src="../images/privacy-bg.jpg" alt="CleanSphere privacy policy hero background" loading="eager" />
   </div>
   <div class="overlay"></div>
   <div class="geo-circle" style="width:520px;height:520px;top:-160px;right:-100px;border-color:rgba(140,207,178,0.1)"></div>
   <div class="container" style="position:relative;z-index:2">
-    <div style="max-width:740px">
-      <div class="hero-eyebrow reveal"><span class="hero-eyebrow-dot"></span>Data &amp; Privacy</div>
-      <h1 class="hero-title reveal reveal--delay-1" style="font-size:clamp(1.68rem,0.95rem + 3vw,3.85rem)">Privacy Policy</h1>
-      <p class="hero-subtitle reveal reveal--delay-2">How CleanSphere handles enquiry fields, local interface preferences, and front-end demonstration forms across this website.</p>
+    <div class="pv-hero-grid">
+      <div class="pv-hero-copy">
+        <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span>Data &amp; Privacy</div>
+        <h1 class="hero-title">Privacy <span class="accent">Policy.</span></h1>
+        <p class="hero-subtitle">How CleanSphere handles enquiry fields, local interface preferences, and front-end demonstration forms across this website.</p>
+        <div class="hero-ctas">
+          <a href="#policy" class="btn btn--primary btn--lg">Review Policy Clauses</a>
+          <a href="terms.html" class="btn btn--ghost btn--lg">Terms of Service</a>
+        </div>
+        <div class="pv-hero-pillars" aria-label="Privacy Highlights">
+          <a href="#local-storage" class="pv-hero-pillar">
+            <span class="pv-hero-pillar__idx">Clause 03</span>
+            <span class="pv-hero-pillar__title">Browser Local Storage</span>
+          </a>
+          <a href="#demo-handling" class="pv-hero-pillar">
+            <span class="pv-hero-pillar__idx">Clause 04</span>
+            <span class="pv-hero-pillar__title">Front-End Handling</span>
+          </a>
+          <a href="#privacy-contact" class="pv-hero-pillar">
+            <span class="pv-hero-pillar__idx">Clause 06</span>
+            <span class="pv-hero-pillar__title">Contact Reference</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="pv-hero-stage">
+        <div class="pv-hero-frame">
+          <div class="pv-hero-photo">
+            <img src="../images/privacy-bg.jpg" alt="CleanSphere facility specialists upholding cleanliness and operational integrity" loading="eager" />
+            <span class="pv-hero-tag"><span class="pv-hero-tag__dot"></span>Clear Practices</span>
+          </div>
+          <div class="pv-hero-plaque">
+            <div class="pv-hero-plaque__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div>
+              <span class="pv-hero-plaque__title">Transparent Information Notice</span>
+              <span class="pv-hero-plaque__sub">6 structured clauses detailing inputs, storage &amp; assets</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section bg-secondary" aria-label="Privacy Content">
+<!-- ══════════════════════════════════════
+     SECTION 2: PRIVACY SUMMARY HIGHLIGHTS
+══════════════════════════════════════ -->
+<section class="pv-band pv-band--white" aria-label="Privacy Summary">
   <div class="container">
-    <div class="legal-layout">
-      <aside class="legal-toc" aria-label="Section index">
-        <span class="section-label">Contents</span>
-        <h2 style="font-size:var(--text-base)">Quick Navigation</h2>
-        <nav class="legal-toc-list">
-          <a href="#overview" class="legal-toc-link">1. Overview</a>
-          <a href="#enquiry-data" class="legal-toc-link">2. Enquiry &amp; Site Visit Inputs</a>
-          <a href="#local-storage" class="legal-toc-link">3. Browser Local Storage</a>
-          <a href="#demo-handling" class="legal-toc-link">4. Front-End Form Handling</a>
-          <a href="#external-resources" class="legal-toc-link">5. Fonts &amp; Media Assets</a>
-          <a href="#privacy-contact" class="legal-toc-link">6. Contact Reference</a>
-        </nav>
+    <div class="pv-summary-head">
+      <div>
+        <div class="section-eyebrow" style="margin-bottom:var(--space-2)">At a Glance</div>
+        <h2 class="heading-md" style="margin:0">Key Handling Summary</h2>
+      </div>
+      <span class="pv-summary-tag">6 Verified Clauses</span>
+    </div>
+
+    <div class="pv-summary-grid">
+      <div class="pv-summary-card">
+        <span class="pv-summary-card__idx">01 // UI SETTINGS</span>
+        <h3 class="pv-summary-card__title">Local Browser Preferences</h3>
+        <p class="pv-summary-card__desc">Only non-identifying theme (<code>cs-theme</code>) and layout direction (<code>cs-dir</code>) keys are stored in your browser's local storage.</p>
+      </div>
+      <div class="pv-summary-card">
+        <span class="pv-summary-card__idx">02 // STATIC FORMS</span>
+        <h3 class="pv-summary-card__title">Local Client Validation</h3>
+        <p class="pv-summary-card__desc">Quotation, site-visit, newsletter, and login forms validate inputs directly in the browser without backend API transmission.</p>
+      </div>
+      <div class="pv-summary-card">
+        <span class="pv-summary-card__idx">03 // RESOURCES</span>
+        <h3 class="pv-summary-card__title">Typography &amp; Assets</h3>
+        <p class="pv-summary-card__desc">Typography stylesheets and photography are loaded via standard browser requests governed by each host's service terms.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 3: PRIVACY POLICY CONTENT
+══════════════════════════════════════ -->
+<section class="pv-band pv-band--sage" id="policy" aria-label="Privacy Content">
+  <div class="container">
+    <div class="legal-layout pv-legal-layout">
+      <aside class="pv-sidebar" aria-label="Section index">
+        <div class="legal-toc pv-toc">
+          <div class="pv-toc-head">
+            <div class="section-eyebrow" style="margin-bottom:4px">Contents</div>
+            <h2 style="font-size:var(--text-base);margin:0">Quick Navigation</h2>
+          </div>
+          <nav class="legal-toc-list">
+            <a href="#overview" class="legal-toc-link pv-toc-link">
+              <span class="pv-toc-link__num">01</span>
+              <span class="pv-toc-link__label">Overview</span>
+            </a>
+            <a href="#enquiry-data" class="legal-toc-link pv-toc-link">
+              <span class="pv-toc-link__num">02</span>
+              <span class="pv-toc-link__label">Enquiry &amp; Site Visit Inputs</span>
+            </a>
+            <a href="#local-storage" class="legal-toc-link pv-toc-link">
+              <span class="pv-toc-link__num">03</span>
+              <span class="pv-toc-link__label">Browser Local Storage</span>
+            </a>
+            <a href="#demo-handling" class="legal-toc-link pv-toc-link">
+              <span class="pv-toc-link__num">04</span>
+              <span class="pv-toc-link__label">Front-End Form Handling</span>
+            </a>
+            <a href="#external-resources" class="legal-toc-link pv-toc-link">
+              <span class="pv-toc-link__num">05</span>
+              <span class="pv-toc-link__label">Fonts &amp; Media Assets</span>
+            </a>
+            <a href="#privacy-contact" class="legal-toc-link pv-toc-link">
+              <span class="pv-toc-link__num">06</span>
+              <span class="pv-toc-link__label">Contact Reference</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="pv-related-card">
+          <div class="pv-related-card__title">Companion Links</div>
+          <div class="pv-related-links">
+            <a href="terms.html" class="pv-related-link"><span>Terms of Service</span><span>&rarr;</span></a>
+            <a href="contact.html" class="pv-related-link"><span>Contact CleanSphere</span><span>&rarr;</span></a>
+            <a href="sitemap.html" class="pv-related-link"><span>HTML Sitemap</span><span>&rarr;</span></a>
+          </div>
+        </div>
       </aside>
 
-      <article class="legal-doc">
-        <div class="legal-block" id="overview">
-          <h2>1. Overview</h2>
-          <p>CleanSphere respects the privacy of businesses, facility managers, and visitors reviewing our commercial cleaning and facility maintenance services. This policy describes what information this website collects or stores in your browser.</p>
+      <article class="legal-doc pv-doc">
+        <div class="pv-doc-meta">
+          <span class="pv-doc-meta__kicker">Document // CleanSphere Privacy Notice</span>
+          <span class="pv-doc-meta__count">6 Policy Sections</span>
         </div>
-
-        <div class="legal-block" id="enquiry-data">
-          <h2>2. Enquiry &amp; Site Visit Inputs</h2>
-          <p>When you fill out the quotation enquiry, site-visit request, newsletter, or account forms, the fields request details such as your name, company name, email address, phone number, facility type, location, and service scope.</p>
-        </div>
-
-        <div class="legal-block" id="local-storage">
-          <h2>3. Browser Local Storage</h2>
-          <p>To keep your display preferences consistent across pages, CleanSphere saves two non-identifying UI settings directly inside your browser's <code>localStorage</code>:</p>
+        
+          <div class="legal-block pv-block" id="overview">
+            <div class="pv-block__head">
+              <span class="pv-block__num">01</span>
+              <h2 class="pv-block__title">Overview</h2>
+            </div>
+            <div class="pv-block__body">
+              <p>CleanSphere respects the privacy of businesses, facility managers, and visitors reviewing our commercial cleaning and facility maintenance services. This policy describes what information this website collects or stores in your browser.</p>
+            </div>
+          </div>
+          <div class="legal-block pv-block" id="enquiry-data">
+            <div class="pv-block__head">
+              <span class="pv-block__num">02</span>
+              <h2 class="pv-block__title">Enquiry &amp; Site Visit Inputs</h2>
+            </div>
+            <div class="pv-block__body">
+              <p>When you fill out the quotation enquiry, site-visit request, newsletter, or account forms, the fields request details such as your name, company name, email address, phone number, facility type, location, and service scope.</p>
+            </div>
+          </div>
+          <div class="legal-block pv-block" id="local-storage">
+            <div class="pv-block__head">
+              <span class="pv-block__num">03</span>
+              <h2 class="pv-block__title">Browser Local Storage</h2>
+            </div>
+            <div class="pv-block__body">
+              <p>To keep your display preferences consistent across pages, CleanSphere saves two non-identifying UI settings directly inside your browser's <code>localStorage</code>:</p>
           <p><code>cs-theme</code> stores your light or dark appearance preference, and <code>cs-dir</code> stores your LTR or RTL layout direction preference. You may clear these at any time via your browser settings.</p>
-        </div>
-
-        <div class="legal-block" id="demo-handling">
-          <h2>4. Front-End Form Handling</h2>
-          <p>In its current static front-end deployment, form submissions are validated locally in the browser and reset upon completion. No backend server is connected, so entered contact details are neither transmitted over a form API nor stored in a database.</p>
+            </div>
+          </div>
+          <div class="legal-block pv-block" id="demo-handling">
+            <div class="pv-block__head">
+              <span class="pv-block__num">04</span>
+              <h2 class="pv-block__title">Front-End Form Handling</h2>
+            </div>
+            <div class="pv-block__body">
+              <p>In its current static front-end deployment, form submissions are validated locally in the browser and reset upon completion. No backend server is connected, so entered contact details are neither transmitted over a form API nor stored in a database.</p>
           <p>When deploying CleanSphere with a live backend, update this section with your organization's retention periods, processing basis, and contact details.</p>
-        </div>
-
-        <div class="legal-block" id="external-resources">
-          <h2>5. Typography &amp; Media Assets</h2>
-          <p>Pages load typography stylesheets from Google Fonts and selected architectural imagery from Unsplash alongside local photography in the <code>images/</code> directory. Standard browser requests to those hosts are governed by their respective service policies.</p>
-        </div>
-
-        <div class="legal-block" id="privacy-contact">
-          <h2>6. Contact Reference</h2>
-          <p>For questions about privacy practices or to configure your verified business contact details, visit our <a href="contact.html" style="color:var(--color-emerald);font-weight:600">Contact Us</a> page or review our <a href="terms.html" style="color:var(--color-emerald);font-weight:600">Terms of Service</a>.</p>
-        </div>
+            </div>
+          </div>
+          <div class="legal-block pv-block" id="external-resources">
+            <div class="pv-block__head">
+              <span class="pv-block__num">05</span>
+              <h2 class="pv-block__title">Typography &amp; Media Assets</h2>
+            </div>
+            <div class="pv-block__body">
+              <p>Pages load typography stylesheets from Google Fonts and selected architectural imagery from Unsplash alongside local photography in the <code>images/</code> directory. Standard browser requests to those hosts are governed by their respective service policies.</p>
+            </div>
+          </div>
+          <div class="legal-block pv-block" id="privacy-contact">
+            <div class="pv-block__head">
+              <span class="pv-block__num">06</span>
+              <h2 class="pv-block__title">Contact Reference</h2>
+            </div>
+            <div class="pv-block__body">
+              <p>For questions about privacy practices or to configure your verified business contact details, visit our <a href="contact.html" style="color:var(--color-emerald);font-weight:600">Contact Us</a> page or review our <a href="terms.html" style="color:var(--color-emerald);font-weight:600">Terms of Service</a>.</p>
+            </div>
+          </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 4: PRIVACY CANOPY CTA
+══════════════════════════════════════ -->
+<section class="cta-section cta-section--privacy" aria-label="Privacy Contact CTA">
+  <div class="container">
+    <div class="pv-cta-box">
+      <div class="pv-cta-ring" aria-hidden="true"></div>
+      <div class="pv-cta-copy">
+        <div class="section-eyebrow" style="color:#a7f3d0;margin-bottom:var(--space-3)">Documentation &amp; Enquiries</div>
+        <h2 class="pv-cta-title">Questions About Our Privacy Practices?</h2>
+        <p class="pv-cta-desc">Reach out directly via our Contact Us page or review CleanSphere's website Terms of Service.</p>
+        <ul class="pv-cta-points">
+          <li>Transparent Policies</li>
+          <li>Local UI Preferences Only</li>
+          <li>Direct Contact Support</li>
+        </ul>
+      </div>
+      <div class="pv-cta-actions">
+        <a href="contact.html" class="pv-cta-btn-lime">Contact CleanSphere <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <a href="terms.html" class="pv-cta-btn-ghost">Review Terms of Service</a>
+      </div>
     </div>
   </div>
 </section>
