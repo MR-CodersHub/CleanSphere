@@ -86,6 +86,11 @@ h6 {
   color: var(--text-primary);
 }
 
+h1 { font-size: clamp(1.75rem, 1.15rem + 2.8vw, 3.75rem); }
+h2 { font-size: clamp(1.38rem, 1.02rem + 1.65vw, 2.5rem); }
+h3 { font-size: clamp(1.12rem, 0.94rem + 0.8vw, 1.55rem); }
+h4 { font-size: clamp(0.98rem, 0.9rem + 0.4vw, 1.2rem); }
+
 p {
   line-height: var(--leading-relaxed);
   color: var(--text-secondary);
@@ -170,7 +175,7 @@ p {
 /* ── Headings ── */
 .heading-display {
   font-family: var(--font-display);
-  font-size: clamp(1.8rem, 4.5vw, var(--text-7xl));
+  font-size: clamp(1.75rem, 1.12rem + 3.2vw, var(--text-7xl));
   font-weight: var(--weight-extrabold);
   line-height: 1.08;
   letter-spacing: -0.03em;
@@ -178,28 +183,28 @@ p {
 }
 
 .heading-xl {
-  font-size: clamp(1.55rem, 3.8vw, var(--text-6xl));
+  font-size: clamp(1.5rem, 1.05rem + 2.5vw, var(--text-6xl));
   font-weight: var(--weight-extrabold);
   letter-spacing: -0.025em;
   line-height: 1.1;
 }
 
 .heading-lg {
-  font-size: clamp(1.38rem, 3vw, var(--text-5xl));
+  font-size: clamp(1.35rem, 0.98rem + 2.0vw, var(--text-5xl));
   font-weight: var(--weight-bold);
   letter-spacing: -0.02em;
   line-height: 1.15;
 }
 
 .heading-md {
-  font-size: clamp(1.22rem, 2.3vw, var(--text-4xl));
+  font-size: clamp(1.18rem, 0.92rem + 1.45vw, var(--text-4xl));
   font-weight: var(--weight-bold);
   letter-spacing: -0.015em;
   line-height: 1.2;
 }
 
 .heading-sm {
-  font-size: clamp(1.06rem, 1.7vw, var(--text-3xl));
+  font-size: clamp(1.04rem, 0.88rem + 0.9vw, var(--text-3xl));
   font-weight: var(--weight-semibold);
   letter-spacing: -0.01em;
 }
@@ -793,7 +798,7 @@ select.form-control {
 
 .stat-number {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-size: clamp(1.38rem, 1.02rem + 1.6vw, 2.25rem);
   font-weight: var(--weight-extrabold);
   color: var(--color-mint);
   letter-spacing: -0.02em;
