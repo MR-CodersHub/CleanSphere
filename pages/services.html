@@ -15,83 +15,1000 @@
   <link rel="stylesheet" href="../css/footer.css" />
   <link rel="stylesheet" href="../css/components.css" />
   <style>
+    /* ========================================================================
+       SERVICES PAGE — ARCHITECTURAL CATALOGUE SYSTEM
+       Bespoke, curated multi-division catalogue calmer than flagship Home 2
+       ======================================================================== */
+    :root {
+      --sv-surface: #ffffff;
+      --sv-surface-soft: #f3f8f5;
+      --sv-surface-card: #ffffff;
+      --sv-surface-muted: #f7fbf8;
+      --sv-border: rgba(6, 78, 59, 0.11);
+      --sv-border-soft: rgba(6, 78, 59, 0.07);
+      --sv-border-strong: rgba(5, 150, 105, 0.3);
+      --sv-ink-muted: #475e53;
+      --sv-shadow-card: 0 12px 32px -12px rgba(6, 78, 59, 0.08), 0 2px 6px rgba(6, 78, 59, 0.04);
+      --sv-shadow-hover: 0 22px 48px -16px rgba(6, 78, 59, 0.16), 0 6px 16px -4px rgba(5, 150, 105, 0.08);
+      --sv-shadow-frame: 0 28px 60px -18px rgba(6, 56, 40, 0.18);
+    }
+
+    [data-theme="dark"] {
+      --sv-surface: #07140f;
+      --sv-surface-soft: #0a1b14;
+      --sv-surface-card: #0e241b;
+      --sv-surface-muted: #112a20;
+      --sv-border: rgba(110, 231, 183, 0.14);
+      --sv-border-soft: rgba(110, 231, 183, 0.09);
+      --sv-border-strong: rgba(110, 231, 183, 0.34);
+      --sv-ink-muted: #a7c4b5;
+      --sv-shadow-card: 0 18px 40px -16px rgba(0, 0, 0, 0.45);
+      --sv-shadow-hover: 0 26px 54px -14px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(110, 231, 183, 0.16);
+      --sv-shadow-frame: 0 32px 64px -18px rgba(0, 0, 0, 0.65);
+    }
+
+    /* ── Section 1: Services Architectural Split Hero ── */
+    .page-hero.sv-hero {
+      min-height: clamp(640px, 84vh, 800px);
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(ellipse 68% 60% at 80% 24%, rgba(16, 185, 129, 0.2), transparent 62%),
+        radial-gradient(ellipse 50% 48% at 14% 88%, rgba(163, 230, 53, 0.08), transparent 60%),
+        linear-gradient(164deg, #061811 0%, #09271c 52%, #0d3627 100%);
+      border-bottom: 1px solid rgba(110, 231, 183, 0.18);
+      padding-top: calc(var(--nav-height) + clamp(22px, 3.2vw, 52px));
+      padding-bottom: clamp(44px, 5.5vw, 76px);
+    }
+
+    .page-hero.sv-hero::before {
+      background: radial-gradient(circle at 22% 28%, rgba(16, 185, 129, 0.14), transparent 52%);
+    }
+
+    .page-hero.sv-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(140, 207, 178, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(140, 207, 178, 0.028) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 76% 74% at 72% 46%, rgba(0, 0, 0, 0.85), transparent 72%);
+      -webkit-mask-image: radial-gradient(ellipse 76% 74% at 72% 46%, rgba(0, 0, 0, 0.85), transparent 72%);
+    }
+
+    .page-hero.sv-hero .hero-bg img {
+      opacity: 0.13;
+      filter: saturate(0.75) contrast(1.06);
+    }
+
+    .page-hero.sv-hero .overlay {
+      background: linear-gradient(125deg, rgba(5, 22, 15, 0.9) 0%, rgba(7, 32, 22, 0.72) 55%, rgba(6, 26, 18, 0.84) 100%);
+    }
+
+    .sv-hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      gap: clamp(32px, 4.6vw, 68px);
+      align-items: center;
+    }
+
+    .sv-hero-copy { min-width: 0; }
+
+    .sv-hero .hero-eyebrow {
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid rgba(110, 231, 183, 0.28);
+      color: #a7f3d0;
+    }
+
+    .sv-hero .hero-title {
+      font-size: clamp(1.75rem, 1.1rem + 2.3vw, 3.3rem);
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      margin-bottom: var(--space-5);
+      color: #ffffff;
+    }
+
+    .sv-hero .hero-title .accent {
+      background: linear-gradient(96deg, #a7f3d0 0%, #6ee7b7 52%, #bef264 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .sv-hero .hero-subtitle {
+      color: rgba(236, 253, 245, 0.84);
+      max-width: 550px;
+      margin-bottom: clamp(24px, 3vw, var(--space-8));
+    }
+
+    .sv-hero .hero-ctas .btn--primary {
+      background: linear-gradient(135deg, #22a073 0%, #158059 100%);
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 14px 30px -6px rgba(16, 185, 129, 0.38);
+    }
+
+    .sv-hero .hero-ctas .btn--primary:hover {
+      background: linear-gradient(135deg, #28b482 0%, #199166 100%);
+      transform: translateY(-2px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 18px 36px -6px rgba(16, 185, 129, 0.48);
+    }
+
+    .sv-hero .hero-ctas .btn--ghost {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .sv-hero .hero-ctas .btn--ghost:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(110, 231, 183, 0.45);
+      transform: translateY(-2px);
+    }
+
+    /* 3-tier catalogue index under hero CTAs */
+    .sv-hero-tiers {
+      margin-top: var(--space-8);
+      padding-top: var(--space-6);
+      border-top: 1px solid rgba(110, 231, 183, 0.16);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .sv-hero-tier {
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.068), rgba(255, 255, 255, 0.025));
+      border: 1px solid rgba(110, 231, 183, 0.16);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      text-decoration: none;
+      transition: border-color 0.24s ease, background 0.24s ease, transform 0.24s ease;
+    }
+
+    .sv-hero-tier:hover {
+      border-color: rgba(163, 230, 53, 0.4);
+      background: rgba(255, 255, 255, 0.095);
+      transform: translateY(-2px);
+    }
+
+    .sv-hero-tier__idx {
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--color-lime);
+      text-transform: uppercase;
+    }
+
+    .sv-hero-tier__title {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    /* Right hero architectural bevel frame */
+    .sv-hero-stage {
+      position: relative;
+      min-width: 0;
+    }
+
+    .sv-hero-stage::before {
+      content: '';
+      position: absolute;
+      inset-block: 14px -12px;
+      inset-inline: 14px -12px;
+      border-radius: 28px;
+      border: 1px solid rgba(110, 231, 183, 0.22);
+      pointer-events: none;
+    }
+
+    .sv-hero-frame {
+      position: relative;
+      padding: 10px;
+      border-radius: 26px;
+      background: linear-gradient(150deg, rgba(110, 231, 183, 0.22) 0%, rgba(255, 255, 255, 0.045) 55%, rgba(163, 230, 53, 0.16) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 32px 72px -12px rgba(2, 12, 8, 0.56);
+    }
+
+    .sv-hero-photo {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #071e15;
+      aspect-ratio: 4 / 4.1;
+    }
+
+    .sv-hero-photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(to top, rgba(4, 18, 13, 0.84) 0%, rgba(4, 18, 13, 0.14) 46%, rgba(4, 18, 13, 0.16) 100%);
+    }
+
+    .sv-hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% 20%;
+      display: block;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sv-hero-frame:hover .sv-hero-photo img { transform: scale(1.03); }
+
+    .sv-hero-tag {
+      position: absolute;
+      top: 16px;
+      inset-inline-start: 16px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(5, 24, 16, 0.8);
+      border: 1px solid rgba(110, 231, 183, 0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ecfdf5;
+      font-family: var(--font-display);
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .sv-hero-tag__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-lime);
+      box-shadow: 0 0 8px rgba(163, 230, 53, 0.8);
+    }
+
+    .sv-hero-plaque {
+      position: absolute;
+      inset-inline: 16px;
+      bottom: 16px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 15px;
+      background: rgba(6, 24, 17, 0.84);
+      border: 1px solid rgba(110, 231, 183, 0.24);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 12px 28px rgba(0, 0, 0, 0.34);
+    }
+
+    .sv-hero-plaque__icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(110, 231, 183, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-lime);
+      flex-shrink: 0;
+    }
+
+    .sv-hero-plaque__icon svg { width: 18px; height: 18px; }
+
+    .sv-hero-plaque__title {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .sv-hero-plaque__sub {
+      display: block;
+      font-size: 0.75rem;
+      color: rgba(236, 253, 245, 0.78);
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+
+    /* ── Sticky Architectural Category Subnav ── */
     .services-subnav {
-      background: var(--bg-primary);
-      border-bottom: 1px solid var(--border-light);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px) saturate(1.3);
+      -webkit-backdrop-filter: blur(16px) saturate(1.3);
+      border-bottom: 1px solid var(--sv-border);
       position: sticky;
-      top: 70px;
+      top: clamp(58px, 4.8vw, 70px);
       z-index: var(--z-dropdown);
     }
+
+    [data-theme="dark"] .services-subnav {
+      background: rgba(9, 24, 18, 0.92);
+      border-bottom-color: rgba(110, 231, 183, 0.14);
+    }
+
     .services-subnav__list {
       display: flex;
-      gap: var(--space-2);
+      align-items: center;
+      gap: 8px;
+      padding: 10px 0;
       overflow-x: auto;
       scrollbar-width: none;
     }
+
     .services-subnav__link {
-      padding: 15px 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--sv-border);
+      background: var(--sv-surface-muted);
       font-family: var(--font-display);
-      font-size: var(--text-sm);
+      font-size: 0.8125rem;
       font-weight: 600;
       color: var(--text-secondary);
-      border-bottom: 2px solid transparent;
       white-space: nowrap;
-      transition: all var(--transition-fast);
+      text-decoration: none;
+      transition: all 0.22s ease;
     }
+
+    .services-subnav__num {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #059669;
+      background: rgba(16, 185, 129, 0.12);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
     .services-subnav__link:hover {
-      color: var(--color-emerald);
-      border-bottom-color: var(--color-emerald);
+      color: #064e3b;
+      background: #ecfdf5;
+      border-color: #10b981;
     }
+
+    [data-theme="dark"] .services-subnav__num {
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.16);
+    }
+
+    [data-theme="dark"] .services-subnav__link:hover {
+      color: #ecfdf5;
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(110, 231, 183, 0.4);
+    }
+
+    /* ── Alternating Catalogue Bands (#office, #industrial, #housekeeping) ── */
+    .sv-band {
+      padding: clamp(64px, 7vw, 102px) 0;
+      background: var(--sv-surface);
+      position: relative;
+      overflow-x: clip;
+      scroll-margin-top: 132px;
+    }
+
+    .sv-band--soft {
+      background:
+        radial-gradient(ellipse 65% 50% at 88% 15%, rgba(16, 185, 129, 0.06), transparent 65%),
+        var(--sv-surface-soft);
+      border-top: 1px solid var(--sv-border-soft);
+      border-bottom: 1px solid var(--sv-border-soft);
+    }
+
+    .sv-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: clamp(34px, 5vw, 72px);
+      align-items: center;
+    }
+
+    .sv-split--reverse .sv-media-col { order: -1; }
+
+    .sv-chapter {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: var(--space-4);
+    }
+
+    .sv-chapter__num {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      background: linear-gradient(135deg, #064e3b, #059669);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    [data-theme="dark"] .sv-chapter__num {
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      color: #a7f3d0;
+    }
+
+    .sv-chapter__label {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #059669;
+    }
+
+    [data-theme="dark"] .sv-chapter__label { color: #6ee7b7; }
+
+    .sv-lead {
+      font-size: 0.96875rem;
+      color: var(--sv-ink-muted);
+      line-height: 1.72;
+      margin-bottom: var(--space-6);
+    }
+
+    /* Architectural Scope Matrix */
     .scope-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: var(--space-3);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
+
     .scope-item {
       display: flex;
-      align-items: flex-start;
-      gap: var(--space-3);
-      padding: 14px 16px;
-      background: var(--bg-secondary);
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-light);
-      transition: all var(--transition-fast);
+      align-items: center;
+      gap: 11px;
+      padding: 13px 15px;
+      background: var(--sv-surface-card);
+      border-radius: 14px;
+      border: 1px solid var(--sv-border);
+      box-shadow: var(--sv-shadow-card);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
     }
-    .bg-secondary .scope-item { background: var(--bg-primary); }
-    .scope-item:hover { border-color: var(--color-emerald); }
+
+    .scope-item::before {
+      content: '';
+      position: absolute;
+      inset-block: 10px;
+      inset-inline-start: 0;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: #10b981;
+      opacity: 0.7;
+      transition: opacity 0.24s ease;
+    }
+
+    [dir="rtl"] .scope-item::before { border-radius: 3px 0 0 3px; }
+
+    .scope-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--sv-border-strong);
+      box-shadow: var(--sv-shadow-hover);
+    }
+
+    .scope-item:hover::before { opacity: 1; }
+
     .scope-dot {
-      width: 8px;
-      height: 8px;
-      background: var(--color-emerald);
-      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(5, 150, 105, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
-      margin-top: 7px;
+      position: relative;
     }
-    .scope-text { font-size: var(--text-sm); font-weight: 600; color: var(--text-primary); }
+
+    .scope-dot::after {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #059669;
+    }
+
+    [data-theme="dark"] .scope-dot {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(110, 231, 183, 0.28);
+    }
+
+    [data-theme="dark"] .scope-dot::after { background: #6ee7b7; }
+
+    .scope-text {
+      font-family: var(--font-display);
+      font-size: 0.855rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .sv-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: var(--space-7);
+    }
+
+    /* Operational Scope Note Banner */
+    .sv-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 15px 18px;
+      border-radius: 15px;
+      background: var(--sv-surface-card);
+      border: 1px solid rgba(5, 150, 105, 0.24);
+      border-inline-start: 4px solid #059669;
+      margin-bottom: var(--space-6);
+      font-size: 0.845rem;
+      line-height: 1.62;
+      color: var(--sv-ink-muted);
+      box-shadow: var(--sv-shadow-card);
+    }
+
+    .sv-notice svg {
+      width: 19px;
+      height: 19px;
+      color: #059669;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .sv-notice strong { color: var(--text-primary); }
+
+    [data-theme="dark"] .sv-notice svg { color: #6ee7b7; }
+
+    /* Framed Service Visual Panel */
+    .sv-media-col { position: relative; }
+
+    .sv-media-col::before {
+      content: '';
+      position: absolute;
+      inset-block: 14px -12px;
+      inset-inline: 14px -12px;
+      border-radius: 28px;
+      border: 1.5px solid var(--sv-border-strong);
+      pointer-events: none;
+    }
+
+    .sv-split--reverse .sv-media-col::before {
+      inset-inline: -12px 14px;
+    }
+
+    .sv-media-frame {
+      position: relative;
+      padding: 8px;
+      background: var(--sv-surface-card);
+      border: 1px solid var(--sv-border);
+      border-radius: 26px;
+      box-shadow: var(--sv-shadow-frame);
+    }
+
+    .sv-media-box {
+      position: relative;
+      border-radius: 19px;
+      overflow: hidden;
+      aspect-ratio: 4 / 4.25;
+      cursor: pointer;
+    }
+
+    .sv-media-box::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(to top, rgba(4, 22, 15, 0.72) 0%, transparent 45%);
+    }
+
+    .sv-media-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sv-media-box:hover img { transform: scale(1.045); }
+
+    .sv-media-cap {
+      position: absolute;
+      inset-inline: 14px;
+      bottom: 14px;
+      z-index: 2;
+      padding: 12px 15px;
+      border-radius: 14px;
+      background: rgba(5, 26, 18, 0.86);
+      border: 1px solid rgba(110, 231, 183, 0.24);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .sv-media-cap__kicker {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-lime);
+      margin-bottom: 2px;
+    }
+
+    .sv-media-cap__title {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* ── Section 5: Cadence Ledger + 8-Sector Industries ── */
+    .sv-custom-head {
+      text-align: center;
+      max-width: 680px;
+      margin-inline: auto;
+      margin-bottom: clamp(34px, 5vw, 52px);
+    }
+
+    .sv-custom-head p {
+      font-size: 0.96875rem;
+      color: var(--sv-ink-muted);
+      line-height: 1.7;
+      margin: 0;
+    }
+
     .custom-freq-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: var(--space-4);
-      margin-bottom: var(--space-16);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: clamp(48px, 6vw, 72px);
     }
+
     .freq-card {
-      text-align: center;
-      padding: var(--space-6) var(--space-4);
-      background: var(--bg-primary);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      transition: all var(--transition-normal);
+      text-align: start;
+      padding: 20px 18px;
+      background: var(--sv-surface-card);
+      border: 1px solid var(--sv-border);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--sv-shadow-card);
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
     }
-    .freq-card:hover { border-color: var(--color-emerald); transform: translateY(-4px); box-shadow: var(--shadow-md); }
-    .freq-card--highlight { background: var(--color-forest); border-color: var(--color-forest); color: #FFFFFF; }
-    .freq-card--highlight h3 { color: #FFFFFF; }
-    .freq-card--highlight p { color: rgba(255, 255, 255, 0.78); }
-    @media (max-width: 1100px) { .custom-freq-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .freq-card:hover {
+      border-color: var(--sv-border-strong);
+      transform: translateY(-4px);
+      box-shadow: var(--sv-shadow-hover);
+    }
+
+    .freq-card__num {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      font-family: var(--font-display);
+      font-size: 0.6875rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #059669;
+      background: rgba(16, 185, 129, 0.1);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+    }
+
+    [data-theme="dark"] .freq-card__num {
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.16);
+    }
+
+    .freq-card h3 {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .freq-card p {
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: var(--sv-ink-muted);
+      margin: 0;
+    }
+
+    .freq-card--highlight {
+      background: linear-gradient(155deg, #072c1e 0%, #0d4430 100%);
+      border-color: rgba(163, 230, 53, 0.35);
+      box-shadow: 0 20px 44px -14px rgba(6, 40, 28, 0.36);
+    }
+
+    .freq-card--highlight .freq-card__num {
+      background: rgba(163, 230, 53, 0.18);
+      color: var(--color-lime);
+    }
+
+    .freq-card--highlight h3 { color: #ffffff; }
+    .freq-card--highlight p { color: rgba(236, 253, 245, 0.82); }
+
+    .sv-ind-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding-bottom: var(--space-5);
+      margin-bottom: var(--space-7);
+      border-bottom: 1px solid var(--sv-border);
+      flex-wrap: wrap;
+    }
+
+    .sv-ind-head__sub {
+      font-size: 0.875rem;
+      color: var(--sv-ink-muted);
+    }
+
+    .industry-grid {
+      counter-reset: ind;
+    }
+
+    .industry-card {
+      counter-increment: ind;
+      border: 1px solid var(--sv-border);
+      box-shadow: var(--sv-shadow-card);
+    }
+
+    .industry-card::before {
+      content: "0" counter(ind);
+      position: absolute;
+      top: 12px;
+      inset-inline-start: 12px;
+      z-index: 3;
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #ecfdf5;
+      background: rgba(5, 28, 19, 0.78);
+      border: 1px solid rgba(110, 231, 183, 0.26);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .industry-card-overlay {
+      background: linear-gradient(to top, rgba(4, 20, 14, 0.9) 0%, rgba(4, 20, 14, 0.42) 55%, transparent 100%);
+    }
+
+    /* ── Section 6: Sculpted Services CTA Canopy Card ── */
+    .cta-section.cta-section--services {
+      padding: clamp(56px, 6.5vw, 88px) 0 clamp(72px, 8vw, 104px);
+      background: var(--sv-surface);
+    }
+
+    .cta-section--services::before,
+    .cta-section--services::after {
+      display: none;
+    }
+
+    .sv-cta-box {
+      position: relative;
+      border-radius: 30px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 68% 85% at 18% 8%, rgba(16, 185, 129, 0.24), transparent 58%),
+        radial-gradient(ellipse 46% 60% at 88% 92%, rgba(163, 230, 53, 0.14), transparent 55%),
+        linear-gradient(135deg, #062b1c 0%, #052116 55%, #03150d 100%);
+      border: 1px solid rgba(110, 231, 183, 0.2);
+      padding: clamp(36px, 5vw, 66px) clamp(26px, 5vw, 62px);
+      display: grid;
+      grid-template-columns: 1.15fr auto;
+      gap: var(--space-8);
+      align-items: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 32px 64px -20px rgba(3, 22, 14, 0.42);
+    }
+
+    .sv-cta-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('../images/services-bg.jpg') center / cover no-repeat;
+      opacity: 0.11;
+      mix-blend-mode: luminosity;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .sv-cta-ring {
+      position: absolute;
+      inset-inline-end: -90px;
+      top: -110px;
+      width: 390px;
+      height: 390px;
+      border-radius: 50%;
+      border: 1px solid rgba(163, 230, 53, 0.18);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .sv-cta-ring::after {
+      content: '';
+      position: absolute;
+      inset: 42px;
+      border-radius: 50%;
+      border: 1px dashed rgba(110, 231, 183, 0.16);
+    }
+
+    .sv-cta-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 590px;
+      text-align: start;
+    }
+
+    .sv-cta-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3.1vw, 2.45rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-4);
+    }
+
+    .sv-cta-desc {
+      font-size: 1rem;
+      color: rgba(236, 253, 245, 0.84);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .sv-cta-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 12px;
+      list-style: none;
+      padding: 0;
+      margin: var(--space-6) 0 0;
+    }
+
+    .sv-cta-points li {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid rgba(110, 231, 183, 0.18);
+      font-size: 0.775rem;
+      font-weight: 500;
+      color: #ecfdf5;
+    }
+
+    .sv-cta-points li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #a3e635;
+      flex-shrink: 0;
+    }
+
+    .sv-cta-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      min-width: 236px;
+    }
+
+    .sv-cta-btn-lime,
+    .sv-cta-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 26px;
+      min-height: 52px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      transition: transform 0.24s ease, box-shadow 0.24s ease, background 0.24s ease, border-color 0.24s ease;
+    }
+
+    .sv-cta-btn-lime svg,
+    .sv-cta-btn-ghost svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+    .sv-cta-btn-lime {
+      background: var(--color-lime);
+      color: #052e16;
+      border-color: var(--color-lime);
+      box-shadow: 0 12px 28px -8px rgba(163, 230, 53, 0.45);
+    }
+
+    .sv-cta-btn-lime:hover {
+      background: #bef264;
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px -8px rgba(163, 230, 53, 0.58);
+    }
+
+    .sv-cta-btn-ghost {
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.26);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .sv-cta-btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.17);
+      border-color: rgba(255, 255, 255, 0.44);
+      transform: translateY(-2px);
+    }
+
+    /* ── Responsive Breakpoints ── */
+    @media (max-width: 1100px) {
+      .custom-freq-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 980px) {
+      .page-hero.sv-hero { min-height: auto; }
+      .sv-hero-grid,
+      .sv-split,
+      .sv-cta-box { grid-template-columns: 1fr; }
+      .sv-split--reverse .sv-media-col { order: 0; }
+      .sv-hero-stage::before,
+      .sv-media-col::before { display: none; }
+      .sv-hero-photo,
+      .sv-media-box { width: 100%; aspect-ratio: auto; height: clamp(230px, 44vw, 350px); }
+      .sv-cta-actions { flex-direction: row; flex-wrap: wrap; min-width: 0; }
+    }
+
     @media (max-width: 768px) {
       .scope-grid { grid-template-columns: 1fr; }
-      .custom-freq-grid { grid-template-columns: 1fr 1fr; }
+      .custom-freq-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media (max-width: 480px) { .custom-freq-grid { grid-template-columns: 1fr; } }
+
+    @media (max-width: 640px) {
+      .sv-hero-tiers,
+      .custom-freq-grid { grid-template-columns: 1fr; }
+      .sv-hero-photo,
+      .sv-media-box { height: 220px; }
+      .sv-cta-actions { flex-direction: column; width: 100%; }
+      .sv-cta-actions a { width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -257,27 +1174,68 @@
 <!-- ══════════════════════════════════════
      SECTION 1: SERVICES HERO
 ══════════════════════════════════════ -->
-<section class="page-hero page-hero--split" aria-label="Services Hero">
+<section class="page-hero sv-hero" aria-label="Services Hero">
   <div class="hero-bg">
     <img src="../images/services-bg.jpg" alt="CleanSphere commercial office team sanitizing desks and vacuuming carpets" loading="eager" />
   </div>
   <div class="overlay"></div>
-  <div class="hero-side-image">
-    <img src="../images/services-hero.jpg" alt="Trained CleanSphere specialist disinfecting a modern office workstation" loading="eager" style="object-position: 64% 22%" />
-  </div>
   <div class="geo-circle" style="width:520px;height:520px;top:-160px;left:-120px;border-color:rgba(140,207,178,0.09)"></div>
   <div class="container" style="position:relative;z-index:2">
-    <div>
-      <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span>Complete Service Catalogue</div>
-      <h1 class="hero-title" style="font-size:clamp(1.625rem,0.98rem + 2.5vw,3.35rem)">
-        Complete Cleaning Solutions for Modern Workplaces and Facilities.
-      </h1>
-      <p class="hero-subtitle">
-        Explore our structured office, commercial, industrial, housekeeping, deep cleaning, and customized facility maintenance services — all adapted to your site requirements.
-      </p>
-      <div class="hero-ctas">
-        <a href="contact.html#quote" class="btn btn--primary btn--lg">Request a Quote</a>
-        <a href="service-details.html" class="btn btn--ghost btn--lg">Inspect Service Details</a>
+    <div class="sv-hero-grid">
+      <div class="sv-hero-copy">
+        <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span>Complete Service Catalogue</div>
+        <h1 class="hero-title">
+          Complete Cleaning Solutions for <span class="accent">Modern Workplaces &amp; Facilities.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Explore our structured office, commercial, industrial, housekeeping, deep cleaning, and customized facility maintenance services — all adapted to your site requirements.
+        </p>
+        <div class="hero-ctas">
+          <a href="contact.html#quote" class="btn btn--primary btn--lg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Request a Quote
+          </a>
+          <a href="service-details.html" class="btn btn--ghost btn--lg">
+            Inspect Service Details
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+
+        <div class="sv-hero-tiers" aria-label="Primary service divisions">
+          <a href="#office" class="sv-hero-tier">
+            <span class="sv-hero-tier__idx">01 // Workplace</span>
+            <span class="sv-hero-tier__title">Office &amp; Commercial</span>
+          </a>
+          <a href="#industrial" class="sv-hero-tier">
+            <span class="sv-hero-tier__idx">02 // Heavy Care</span>
+            <span class="sv-hero-tier__title">Industrial Facilities</span>
+          </a>
+          <a href="#housekeeping" class="sv-hero-tier">
+            <span class="sv-hero-tier__idx">03 // Intensive</span>
+            <span class="sv-hero-tier__title">Housekeeping &amp; Deep</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="sv-hero-stage" aria-label="CleanSphere commercial facility workstation disinfection">
+        <div class="sv-hero-frame">
+          <div class="sv-hero-photo">
+            <img src="../images/services-hero.jpg" alt="Trained CleanSphere specialist disinfecting a modern office workstation" loading="eager" />
+            <span class="sv-hero-tag">
+              <span class="sv-hero-tag__dot" aria-hidden="true"></span>
+              6 Structured Divisions
+            </span>
+            <div class="sv-hero-plaque">
+              <div class="sv-hero-plaque__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              </div>
+              <div>
+                <span class="sv-hero-plaque__title">Site-Tailored Cleaning Plans</span>
+                <span class="sv-hero-plaque__sub">Coordinated around shift timings, floor traffic &amp; surface specs</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -287,10 +1245,10 @@
 <div class="services-subnav" aria-label="Service categories">
   <div class="container">
     <div class="services-subnav__list">
-      <a href="#office" class="services-subnav__link">Office &amp; Commercial</a>
-      <a href="#industrial" class="services-subnav__link">Industrial Cleaning</a>
-      <a href="#housekeeping" class="services-subnav__link">Housekeeping &amp; Deep Cleaning</a>
-      <a href="#custom" class="services-subnav__link">Custom Maintenance &amp; Industries</a>
+      <a href="#office" class="services-subnav__link"><span class="services-subnav__num">01</span>Office &amp; Commercial</a>
+      <a href="#industrial" class="services-subnav__link"><span class="services-subnav__num">02</span>Industrial Cleaning</a>
+      <a href="#housekeeping" class="services-subnav__link"><span class="services-subnav__num">03</span>Housekeeping &amp; Deep Cleaning</a>
+      <a href="#custom" class="services-subnav__link"><span class="services-subnav__num">04</span>Custom Maintenance &amp; Industries</a>
     </div>
   </div>
 </div>
@@ -298,35 +1256,46 @@
 <!-- ══════════════════════════════════════
      SECTION 2: OFFICE & COMMERCIAL CLEANING
 ══════════════════════════════════════ -->
-<section class="section" id="office" aria-label="Office and Commercial Cleaning">
+<section class="sv-band" id="office" aria-label="Office and Commercial Cleaning">
   <div class="container">
-    <div class="split-section">
+    <div class="sv-split">
       <div class="reveal reveal--left">
-        <span class="section-label">Workplace &amp; Commercial</span>
-        <h2 class="heading-md" style="margin-bottom:var(--space-5)">Office &amp; Commercial Cleaning</h2>
-        <p style="margin-bottom:var(--space-6)">
+        <div class="sv-chapter">
+          <span class="sv-chapter__num">01</span>
+          <span class="sv-chapter__label">Workplace &amp; Commercial</span>
+        </div>
+        <h2 class="heading-md" style="margin-bottom:var(--space-4)">Office &amp; Commercial Cleaning</h2>
+        <p class="sv-lead">
           Service frequency and scope are customized according to your facility size, occupancy, and operating hours — keeping both staff work areas and visitor-facing spaces consistently spotless.
         </p>
 
         <div class="scope-grid">
-          <div class="scope-item"><span class="scope-dot"></span><span class="scope-text">Daily Office Cleaning</span></div>
-          <div class="scope-item"><span class="scope-dot"></span><span class="scope-text">Scheduled Office Cleaning</span></div>
-          <div class="scope-item"><span class="scope-dot"></span><span class="scope-text">Workspace Cleaning</span></div>
-          <div class="scope-item"><span class="scope-dot"></span><span class="scope-text">Floor Cleaning</span></div>
-          <div class="scope-item"><span class="scope-dot"></span><span class="scope-text">Washroom Cleaning</span></div>
-          <div class="scope-item"><span class="scope-dot"></span><span class="scope-text">Common Area Cleaning</span></div>
-          <div class="scope-item"><span class="scope-dot"></span><span class="scope-text">Reception &amp; Meeting Room Cleaning</span></div>
-          <div class="scope-item"><span class="scope-dot"></span><span class="scope-text">Retail &amp; Commercial Space Cleaning</span></div>
+          <div class="scope-item"><span class="scope-dot" aria-hidden="true"></span><span class="scope-text">Daily Office Cleaning</span></div>
+          <div class="scope-item"><span class="scope-dot" aria-hidden="true"></span><span class="scope-text">Scheduled Office Cleaning</span></div>
+          <div class="scope-item"><span class="scope-dot" aria-hidden="true"></span><span class="scope-text">Workspace Cleaning</span></div>
+          <div class="scope-item"><span class="scope-dot" aria-hidden="true"></span><span class="scope-text">Floor Cleaning</span></div>
+          <div class="scope-item"><span class="scope-dot" aria-hidden="true"></span><span class="scope-text">Washroom Cleaning</span></div>
+          <div class="scope-item"><span class="scope-dot" aria-hidden="true"></span><span class="scope-text">Common Area Cleaning</span></div>
+          <div class="scope-item"><span class="scope-dot" aria-hidden="true"></span><span class="scope-text">Reception &amp; Meeting Room Cleaning</span></div>
+          <div class="scope-item"><span class="scope-dot" aria-hidden="true"></span><span class="scope-text">Retail &amp; Commercial Space Cleaning</span></div>
         </div>
 
-        <div style="display:flex;gap:var(--space-4);flex-wrap:wrap;margin-top:var(--space-8)">
+        <div class="sv-actions">
           <a href="service-details.html?service=office" class="btn btn--primary">Office Cleaning Details</a>
           <a href="service-details.html?service=commercial" class="btn btn--secondary">Commercial Details</a>
         </div>
       </div>
 
-      <div class="split-image reveal reveal--right" style="aspect-ratio:4/5">
-        <img src="../images/services-workplace.jpg" alt="Workplace and commercial cleaning" loading="lazy" data-lightbox="../images/services-workplace.jpg" />
+      <div class="sv-media-col reveal reveal--right">
+        <div class="sv-media-frame">
+          <div class="sv-media-box" data-lightbox="../images/services-workplace.jpg">
+            <img src="../images/services-workplace.jpg" alt="Workplace and commercial cleaning" loading="lazy" data-lightbox="../images/services-workplace.jpg" />
+            <div class="sv-media-cap">
+              <span class="sv-media-cap__kicker">01 // Workplace Care</span>
+              <span class="sv-media-cap__title">Desks, Meeting Suites &amp; Client Lobbies</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -335,38 +1304,49 @@
 <!-- ══════════════════════════════════════
      SECTION 3: INDUSTRIAL CLEANING
 ══════════════════════════════════════ -->
-<section class="section bg-secondary" id="industrial" aria-label="Industrial Cleaning">
+<section class="sv-band sv-band--soft" id="industrial" aria-label="Industrial Cleaning">
   <div class="container">
-    <div class="split-section reverse">
+    <div class="sv-split sv-split--reverse">
       <div class="reveal reveal--right">
-        <span class="section-label">Industrial Facilities</span>
-        <h2 class="heading-md" style="margin-bottom:var(--space-5)">Industrial Cleaning</h2>
-        <p style="margin-bottom:var(--space-5)">
+        <div class="sv-chapter">
+          <span class="sv-chapter__num">02</span>
+          <span class="sv-chapter__label">Industrial Facilities</span>
+        </div>
+        <h2 class="heading-md" style="margin-bottom:var(--space-4)">Industrial Cleaning</h2>
+        <p class="sv-lead" style="margin-bottom:var(--space-5)">
           CleanSphere supports warehouses, factories, and industrial premises with disciplined floor care and surrounding-area cleaning coordinated with facility management.
         </p>
 
-        <div class="demo-notice" style="margin-bottom:var(--space-6)">
+        <div class="sv-notice">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
           <div><strong>Operational Scope Note:</strong> Industrial cleaning services are subject to on-site assessment, safety requirements, and operational conditions. CleanSphere does not claim specialist hazardous-material or regulated industrial remediation certifications.</div>
         </div>
 
         <div class="scope-grid">
-          <div class="scope-item"><span class="scope-dot"></span><span class="scope-text">Factory Cleaning</span></div>
-          <div class="scope-item"><span class="scope-dot"></span><span class="scope-text">Warehouse Cleaning</span></div>
-          <div class="scope-item"><span class="scope-dot"></span><span class="scope-text">Production Area Cleaning</span></div>
-          <div class="scope-item"><span class="scope-dot"></span><span class="scope-text">Industrial Floor Cleaning</span></div>
-          <div class="scope-item"><span class="scope-dot"></span><span class="scope-text">Equipment Surrounding Area Cleaning</span></div>
-          <div class="scope-item"><span class="scope-dot"></span><span class="scope-text">Facility Deep Cleaning</span></div>
+          <div class="scope-item"><span class="scope-dot" aria-hidden="true"></span><span class="scope-text">Factory Cleaning</span></div>
+          <div class="scope-item"><span class="scope-dot" aria-hidden="true"></span><span class="scope-text">Warehouse Cleaning</span></div>
+          <div class="scope-item"><span class="scope-dot" aria-hidden="true"></span><span class="scope-text">Production Area Cleaning</span></div>
+          <div class="scope-item"><span class="scope-dot" aria-hidden="true"></span><span class="scope-text">Industrial Floor Cleaning</span></div>
+          <div class="scope-item"><span class="scope-dot" aria-hidden="true"></span><span class="scope-text">Equipment Surrounding Area Cleaning</span></div>
+          <div class="scope-item"><span class="scope-dot" aria-hidden="true"></span><span class="scope-text">Facility Deep Cleaning</span></div>
         </div>
 
-        <div style="display:flex;gap:var(--space-4);flex-wrap:wrap;margin-top:var(--space-8)">
+        <div class="sv-actions">
           <a href="service-details.html?service=industrial" class="btn btn--primary">Industrial Service Details</a>
           <a href="contact.html#visit" class="btn btn--secondary">Schedule Site Assessment</a>
         </div>
       </div>
 
-      <div class="split-image reveal reveal--left" style="aspect-ratio:4/5">
-        <img src="../images/services-industrial.jpg" alt="Industrial facilities cleaning" loading="lazy" data-lightbox="../images/services-industrial.jpg" />
+      <div class="sv-media-col reveal reveal--left">
+        <div class="sv-media-frame">
+          <div class="sv-media-box" data-lightbox="../images/services-industrial.jpg">
+            <img src="../images/services-industrial.jpg" alt="Industrial facilities cleaning" loading="lazy" data-lightbox="../images/services-industrial.jpg" />
+            <div class="sv-media-cap">
+              <span class="sv-media-cap__kicker">02 // Heavy Zones</span>
+              <span class="sv-media-cap__title">Warehouses, Aisles &amp; Utility Corridors</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -375,34 +1355,45 @@
 <!-- ══════════════════════════════════════
      SECTION 4: HOUSEKEEPING & DEEP CLEANING
 ══════════════════════════════════════ -->
-<section class="section" id="housekeeping" aria-label="Housekeeping and Deep Cleaning">
+<section class="sv-band" id="housekeeping" aria-label="Housekeeping and Deep Cleaning">
   <div class="container">
-    <div class="split-section">
+    <div class="sv-split">
       <div class="reveal reveal--left">
-        <span class="section-label">Upkeep &amp; Intensive Care</span>
-        <h2 class="heading-md" style="margin-bottom:var(--space-5)">Housekeeping &amp; Deep Cleaning</h2>
-        <p style="margin-bottom:var(--space-6)">
+        <div class="sv-chapter">
+          <span class="sv-chapter__num">03</span>
+          <span class="sv-chapter__label">Upkeep &amp; Intensive Care</span>
+        </div>
+        <h2 class="heading-md" style="margin-bottom:var(--space-4)">Housekeeping &amp; Deep Cleaning</h2>
+        <p class="sv-lead">
           Consistent general housekeeping maintains day-to-day comfort across shared washrooms and corridors, while intensive deep cleaning refreshes surfaces, corners, and fixtures periodically or on demand.
         </p>
 
         <div class="scope-grid">
-          <div class="scope-item"><span class="scope-dot"></span><span class="scope-text">General Housekeeping</span></div>
-          <div class="scope-item"><span class="scope-dot"></span><span class="scope-text">Washroom Maintenance</span></div>
-          <div class="scope-item"><span class="scope-dot"></span><span class="scope-text">Common Area Upkeep</span></div>
-          <div class="scope-item"><span class="scope-dot"></span><span class="scope-text">Deep Cleaning</span></div>
-          <div class="scope-item"><span class="scope-dot"></span><span class="scope-text">Floor Care</span></div>
-          <div class="scope-item"><span class="scope-dot"></span><span class="scope-text">Surface Cleaning</span></div>
-          <div class="scope-item" style="grid-column:1 / -1"><span class="scope-dot"></span><span class="scope-text">Scheduled Hygiene Maintenance &amp; Periodic Resets</span></div>
+          <div class="scope-item"><span class="scope-dot" aria-hidden="true"></span><span class="scope-text">General Housekeeping</span></div>
+          <div class="scope-item"><span class="scope-dot" aria-hidden="true"></span><span class="scope-text">Washroom Maintenance</span></div>
+          <div class="scope-item"><span class="scope-dot" aria-hidden="true"></span><span class="scope-text">Common Area Upkeep</span></div>
+          <div class="scope-item"><span class="scope-dot" aria-hidden="true"></span><span class="scope-text">Deep Cleaning</span></div>
+          <div class="scope-item"><span class="scope-dot" aria-hidden="true"></span><span class="scope-text">Floor Care</span></div>
+          <div class="scope-item"><span class="scope-dot" aria-hidden="true"></span><span class="scope-text">Surface Cleaning</span></div>
+          <div class="scope-item" style="grid-column:1 / -1"><span class="scope-dot" aria-hidden="true"></span><span class="scope-text">Scheduled Hygiene Maintenance &amp; Periodic Resets</span></div>
         </div>
 
-        <div style="display:flex;gap:var(--space-4);flex-wrap:wrap;margin-top:var(--space-8)">
+        <div class="sv-actions">
           <a href="service-details.html?service=housekeeping" class="btn btn--primary">Housekeeping Details</a>
           <a href="service-details.html?service=deep-cleaning" class="btn btn--secondary">Deep Cleaning Details</a>
         </div>
       </div>
 
-      <div class="split-image reveal reveal--right" style="aspect-ratio:4/5">
-        <img src="../images/services-housekeeping.jpg" alt="Housekeeping and deep cleaning" loading="lazy" data-lightbox="../images/services-housekeeping.jpg" />
+      <div class="sv-media-col reveal reveal--right">
+        <div class="sv-media-frame">
+          <div class="sv-media-box" data-lightbox="../images/services-housekeeping.jpg">
+            <img src="../images/services-housekeeping.jpg" alt="Housekeeping and deep cleaning" loading="lazy" data-lightbox="../images/services-housekeeping.jpg" />
+            <div class="sv-media-cap">
+              <span class="sv-media-cap__kicker">03 // Detailed Care</span>
+              <span class="sv-media-cap__title">Continuous Hygiene &amp; Surface Resets</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -411,39 +1402,48 @@
 <!-- ══════════════════════════════════════
      SECTION 5: CUSTOMIZED MAINTENANCE & INDUSTRIES
 ══════════════════════════════════════ -->
-<section class="section bg-secondary" id="custom" aria-label="Customized Maintenance and Industries">
+<section class="sv-band sv-band--soft" id="custom" aria-label="Customized Maintenance and Industries">
   <div class="container">
-    <div style="text-align:center;max-width:680px;margin-inline:auto;margin-bottom:clamp(36px,5vw,60px)">
+    <div class="sv-custom-head">
       <span class="section-label section-label--center reveal">Flexible Scheduling &amp; Applications</span>
-      <h2 class="heading-lg reveal reveal--delay-1">Customized Facility Maintenance &amp; Industries</h2>
+      <h2 class="heading-lg reveal reveal--delay-1" style="margin-bottom:var(--space-4)">Customized Facility Maintenance &amp; Industries</h2>
       <p class="reveal reveal--delay-2">Choose the cleaning rhythm that matches your building's activity across corporate, retail, hospitality, educational, healthcare, and industrial premises.</p>
     </div>
 
     <div class="custom-freq-grid">
       <div class="freq-card reveal">
-        <h3 style="font-size:var(--text-base);margin-bottom:var(--space-2)">Daily Cleaning</h3>
-        <p style="font-size:var(--text-xs);margin:0">Consistent everyday care for active offices and customer-facing sites.</p>
+        <span class="freq-card__num">01</span>
+        <h3>Daily Cleaning</h3>
+        <p>Consistent everyday care for active offices and customer-facing sites.</p>
       </div>
       <div class="freq-card reveal reveal--delay-1">
-        <h3 style="font-size:var(--text-base);margin-bottom:var(--space-2)">Weekly Cleaning</h3>
-        <p style="font-size:var(--text-xs);margin:0">Reliable routine upkeep tailored to moderate-traffic premises.</p>
+        <span class="freq-card__num">02</span>
+        <h3>Weekly Cleaning</h3>
+        <p>Reliable routine upkeep tailored to moderate-traffic premises.</p>
       </div>
       <div class="freq-card freq-card--highlight reveal reveal--delay-2">
-        <h3 style="font-size:var(--text-base);margin-bottom:var(--space-2)">Monthly Cleaning</h3>
-        <p style="font-size:var(--text-xs);margin:0">Planned periodic maintenance covering shared zones and floors.</p>
+        <span class="freq-card__num">03</span>
+        <h3>Monthly Cleaning</h3>
+        <p>Planned periodic maintenance covering shared zones and floors.</p>
       </div>
       <div class="freq-card reveal reveal--delay-3">
-        <h3 style="font-size:var(--text-base);margin-bottom:var(--space-2)">Scheduled Deep Cleaning</h3>
-        <p style="font-size:var(--text-xs);margin:0">Seasonal or periodic intensive resets beyond daily routines.</p>
+        <span class="freq-card__num">04</span>
+        <h3>Scheduled Deep Cleaning</h3>
+        <p>Seasonal or periodic intensive resets beyond daily routines.</p>
       </div>
       <div class="freq-card reveal reveal--delay-4">
-        <h3 style="font-size:var(--text-base);margin-bottom:var(--space-2)">Customized Plans</h3>
-        <p style="font-size:var(--text-xs);margin:0">Combined daily, weekly, and deep care shaped around your site.</p>
+        <span class="freq-card__num">05</span>
+        <h3>Customized Plans</h3>
+        <p>Combined daily, weekly, and deep care shaped around your site.</p>
       </div>
     </div>
 
-    <div style="text-align:center;margin-bottom:var(--space-8)">
-      <h3 class="heading-sm reveal">Industries We Support</h3>
+    <div class="sv-ind-head">
+      <div>
+        <span class="section-label" style="margin-bottom:var(--space-2)">Sector Applications</span>
+        <h3 class="heading-sm" style="margin:0">Industries We Support</h3>
+      </div>
+      <span class="sv-ind-head__sub">Structured cleaning scopes configured per building class</span>
     </div>
 
     <div class="industry-grid">
@@ -486,15 +1486,29 @@
 <!-- ══════════════════════════════════════
      SECTION 6: SERVICE ENQUIRY CTA
 ══════════════════════════════════════ -->
-<section class="section cta-section cta-section--services" aria-label="Service Enquiry CTA">
+<section class="cta-section cta-section--services" aria-label="Service Enquiry CTA">
   <div class="container">
-    <div class="cta-inner">
-      <span class="section-label section-label--center section-label--light" style="margin-bottom:var(--space-5)">Plan Your Service</span>
-      <h2 class="cta-title reveal">Tell Us About Your Facility. We'll Help Plan the Right Service.</h2>
-      <p class="cta-desc reveal reveal--delay-1">Share your square footage, facility type, and preferred cleaning schedule — or invite our team for an on-site walkthrough.</p>
-      <div class="cta-buttons reveal reveal--delay-2">
-        <a href="contact.html#quote" class="btn btn--primary btn--lg">Request a Quote</a>
-        <a href="contact.html#visit" class="btn btn--ghost btn--lg">Schedule a Site Visit</a>
+    <div class="sv-cta-box">
+      <div class="sv-cta-ring" aria-hidden="true"></div>
+      <div class="sv-cta-copy">
+        <span class="section-label section-label--light" style="margin-bottom:var(--space-4)">Plan Your Service</span>
+        <h2 class="sv-cta-title">Tell Us About Your Facility. We'll Help Plan the Right Service.</h2>
+        <p class="sv-cta-desc">Share your square footage, facility type, and preferred cleaning schedule — or invite our team for an on-site walkthrough.</p>
+        <ul class="sv-cta-points" aria-label="Planning highlights">
+          <li>Site Walkthrough Included</li>
+          <li>Flexible Frequency</li>
+          <li>Tailored Task Scope</li>
+        </ul>
+      </div>
+      <div class="sv-cta-actions">
+        <a href="contact.html#quote" class="sv-cta-btn-lime">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Request a Quote
+        </a>
+        <a href="contact.html#visit" class="sv-cta-btn-ghost">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Schedule a Site Visit
+        </a>
       </div>
     </div>
   </div>

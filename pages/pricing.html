@@ -15,52 +15,1138 @@
   <link rel="stylesheet" href="../css/footer.css" />
   <link rel="stylesheet" href="../css/components.css" />
   <style>
-    .tier-layout {
+    /* ========================================================================
+       PRICING PAGE — ARCHITECTURAL PACKAGE DOSSIERS & SCOPE MATRIX
+       Calibrated below flagship Home 2 showcase; aligned across Light/Dark/RTL
+       ======================================================================== */
+    :root {
+      --pr-surface: #ffffff;
+      --pr-surface-soft: #f3f8f5;
+      --pr-surface-card: #ffffff;
+      --pr-surface-muted: #f7fbf8;
+      --pr-border: rgba(6, 78, 59, 0.11);
+      --pr-border-soft: rgba(6, 78, 59, 0.07);
+      --pr-border-strong: rgba(5, 150, 105, 0.3);
+      --pr-ink-muted: #475e53;
+      --pr-shadow-card: 0 14px 36px -14px rgba(6, 78, 59, 0.09), 0 2px 8px rgba(6, 78, 59, 0.04);
+      --pr-shadow-hover: 0 24px 50px -16px rgba(6, 78, 59, 0.16), 0 6px 16px -4px rgba(5, 150, 105, 0.08);
+      --pr-shadow-featured: 0 28px 64px -16px rgba(4, 28, 19, 0.34);
+    }
+
+    [data-theme="dark"] {
+      --pr-surface: #07140f;
+      --pr-surface-soft: #0a1b14;
+      --pr-surface-card: #0e241b;
+      --pr-surface-muted: #112a20;
+      --pr-border: rgba(110, 231, 183, 0.14);
+      --pr-border-soft: rgba(110, 231, 183, 0.09);
+      --pr-border-strong: rgba(110, 231, 183, 0.34);
+      --pr-ink-muted: #a7c4b5;
+      --pr-shadow-card: 0 18px 40px -16px rgba(0, 0, 0, 0.45);
+      --pr-shadow-hover: 0 26px 54px -14px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(110, 231, 183, 0.16);
+      --pr-shadow-featured: 0 32px 68px -16px rgba(0, 0, 0, 0.65);
+    }
+
+    /* ── Section 1: Pricing Architectural Split Hero ── */
+    .page-hero.pr-hero {
+      min-height: clamp(620px, 82vh, 780px);
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(ellipse 68% 60% at 80% 24%, rgba(16, 185, 129, 0.2), transparent 62%),
+        radial-gradient(ellipse 50% 48% at 14% 88%, rgba(163, 230, 53, 0.08), transparent 60%),
+        linear-gradient(164deg, #061811 0%, #09271c 52%, #0d3627 100%);
+      border-bottom: 1px solid rgba(110, 231, 183, 0.18);
+      padding-top: calc(var(--nav-height) + clamp(22px, 3.2vw, 52px));
+      padding-bottom: clamp(44px, 5.5vw, 76px);
+    }
+
+    .page-hero.pr-hero::before {
+      background: radial-gradient(circle at 22% 28%, rgba(16, 185, 129, 0.14), transparent 52%);
+    }
+
+    .page-hero.pr-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(140, 207, 178, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(140, 207, 178, 0.028) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 76% 74% at 72% 46%, rgba(0, 0, 0, 0.85), transparent 72%);
+      -webkit-mask-image: radial-gradient(ellipse 76% 74% at 72% 46%, rgba(0, 0, 0, 0.85), transparent 72%);
+    }
+
+    .page-hero.pr-hero .hero-bg img {
+      opacity: 0.13;
+      filter: saturate(0.75) contrast(1.06);
+    }
+
+    .page-hero.pr-hero .overlay {
+      background: linear-gradient(125deg, rgba(5, 22, 15, 0.9) 0%, rgba(7, 32, 22, 0.72) 55%, rgba(6, 26, 18, 0.84) 100%);
+    }
+
+    .pr-hero-grid {
+      position: relative;
+      z-index: 2;
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: clamp(28px, 4vw, 56px);
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      gap: clamp(32px, 4.6vw, 68px);
       align-items: center;
     }
-    .tier-inclusions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-3);
+
+    .pr-hero-copy { min-width: 0; }
+
+    .pr-hero .hero-eyebrow {
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid rgba(110, 231, 183, 0.28);
+      color: #a7f3d0;
     }
-    .tier-inclusion-box {
-      padding: var(--space-4);
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      display: flex;
-      align-items: flex-start;
-      gap: var(--space-3);
-      font-size: var(--text-sm);
-      color: var(--text-primary);
+
+    .pr-hero .hero-title {
+      font-size: clamp(1.75rem, 1.1rem + 2.3vw, 3.3rem);
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      margin-bottom: var(--space-5);
+      color: #ffffff;
     }
-    .package-tier-card--featured .tier-inclusion-box {
+
+    .pr-hero .hero-title .accent {
+      background: linear-gradient(96deg, #a7f3d0 0%, #6ee7b7 52%, #bef264 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .pr-hero .hero-subtitle {
+      color: rgba(236, 253, 245, 0.84);
+      max-width: 550px;
+      margin-bottom: clamp(24px, 3vw, var(--space-8));
+    }
+
+    .pr-hero .hero-ctas .btn--primary {
+      background: linear-gradient(135deg, #22a073 0%, #158059 100%);
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 14px 30px -6px rgba(16, 185, 129, 0.38);
+    }
+
+    .pr-hero .hero-ctas .btn--primary:hover {
+      background: linear-gradient(135deg, #28b482 0%, #199166 100%);
+      transform: translateY(-2px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 18px 36px -6px rgba(16, 185, 129, 0.48);
+    }
+
+    .pr-hero .hero-ctas .btn--ghost {
       background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(140, 207, 178, 0.25);
-      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
-    .quote-pill {
+
+    .pr-hero .hero-ctas .btn--ghost:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(110, 231, 183, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .pr-hero-tiers {
+      margin-top: var(--space-8);
+      padding-top: var(--space-6);
+      border-top: 1px solid rgba(110, 231, 183, 0.16);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .pr-hero-tier {
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.068), rgba(255, 255, 255, 0.025));
+      border: 1px solid rgba(110, 231, 183, 0.16);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      text-decoration: none;
+      transition: border-color 0.24s ease, background 0.24s ease, transform 0.24s ease;
+    }
+
+    .pr-hero-tier:hover {
+      border-color: rgba(163, 230, 53, 0.4);
+      background: rgba(255, 255, 255, 0.095);
+      transform: translateY(-2px);
+    }
+
+    .pr-hero-tier__idx {
+      font-family: var(--font-display);
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--color-lime);
+      text-transform: uppercase;
+    }
+
+    .pr-hero-tier__title {
+      font-family: var(--font-display);
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .pr-hero-stage {
+      position: relative;
+      min-width: 0;
+    }
+
+    .pr-hero-stage::before {
+      content: '';
+      position: absolute;
+      inset-block: 14px -12px;
+      inset-inline: 14px -12px;
+      border-radius: 28px;
+      border: 1px solid rgba(110, 231, 183, 0.22);
+      pointer-events: none;
+    }
+
+    .pr-hero-frame {
+      position: relative;
+      padding: 10px;
+      border-radius: 26px;
+      background: linear-gradient(150deg, rgba(110, 231, 183, 0.22) 0%, rgba(255, 255, 255, 0.045) 55%, rgba(163, 230, 53, 0.16) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 32px 72px -12px rgba(2, 12, 8, 0.56);
+    }
+
+    .pr-hero-photo {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #071e15;
+      aspect-ratio: 4 / 3.85;
+    }
+
+    .pr-hero-photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(to top, rgba(4, 18, 13, 0.84) 0%, rgba(4, 18, 13, 0.14) 46%, rgba(4, 18, 13, 0.16) 100%);
+    }
+
+    .pr-hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 55%;
+      display: block;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pr-hero-frame:hover .pr-hero-photo img { transform: scale(1.03); }
+
+    .pr-hero-tag {
+      position: absolute;
+      top: 16px;
+      inset-inline-start: 16px;
+      z-index: 2;
       display: inline-flex;
       align-items: center;
-      gap: var(--space-2);
-      padding: 8px 16px;
-      border-radius: var(--radius-full);
-      background: var(--color-sage);
-      color: var(--color-forest);
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(5, 24, 16, 0.8);
+      border: 1px solid rgba(110, 231, 183, 0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ecfdf5;
       font-family: var(--font-display);
-      font-size: var(--text-xs);
+      font-size: 0.71rem;
       font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .pr-hero-tag__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-lime);
+      box-shadow: 0 0 8px rgba(163, 230, 53, 0.8);
+    }
+
+    .pr-hero-plaque {
+      position: absolute;
+      inset-inline: 16px;
+      bottom: 16px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 15px;
+      background: rgba(6, 24, 17, 0.84);
+      border: 1px solid rgba(110, 231, 183, 0.24);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 12px 28px rgba(0, 0, 0, 0.34);
+    }
+
+    .pr-hero-plaque__icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(110, 231, 183, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-lime);
+      flex-shrink: 0;
+    }
+
+    .pr-hero-plaque__icon svg { width: 18px; height: 18px; }
+
+    .pr-hero-plaque__title {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .pr-hero-plaque__sub {
+      display: block;
+      font-size: 0.77rem;
+      color: rgba(236, 253, 245, 0.78);
+      margin-top: 2px;
+    }
+
+    /* ── Sections 2–5 Shared Architectural Bands ── */
+    .pr-band {
+      padding: clamp(58px, 6.4vw, 94px) 0;
+      scroll-margin-top: 86px;
+    }
+
+    .pr-band--white {
+      background: var(--pr-surface);
+    }
+
+    .pr-band--sage {
+      background:
+        radial-gradient(ellipse 68% 52% at 88% 12%, rgba(16, 185, 129, 0.065), transparent 65%),
+        radial-gradient(ellipse 52% 45% at 10% 88%, rgba(163, 230, 53, 0.045), transparent 60%),
+        var(--pr-surface-soft);
+      border-top: 1px solid var(--pr-border-soft);
+      border-bottom: 1px solid var(--pr-border-soft);
+    }
+
+    .pr-tier-indexbar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
       margin-bottom: var(--space-5);
     }
-    .package-tier-card--featured .quote-pill {
-      background: var(--color-lime);
-      color: var(--color-charcoal);
+
+    .pr-tier-indexbar__label {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #059669;
+      white-space: nowrap;
     }
-    @media (max-width: 900px) { .tier-layout { grid-template-columns: 1fr; } }
-    @media (max-width: 560px) { .tier-inclusions { grid-template-columns: 1fr; } }
+
+    [data-theme="dark"] .pr-tier-indexbar__label {
+      color: #6ee7b7;
+    }
+
+    .pr-tier-indexbar__rule {
+      flex: 1;
+      height: 1px;
+      background: var(--pr-border);
+    }
+
+    .pr-tier-indexbar__tag {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--pr-ink-muted);
+      white-space: nowrap;
+    }
+
+    /* ── Sculpted Package Tier Dossier Cards ── */
+    .package-tier-card.pr-tier-card {
+      position: relative;
+      background: var(--pr-surface-card);
+      border: 1px solid var(--pr-border);
+      border-radius: 26px;
+      padding: clamp(26px, 4vw, 46px);
+      box-shadow: var(--pr-shadow-card);
+      overflow: hidden;
+      transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease;
+    }
+
+    .package-tier-card.pr-tier-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      inset-inline: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #059669 0%, #10b981 55%, #a3e635 100%);
+    }
+
+    .package-tier-card.pr-tier-card:hover {
+      border-color: var(--pr-border-strong);
+      box-shadow: var(--pr-shadow-hover);
+    }
+
+    .package-tier-card.pr-tier-card--featured {
+      background:
+        radial-gradient(ellipse 74% 80% at 92% 10%, rgba(16, 185, 129, 0.22), transparent 58%),
+        radial-gradient(ellipse 50% 62% at 8% 92%, rgba(163, 230, 53, 0.1), transparent 56%),
+        linear-gradient(148deg, #062b1c 0%, #052116 58%, #03150e 100%);
+      border-color: rgba(110, 231, 183, 0.26);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), var(--pr-shadow-featured);
+      color: #ffffff;
+    }
+
+    .package-tier-card.pr-tier-card--featured::before {
+      background: linear-gradient(90deg, #6ee7b7 0%, #a3e635 60%, #bef264 100%);
+      height: 3px;
+    }
+
+    .package-tier-card.pr-tier-card--featured:hover {
+      border-color: rgba(163, 230, 53, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 34px 72px -18px rgba(2, 18, 11, 0.55);
+    }
+
+    .pr-tier-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.16fr);
+      gap: clamp(26px, 4vw, 52px);
+      align-items: start;
+    }
+
+    .pr-tier-lead { min-width: 0; }
+
+    .pr-tier-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: var(--space-4);
+    }
+
+    .pr-tier-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 9px;
+      background: rgba(5, 150, 105, 0.1);
+      border: 1px solid rgba(5, 150, 105, 0.22);
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      font-variant-numeric: tabular-nums;
+      color: #047857;
+    }
+
+    [data-theme="dark"] .pr-tier-num {
+      background: rgba(110, 231, 183, 0.14);
+      border-color: rgba(110, 231, 183, 0.28);
+      color: #6ee7b7;
+    }
+
+    .pr-tier-card--featured .pr-tier-num {
+      background: rgba(163, 230, 53, 0.16);
+      border-color: rgba(163, 230, 53, 0.36);
+      color: #bef264;
+    }
+
+    .pr-tier-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: var(--pr-surface-muted);
+      border: 1px solid var(--pr-border);
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+    }
+
+    .pr-tier-card--featured .pr-tier-eyebrow {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(163, 230, 53, 0.34);
+      color: #ecfdf5;
+    }
+
+    .pr-tier-title {
+      font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-3);
+      color: var(--text-primary);
+    }
+
+    .pr-tier-card--featured .pr-tier-title {
+      color: #ffffff;
+    }
+
+    .pr-tier-desc {
+      font-size: 0.97rem;
+      line-height: 1.72;
+      color: var(--pr-ink-muted);
+      margin-bottom: var(--space-5);
+    }
+
+    .pr-tier-card--featured .pr-tier-desc {
+      color: rgba(236, 253, 245, 0.84);
+    }
+
+    .pr-quote-pill {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: var(--pr-surface-muted);
+      border: 1px solid var(--pr-border);
+      font-size: 0.81rem;
+      line-height: 1.48;
+      color: var(--pr-ink-muted);
+      margin-bottom: var(--space-6);
+    }
+
+    .pr-quote-pill strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .pr-quote-pill svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      color: #059669;
+      margin-top: 2px;
+    }
+
+    [data-theme="dark"] .pr-quote-pill svg {
+      color: #6ee7b7;
+    }
+
+    .pr-tier-card--featured .pr-quote-pill {
+      background: rgba(255, 255, 255, 0.075);
+      border-color: rgba(110, 231, 183, 0.22);
+      color: rgba(236, 253, 245, 0.86);
+    }
+
+    .pr-tier-card--featured .pr-quote-pill svg {
+      color: var(--color-lime);
+    }
+
+    .pr-tier-cta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px 20px;
+    }
+
+    .pr-btn-tier,
+    .pr-btn-lime {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 24px;
+      min-height: 48px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.24s ease, box-shadow 0.24s ease, background 0.24s ease;
+    }
+
+    .pr-btn-tier svg,
+    .pr-btn-lime svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      transition: transform 0.22s ease;
+    }
+
+    .pr-btn-tier:hover svg,
+    .pr-btn-lime:hover svg { transform: translateX(3px); }
+    [dir="rtl"] .pr-btn-tier:hover svg,
+    [dir="rtl"] .pr-btn-lime:hover svg { transform: translateX(-3px); }
+
+    .pr-btn-lime {
+      background: var(--color-lime);
+      color: #052e16;
+      border: 1px solid var(--color-lime);
+      box-shadow: 0 12px 28px -8px rgba(163, 230, 53, 0.44);
+    }
+
+    .pr-btn-lime:hover {
+      background: #bef264;
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px -8px rgba(163, 230, 53, 0.56);
+    }
+
+    .pr-tier-compare-link {
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #059669;
+      text-decoration: none;
+      padding: 6px 2px;
+      transition: color 0.2s ease;
+    }
+
+    .pr-tier-compare-link:hover { color: #047857; text-decoration: underline; text-underline-offset: 4px; }
+    [data-theme="dark"] .pr-tier-compare-link { color: #6ee7b7; }
+    [data-theme="dark"] .pr-tier-compare-link:hover { color: #a7f3d0; }
+    .pr-tier-card--featured .pr-tier-compare-link { color: rgba(236, 253, 245, 0.84); }
+    .pr-tier-card--featured .pr-tier-compare-link:hover { color: var(--color-lime); }
+
+    /* Right column checklist */
+    .pr-tier-scope { min-width: 0; }
+
+    .pr-scope-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--pr-border-soft);
+    }
+
+    .pr-tier-card--featured .pr-scope-head {
+      border-bottom-color: rgba(110, 231, 183, 0.16);
+    }
+
+    .pr-scope-head__label {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--pr-ink-muted);
+    }
+
+    .pr-tier-card--featured .pr-scope-head__label {
+      color: rgba(236, 253, 245, 0.75);
+    }
+
+    .pr-scope-head__count {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.1);
+      color: #047857;
+    }
+
+    [data-theme="dark"] .pr-scope-head__count {
+      background: rgba(110, 231, 183, 0.15);
+      color: #6ee7b7;
+    }
+
+    .pr-tier-card--featured .pr-scope-head__count {
+      background: rgba(163, 230, 53, 0.16);
+      color: #bef264;
+    }
+
+    .pr-tier-inclusions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .pr-inclusion-tile {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 14px 15px;
+      border-radius: 15px;
+      background: var(--pr-surface-muted);
+      border: 1px solid var(--pr-border-soft);
+      font-size: 0.87rem;
+      line-height: 1.5;
+      color: var(--text-primary);
+      transition: border-color 0.22s ease, transform 0.22s ease, background 0.22s ease;
+    }
+
+    .pr-inclusion-tile:hover {
+      border-color: var(--pr-border-strong);
+      transform: translateY(-2px);
+    }
+
+    .pr-inclusion-tile--wide {
+      grid-column: 1 / -1;
+    }
+
+    .pr-inclusion-tile__seal {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.13);
+      border: 1px solid rgba(5, 150, 105, 0.22);
+      color: #059669;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    [data-theme="dark"] .pr-inclusion-tile__seal {
+      color: #6ee7b7;
+      border-color: rgba(110, 231, 183, 0.28);
+    }
+
+    .pr-inclusion-tile__seal svg { width: 13px; height: 13px; }
+
+    .pr-tier-card--featured .pr-inclusion-tile {
+      background: rgba(255, 255, 255, 0.065);
+      border-color: rgba(110, 231, 183, 0.16);
+      color: #ecfdf5;
+    }
+
+    .pr-tier-card--featured .pr-inclusion-tile:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(163, 230, 53, 0.36);
+    }
+
+    .pr-tier-card--featured .pr-inclusion-tile__seal {
+      background: rgba(163, 230, 53, 0.18);
+      border-color: rgba(163, 230, 53, 0.34);
+      color: #bef264;
+    }
+
+    /* ── Section 5: Elevated Package Comparison Matrix ── */
+    .pr-compare-head {
+      text-align: center;
+      max-width: 660px;
+      margin-inline: auto;
+      margin-bottom: var(--space-8);
+    }
+
+    .pr-compare-head .heading-lg {
+      margin-bottom: var(--space-3);
+    }
+
+    .pr-compare-head p {
+      color: var(--pr-ink-muted);
+      font-size: 0.98rem;
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    .pr-compare-hint {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--pr-surface-card);
+      border: 1px solid var(--pr-border);
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--pr-ink-muted);
+    }
+
+    .compare-table-wrap.pr-compare-wrap {
+      border-radius: 24px;
+      border: 1px solid var(--pr-border);
+      background: var(--pr-surface-card);
+      box-shadow: var(--pr-shadow-card);
+      overflow-x: auto;
+    }
+
+    .compare-table.pr-compare-table {
+      width: 100%;
+      min-width: 740px;
+      border-collapse: collapse;
+    }
+
+    .compare-table.pr-compare-table th,
+    .compare-table.pr-compare-table td {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--pr-border-soft);
+      vertical-align: middle;
+    }
+
+    .compare-table.pr-compare-table th:first-child,
+    .compare-table.pr-compare-table td:first-child {
+      text-align: start;
+      min-width: 220px;
+    }
+
+    .compare-table.pr-compare-table th:not(:first-child),
+    .compare-table.pr-compare-table td:not(:first-child) {
+      text-align: center;
+    }
+
+    .compare-table.pr-compare-table thead th {
+      background: var(--pr-surface-muted);
+      color: var(--text-primary);
+      padding-block: 18px;
+      border-bottom: 1px solid var(--pr-border);
+    }
+
+    .pr-th-kicker {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #059669;
+      margin-bottom: 4px;
+    }
+
+    [data-theme="dark"] .pr-th-kicker { color: #6ee7b7; }
+
+    .pr-th-name {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      text-transform: none;
+    }
+
+    .compare-table.pr-compare-table thead th.featured-col {
+      background: linear-gradient(155deg, #064e3b 0%, #053526 100%);
+      color: #ffffff;
+      box-shadow: inset 0 3px 0 #a3e635;
+      border-inline: 1px solid rgba(110, 231, 183, 0.25);
+    }
+
+    .compare-table.pr-compare-table thead th.featured-col .pr-th-kicker {
+      color: var(--color-lime);
+    }
+
+    .compare-table.pr-compare-table td.pr-featured-cell {
+      background: rgba(16, 185, 129, 0.045);
+      border-inline: 1px solid rgba(5, 150, 105, 0.13);
+    }
+
+    [data-theme="dark"] .compare-table.pr-compare-table td.pr-featured-cell {
+      background: rgba(110, 231, 183, 0.055);
+      border-inline: 1px solid rgba(110, 231, 183, 0.15);
+    }
+
+    .compare-table.pr-compare-table tbody tr:hover td {
+      background: var(--pr-surface-muted);
+    }
+
+    .compare-table.pr-compare-table tbody tr:hover td.pr-featured-cell {
+      background: rgba(16, 185, 129, 0.085);
+    }
+
+    .compare-table.pr-compare-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pr-row-feature {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .pr-cell-pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--pr-surface-muted);
+      border: 1px solid var(--pr-border);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--pr-ink-muted);
+      line-height: 1.35;
+    }
+
+    .pr-table-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--pr-surface-muted);
+      border: 1px solid var(--pr-border-strong);
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #047857;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.22s ease;
+    }
+
+    [data-theme="dark"] .pr-table-btn { color: #6ee7b7; }
+
+    .pr-table-btn:hover {
+      background: #059669;
+      border-color: #059669;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .pr-table-btn--featured {
+      background: linear-gradient(135deg, #064e3b, #059669);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 8px 18px -6px rgba(5, 150, 105, 0.4);
+    }
+
+    [data-theme="dark"] .pr-table-btn--featured {
+      background: var(--color-lime);
+      color: #052e16;
+    }
+
+    .pr-table-btn--featured:hover {
+      background: linear-gradient(135deg, #05644a, #10b981);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .pr-table-btn--featured:hover {
+      background: #bef264;
+      color: #052e16;
+    }
+
+    /* ── Section 6: Sculpted Pricing CTA Canopy Card ── */
+    .cta-section.cta-section--pricing {
+      padding: clamp(56px, 6.5vw, 88px) 0 clamp(72px, 8vw, 104px);
+      background: var(--pr-surface);
+    }
+
+    .cta-section--pricing::before,
+    .cta-section--pricing::after { display: none; }
+
+    .pr-cta-box {
+      position: relative;
+      border-radius: 30px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 68% 85% at 18% 8%, rgba(16, 185, 129, 0.24), transparent 58%),
+        radial-gradient(ellipse 46% 60% at 88% 92%, rgba(163, 230, 53, 0.14), transparent 55%),
+        linear-gradient(135deg, #062b1c 0%, #052116 55%, #03150d 100%);
+      border: 1px solid rgba(110, 231, 183, 0.2);
+      padding: clamp(36px, 5vw, 66px) clamp(26px, 5vw, 62px);
+      display: grid;
+      grid-template-columns: 1.15fr auto;
+      gap: var(--space-8);
+      align-items: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 32px 64px -20px rgba(3, 22, 14, 0.42);
+    }
+
+    .pr-cta-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('../images/pricing-bg.jpg') center / cover no-repeat;
+      opacity: 0.11;
+      mix-blend-mode: luminosity;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .pr-cta-ring {
+      position: absolute;
+      inset-inline-end: -90px;
+      top: -110px;
+      width: 390px;
+      height: 390px;
+      border-radius: 50%;
+      border: 1px solid rgba(163, 230, 53, 0.18);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .pr-cta-ring::after {
+      content: '';
+      position: absolute;
+      inset: 42px;
+      border-radius: 50%;
+      border: 1px dashed rgba(110, 231, 183, 0.16);
+    }
+
+    .pr-cta-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 590px;
+      text-align: start;
+    }
+
+    .pr-cta-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3.1vw, 2.45rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-4);
+    }
+
+    .pr-cta-desc {
+      font-size: 1rem;
+      color: rgba(236, 253, 245, 0.84);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .pr-cta-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 12px;
+      list-style: none;
+      padding: 0;
+      margin: var(--space-6) 0 0;
+    }
+
+    .pr-cta-points li {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid rgba(110, 231, 183, 0.18);
+      font-size: 0.775rem;
+      font-weight: 500;
+      color: #ecfdf5;
+    }
+
+    .pr-cta-points li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #a3e635;
+      flex-shrink: 0;
+    }
+
+    .pr-cta-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      min-width: 244px;
+    }
+
+    .pr-cta-btn-lime,
+    .pr-cta-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 26px;
+      min-height: 52px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      transition: transform 0.24s ease, box-shadow 0.24s ease, background 0.24s ease, border-color 0.24s ease;
+    }
+
+    .pr-cta-btn-lime svg,
+    .pr-cta-btn-ghost svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+    .pr-cta-btn-lime {
+      background: var(--color-lime);
+      color: #052e16;
+      border-color: var(--color-lime);
+      box-shadow: 0 12px 28px -8px rgba(163, 230, 53, 0.45);
+    }
+
+    .pr-cta-btn-lime:hover {
+      background: #bef264;
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px -8px rgba(163, 230, 53, 0.58);
+    }
+
+    .pr-cta-btn-ghost {
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.26);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .pr-cta-btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.17);
+      border-color: rgba(255, 255, 255, 0.44);
+      transform: translateY(-2px);
+    }
+
+    /* ── Responsive Breakpoints ── */
+    @media (max-width: 980px) {
+      .page-hero.pr-hero { min-height: auto; }
+      .pr-hero-grid,
+      .pr-tier-layout,
+      .pr-cta-box { grid-template-columns: 1fr; }
+      .pr-hero-stage::before { display: none; }
+      .pr-hero-photo { width: 100%; aspect-ratio: auto; height: clamp(230px, 44vw, 350px); }
+      .pr-cta-actions { flex-direction: row; flex-wrap: wrap; min-width: 0; }
+    }
+
+    @media (max-width: 768px) {
+      .pr-compare-hint { display: inline-flex; }
+      .pr-compare-head { text-align: center; }
+    }
+
+    @media (max-width: 640px) {
+      .pr-hero-tiers {
+        grid-template-columns: 1fr;
+        gap: 7px;
+        margin-top: var(--space-5);
+        padding-top: var(--space-4);
+      }
+      .pr-hero-tier {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 9px 14px;
+      }
+      .pr-tier-inclusions { grid-template-columns: 1fr; }
+      .pr-inclusion-tile--wide { grid-column: auto; }
+      .pr-hero-photo { height: 220px; }
+      .pr-tier-indexbar__tag { display: none; }
+      .compare-table.pr-compare-table { min-width: 620px; }
+      .compare-table.pr-compare-table th,
+      .compare-table.pr-compare-table td { padding: 12px 13px; }
+      .compare-table.pr-compare-table th:first-child,
+      .compare-table.pr-compare-table td:first-child { min-width: 136px; max-width: 150px; }
+      .pr-cta-actions { flex-direction: column; width: 100%; }
+      .pr-cta-actions a { width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -226,87 +1312,51 @@
 <!-- ══════════════════════════════════════
      SECTION 1: PRICING HERO
 ══════════════════════════════════════ -->
-<section class="page-hero page-hero--split" aria-label="Pricing Hero">
+<section class="page-hero pr-hero" aria-label="Pricing Hero">
   <div class="hero-bg">
-    <img src="../images/pricing-bg.jpg" alt="CleanSphere commercial team servicing corporate office carpets, glass, and floors" loading="eager" />
+    <img src="../images/pricing-bg.jpg" alt="CleanSphere commercial facility maintenance specialists on site" loading="eager" />
   </div>
   <div class="overlay"></div>
-  <div class="hero-side-image">
-    <img src="../images/pricing-hero.jpg" alt="CleanSphere personnel in safety vests detailing polished stone lobby floors" loading="eager" style="object-position: center 55%" />
-  </div>
-  <div class="geo-circle" style="width:540px;height:540px;top:-160px;left:-120px;border-color:rgba(140,207,178,0.09)"></div>
+  <div class="geo-circle" style="width:500px;height:500px;top:-160px;left:-120px;border-color:rgba(140,207,178,0.08)"></div>
   <div class="container" style="position:relative;z-index:2">
-    <div>
-      <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span>Cleaning Packages &amp; Plans</div>
-      <h1 class="hero-title" style="font-size:clamp(1.625rem,0.98rem + 2.5vw,3.35rem)">
-        Flexible Cleaning Plans for Every Facility.
-      </h1>
-      <p class="hero-subtitle">
-        Pricing depends on facility size, service type, cleaning frequency, location, and required scope. Explore our configurable package tiers below and request a custom quotation tailored to your site.
-      </p>
-      <div class="hero-ctas">
-        <a href="contact.html#quote" class="btn btn--primary btn--lg">Request a Quote</a>
-        <a href="#compare" class="btn btn--ghost btn--lg">Compare Packages</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════════════════════════
-     SECTION 2: ESSENTIAL CLEANING PACKAGE
-══════════════════════════════════════ -->
-<section class="section" id="essential" aria-label="Essential Cleaning Package">
-  <div class="container">
-    <div class="package-tier-card reveal">
-      <div class="tier-layout">
-        <div>
-          <span class="quote-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Tier 01 | Routine Foundation</span>
-          <h2 class="heading-md" style="margin-bottom:var(--space-4)">Essential Cleaning Package</h2>
-          <p style="margin-bottom:var(--space-6)">
-            A configurable option designed for smaller offices and straightforward commercial workspaces requiring dependable routine cleaning without unnecessary complexity.
-          </p>
-          <p style="font-size:var(--text-xs);color:var(--text-muted);margin-bottom:var(--space-6)">
-            Actual inclusions and schedule depend on site assessment and agreed scope.
-          </p>
-          <a href="contact.html#quote" class="btn btn--primary">Request a Quote</a>
+    <div class="pr-hero-grid">
+      <div class="pr-hero-copy">
+        <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span>Cleaning Packages & Plans</div>
+        <h1 class="hero-title">Flexible Cleaning Plans <span class="accent">for Every Facility.</span></h1>
+        <p class="hero-subtitle">Pricing depends on facility size, service type, cleaning frequency, location, and required scope. Explore our configurable package tiers below and request a custom quotation tailored to your site.</p>
+        <div class="hero-ctas">
+          <a href="contact.html#quote" class="btn btn--primary btn--lg">Request a Quote</a>
+          <a href="#compare" class="btn btn--ghost btn--lg">Compare Packages</a>
         </div>
-
-        <div class="tier-inclusions">
-          <div class="tier-inclusion-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-emerald)" stroke-width="2" style="flex-shrink:0;margin-top:2px"><polyline points="20 6 9 17 4 12"/></svg><span>General cleaning across main work zones</span></div>
-          <div class="tier-inclusion-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-emerald)" stroke-width="2" style="flex-shrink:0;margin-top:2px"><polyline points="20 6 9 17 4 12"/></svg><span>Basic workspace surface &amp; desk wiping</span></div>
-          <div class="tier-inclusion-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-emerald)" stroke-width="2" style="flex-shrink:0;margin-top:2px"><polyline points="20 6 9 17 4 12"/></svg><span>Common area &amp; entryway upkeep</span></div>
-          <div class="tier-inclusion-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-emerald)" stroke-width="2" style="flex-shrink:0;margin-top:2px"><polyline points="20 6 9 17 4 12"/></svg><span>Scheduled service visits (weekly / custom)</span></div>
+        <div class="pr-hero-tiers" aria-label="Package Tier Jump Links">
+          <a href="#essential" class="pr-hero-tier">
+            <span class="pr-hero-tier__idx">Tier 01</span>
+            <span class="pr-hero-tier__title">Essential Cleaning</span>
+          </a>
+          <a href="#professional" class="pr-hero-tier">
+            <span class="pr-hero-tier__idx">Tier 02</span>
+            <span class="pr-hero-tier__title">Professional Cleaning</span>
+          </a>
+          <a href="#comprehensive" class="pr-hero-tier">
+            <span class="pr-hero-tier__idx">Tier 03</span>
+            <span class="pr-hero-tier__title">Comprehensive Facility</span>
+          </a>
         </div>
       </div>
-    </div>
-  </div>
-</section>
 
-<!-- ══════════════════════════════════════
-     SECTION 3: PROFESSIONAL CLEANING PACKAGE
-══════════════════════════════════════ -->
-<section class="section bg-secondary" id="professional" aria-label="Professional Cleaning Package">
-  <div class="container">
-    <div class="package-tier-card package-tier-card--featured reveal">
-      <div class="tier-layout">
-        <div>
-          <span class="quote-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Tier 02 | Commercial Standard</span>
-          <h2 class="heading-md" style="margin-bottom:var(--space-4)">Professional Cleaning Package</h2>
-          <p style="margin-bottom:var(--space-6)">
-            A configurable package built for active corporate offices, retail spaces, and customer-facing properties needing consistent workplace care, washroom maintenance, and flexible scheduling.
-          </p>
-          <p style="font-size:var(--text-xs);color:rgba(255,255,255,0.68);margin-bottom:var(--space-6)">
-            Actual inclusions and service cadence depend on site assessment and agreed scope.
-          </p>
-          <a href="contact.html#quote" class="btn btn--primary" style="background:var(--color-lime);color:var(--color-charcoal)">Request a Quote</a>
-        </div>
-
-        <div class="tier-inclusions">
-          <div class="tier-inclusion-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8CCFB2" stroke-width="2" style="flex-shrink:0;margin-top:2px"><polyline points="20 6 9 17 4 12"/></svg><span>Routine office &amp; workstation cleaning</span></div>
-          <div class="tier-inclusion-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8CCFB2" stroke-width="2" style="flex-shrink:0;margin-top:2px"><polyline points="20 6 9 17 4 12"/></svg><span>Floor &amp; surface care across zones</span></div>
-          <div class="tier-inclusion-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8CCFB2" stroke-width="2" style="flex-shrink:0;margin-top:2px"><polyline points="20 6 9 17 4 12"/></svg><span>Washroom cleaning &amp; hygiene upkeep</span></div>
-          <div class="tier-inclusion-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8CCFB2" stroke-width="2" style="flex-shrink:0;margin-top:2px"><polyline points="20 6 9 17 4 12"/></svg><span>Common area &amp; reception maintenance</span></div>
-          <div class="tier-inclusion-box" style="grid-column:1 / -1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8CCFB2" stroke-width="2" style="flex-shrink:0;margin-top:2px"><polyline points="20 6 9 17 4 12"/></svg><span>Customized scheduling (daily, multi-day weekly, or tailored shifts)</span></div>
+      <div class="pr-hero-stage">
+        <div class="pr-hero-frame">
+          <div class="pr-hero-photo">
+            <img src="../images/pricing-hero.jpg" alt="CleanSphere commercial floor cleaning specialists in a bright modern glass atrium" style="object-position:center 55%" loading="eager" />
+            <span class="pr-hero-tag"><span class="pr-hero-tag__dot"></span>Custom Quote Framework</span>
+            <div class="pr-hero-plaque">
+              <div class="pr-hero-plaque__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h4"/></svg></div>
+              <div>
+                <span class="pr-hero-plaque__title">Site-Assessed Proposals</span>
+                <span class="pr-hero-plaque__sub">Structured by square footage, scope &amp; frequency</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -314,30 +1364,55 @@
 </section>
 
 <!-- ══════════════════════════════════════
-     SECTION 4: COMPREHENSIVE FACILITY PACKAGE
+     TIER 01: ESSENTIAL CLEANING PACKAGE
 ══════════════════════════════════════ -->
-<section class="section" id="comprehensive" aria-label="Comprehensive Facility Package">
+<section class="pr-band pr-band--white" id="essential" aria-labelledby="tier-essential-title">
   <div class="container">
-    <div class="package-tier-card reveal">
-      <div class="tier-layout">
-        <div>
-          <span class="quote-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Tier 03 | Full Facility Program</span>
-          <h2 class="heading-md" style="margin-bottom:var(--space-4)">Comprehensive Facility Package</h2>
-          <p style="margin-bottom:var(--space-6)">
-            Designed for larger buildings, multi-zone sites, and industrial or warehouse facilities requiring coordinated cleaning schedules, periodic deep cleaning, and ongoing maintenance oversight.
-          </p>
-          <p style="font-size:var(--text-xs);color:var(--text-muted);margin-bottom:var(--space-6)">
-            <strong>Important:</strong> Actual inclusions depend on site assessment, safety requirements, and agreed scope.
-          </p>
-          <a href="contact.html#visit" class="btn btn--primary">Arrange Site Assessment &amp; Quote</a>
+    <div class="pr-tier-indexbar">
+      <span class="pr-tier-indexbar__label">Program Tier 01 // Foundation Care</span>
+      <span class="pr-tier-indexbar__rule" aria-hidden="true"></span>
+      <span class="pr-tier-indexbar__tag">Site-Assessed Quotation</span>
+    </div>
+
+    <div class="package-tier-card pr-tier-card">
+      <div class="tier-layout pr-tier-layout">
+        <div class="pr-tier-lead">
+          <div class="pr-tier-meta">
+            <span class="pr-tier-num">01</span>
+            <span class="pr-tier-eyebrow">Tier 01 | Routine Foundation</span>
+          </div>
+          <h2 class="heading-md package-tier-title pr-tier-title" id="tier-essential-title">Essential Cleaning Package</h2>
+          <p class="pr-tier-desc">A configurable option designed for smaller offices and straightforward commercial workspaces requiring dependable routine cleaning without unnecessary complexity.</p>
+          <div class="pr-quote-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Actual inclusions and schedule depend on site assessment and agreed scope.</span></div>
+          <div class="pr-tier-cta-row">
+            <a href="contact.html#quote" class="btn btn--primary pr-btn-tier">Request a Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            <a href="#compare" class="pr-tier-compare-link">Compare in overview &darr;</a>
+          </div>
         </div>
 
-        <div class="tier-inclusions">
-          <div class="tier-inclusion-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-emerald)" stroke-width="2" style="flex-shrink:0;margin-top:2px"><polyline points="20 6 9 17 4 12"/></svg><span>Customized cleaning schedules per zone</span></div>
-          <div class="tier-inclusion-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-emerald)" stroke-width="2" style="flex-shrink:0;margin-top:2px"><polyline points="20 6 9 17 4 12"/></svg><span>Facility-specific cleaning plans</span></div>
-          <div class="tier-inclusion-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-emerald)" stroke-width="2" style="flex-shrink:0;margin-top:2px"><polyline points="20 6 9 17 4 12"/></svg><span>Scheduled deep cleaning options</span></div>
-          <div class="tier-inclusion-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-emerald)" stroke-width="2" style="flex-shrink:0;margin-top:2px"><polyline points="20 6 9 17 4 12"/></svg><span>Industrial or warehouse assessment</span></div>
-          <div class="tier-inclusion-box" style="grid-column:1 / -1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-emerald)" stroke-width="2" style="flex-shrink:0;margin-top:2px"><polyline points="20 6 9 17 4 12"/></svg><span>Ongoing facility maintenance coordination &amp; quality reviews</span></div>
+        <div class="pr-tier-scope">
+          <div class="pr-scope-head">
+            <span class="pr-scope-head__label">Included Scope Checklist</span>
+            <span class="pr-scope-head__count">4 Protocols</span>
+          </div>
+          <div class="tier-inclusions pr-tier-inclusions">
+          <div class="tier-inclusion-box pr-inclusion-tile">
+            <span class="pr-inclusion-tile__seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span class="pr-inclusion-tile__text">General cleaning across main work zones</span>
+          </div>
+          <div class="tier-inclusion-box pr-inclusion-tile">
+            <span class="pr-inclusion-tile__seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span class="pr-inclusion-tile__text">Basic workspace surface & desk wiping</span>
+          </div>
+          <div class="tier-inclusion-box pr-inclusion-tile">
+            <span class="pr-inclusion-tile__seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span class="pr-inclusion-tile__text">Common area & entryway upkeep</span>
+          </div>
+          <div class="tier-inclusion-box pr-inclusion-tile">
+            <span class="pr-inclusion-tile__seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span class="pr-inclusion-tile__text">Scheduled service visits (weekly / custom)</span>
+          </div>
+          </div>
         </div>
       </div>
     </div>
@@ -345,63 +1420,157 @@
 </section>
 
 <!-- ══════════════════════════════════════
-     SECTION 5: PACKAGE COMPARISON
+     TIER 02: PROFESSIONAL CLEANING PACKAGE
 ══════════════════════════════════════ -->
-<section class="section bg-secondary" id="compare" aria-label="Package Comparison">
+<section class="pr-band pr-band--sage" id="professional" aria-labelledby="tier-professional-title">
   <div class="container">
-    <div style="text-align:center;max-width:640px;margin-inline:auto;margin-bottom:clamp(36px,5vw,56px)">
-      <span class="section-label section-label--center reveal">Side-by-Side Overview</span>
-      <h2 class="heading-lg reveal reveal--delay-1">Package Comparison</h2>
-      <p class="reveal reveal--delay-2">Compare how each configurable framework scales across facility size, frequency, and scope. Quotations are prepared individually after review.</p>
+    <div class="pr-tier-indexbar">
+      <span class="pr-tier-indexbar__label">Program Tier 02 // Commercial Standard</span>
+      <span class="pr-tier-indexbar__rule" aria-hidden="true"></span>
+      <span class="pr-tier-indexbar__tag">Site-Assessed Quotation</span>
     </div>
 
-    <div class="compare-table-wrap reveal">
-      <table class="compare-table">
+    <div class="package-tier-card package-tier-card--featured pr-tier-card pr-tier-card--featured">
+      <div class="tier-layout pr-tier-layout">
+        <div class="pr-tier-lead">
+          <div class="pr-tier-meta">
+            <span class="pr-tier-num">02</span>
+            <span class="pr-tier-eyebrow">Tier 02 | Commercial Standard</span>
+          </div>
+          <h2 class="heading-md package-tier-title pr-tier-title" id="tier-professional-title">Professional Cleaning Package</h2>
+          <p class="pr-tier-desc">A configurable package built for active corporate offices, retail spaces, and customer-facing properties needing consistent workplace care, washroom maintenance, and flexible scheduling.</p>
+          <div class="pr-quote-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Actual inclusions and service cadence depend on site assessment and agreed scope.</span></div>
+          <div class="pr-tier-cta-row">
+            <a href="contact.html#quote" class="pr-btn-lime btn--lg">Request a Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            <a href="#compare" class="pr-tier-compare-link">Compare in overview &darr;</a>
+          </div>
+        </div>
+
+        <div class="pr-tier-scope">
+          <div class="pr-scope-head">
+            <span class="pr-scope-head__label">Included Scope Checklist</span>
+            <span class="pr-scope-head__count">5 Protocols</span>
+          </div>
+          <div class="tier-inclusions pr-tier-inclusions">
+          <div class="tier-inclusion-box pr-inclusion-tile">
+            <span class="pr-inclusion-tile__seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span class="pr-inclusion-tile__text">Routine office & workstation cleaning</span>
+          </div>
+          <div class="tier-inclusion-box pr-inclusion-tile">
+            <span class="pr-inclusion-tile__seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span class="pr-inclusion-tile__text">Floor & surface care across zones</span>
+          </div>
+          <div class="tier-inclusion-box pr-inclusion-tile">
+            <span class="pr-inclusion-tile__seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span class="pr-inclusion-tile__text">Washroom cleaning & hygiene upkeep</span>
+          </div>
+          <div class="tier-inclusion-box pr-inclusion-tile">
+            <span class="pr-inclusion-tile__seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span class="pr-inclusion-tile__text">Common area & reception maintenance</span>
+          </div>
+          <div class="tier-inclusion-box pr-inclusion-tile pr-inclusion-tile--wide">
+            <span class="pr-inclusion-tile__seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span class="pr-inclusion-tile__text">Customized scheduling (daily, multi-day weekly, or tailored shifts)</span>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     TIER 03: COMPREHENSIVE FACILITY PACKAGE
+══════════════════════════════════════ -->
+<section class="pr-band pr-band--white" id="comprehensive" aria-labelledby="tier-comprehensive-title">
+  <div class="container">
+    <div class="pr-tier-indexbar">
+      <span class="pr-tier-indexbar__label">Program Tier 03 // Full Facility Program</span>
+      <span class="pr-tier-indexbar__rule" aria-hidden="true"></span>
+      <span class="pr-tier-indexbar__tag">Site-Assessed Quotation</span>
+    </div>
+
+    <div class="package-tier-card pr-tier-card">
+      <div class="tier-layout pr-tier-layout">
+        <div class="pr-tier-lead">
+          <div class="pr-tier-meta">
+            <span class="pr-tier-num">03</span>
+            <span class="pr-tier-eyebrow">Tier 03 | Full Facility Program</span>
+          </div>
+          <h2 class="heading-md package-tier-title pr-tier-title" id="tier-comprehensive-title">Comprehensive Facility Package</h2>
+          <p class="pr-tier-desc">Designed for larger buildings, multi-zone sites, and industrial or warehouse facilities requiring coordinated cleaning schedules, periodic deep cleaning, and ongoing maintenance oversight.</p>
+          <div class="pr-quote-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span><strong>Important:</strong> Actual inclusions depend on site assessment, safety requirements, and agreed scope.</span></div>
+          <div class="pr-tier-cta-row">
+            <a href="contact.html#visit" class="btn btn--primary pr-btn-tier">Arrange Site Assessment & Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            <a href="#compare" class="pr-tier-compare-link">Compare in overview &darr;</a>
+          </div>
+        </div>
+
+        <div class="pr-tier-scope">
+          <div class="pr-scope-head">
+            <span class="pr-scope-head__label">Included Scope Checklist</span>
+            <span class="pr-scope-head__count">5 Protocols</span>
+          </div>
+          <div class="tier-inclusions pr-tier-inclusions">
+          <div class="tier-inclusion-box pr-inclusion-tile">
+            <span class="pr-inclusion-tile__seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span class="pr-inclusion-tile__text">Customized cleaning schedules per zone</span>
+          </div>
+          <div class="tier-inclusion-box pr-inclusion-tile">
+            <span class="pr-inclusion-tile__seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span class="pr-inclusion-tile__text">Facility-specific cleaning plans</span>
+          </div>
+          <div class="tier-inclusion-box pr-inclusion-tile">
+            <span class="pr-inclusion-tile__seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span class="pr-inclusion-tile__text">Scheduled deep cleaning options</span>
+          </div>
+          <div class="tier-inclusion-box pr-inclusion-tile">
+            <span class="pr-inclusion-tile__seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span class="pr-inclusion-tile__text">Industrial or warehouse assessment</span>
+          </div>
+          <div class="tier-inclusion-box pr-inclusion-tile pr-inclusion-tile--wide">
+            <span class="pr-inclusion-tile__seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span class="pr-inclusion-tile__text">Ongoing facility maintenance coordination & quality reviews</span>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 5: PACKAGE COMPARISON MATRIX
+══════════════════════════════════════ -->
+<section class="pr-band pr-band--sage" id="compare" aria-label="Package Comparison Matrix">
+  <div class="container">
+    <div class="pr-compare-head">
+      <div class="section-eyebrow" style="margin-bottom:var(--space-3)">Side-by-Side Overview</div>
+      <h2 class="heading-lg">Package Comparison</h2>
+      <p>Compare how each configurable framework scales across facility size, frequency, and scope. Quotations are prepared individually after review.</p>
+    </div>
+
+    <div style="text-align:center">
+      <span class="pr-compare-hint" aria-hidden="true">&larr; Swipe matrix to compare all 3 tiers &rarr;</span>
+    </div>
+
+    <div class="compare-table-wrap pr-compare-wrap">
+      <table class="compare-table pr-compare-table">
         <thead>
           <tr>
-            <th>Attribute</th>
-            <th>Essential Cleaning</th>
-            <th class="featured-col">Professional Cleaning</th>
-            <th>Comprehensive Facility</th>
+            <th scope="col">Attribute</th>
+            <th scope="col"><span class="pr-th-kicker">Tier 01</span><span class="pr-th-name">Essential Cleaning</span></th>
+            <th scope="col" class="featured-col"><span class="pr-th-kicker">Tier 02 &middot; Standard</span><span class="pr-th-name">Professional Cleaning</span></th>
+            <th scope="col"><span class="pr-th-kicker">Tier 03</span><span class="pr-th-name">Comprehensive Facility</span></th>
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td style="font-weight:700">Package Type</td>
-            <td>Routine Foundation</td>
-            <td>Commercial Standard</td>
-            <td>Multi-Zone Program</td>
-          </tr>
-          <tr>
-            <td style="font-weight:700">Suitable Facility</td>
-            <td>Small offices &amp; studios</td>
-            <td>Corporate offices &amp; commercial spaces</td>
-            <td>Large properties &amp; industrial sites</td>
-          </tr>
-          <tr>
-            <td style="font-weight:700">Cleaning Frequency</td>
-            <td>Weekly / Scheduled visits</td>
-            <td>Daily / Multi-day weekly</td>
-            <td>Fully customized multi-shift</td>
-          </tr>
-          <tr>
-            <td style="font-weight:700">Typical Service Scope</td>
-            <td>General workspace &amp; common areas</td>
-            <td>Offices, floors, washrooms &amp; lobbies</td>
-            <td>Full facility, deep cleaning &amp; assessment</td>
-          </tr>
-          <tr>
-            <td style="font-weight:700">Customization Options</td>
-            <td>Frequency &amp; area adjustments</td>
-            <td>Tailored schedules &amp; checklists</td>
-            <td>Site-wide bespoke coordination</td>
-          </tr>
-          <tr>
-            <td style="font-weight:700">Enquiry</td>
-            <td><a href="contact.html#quote" class="btn btn--sm btn--secondary">Request a Quote</a></td>
-            <td><a href="contact.html#quote" class="btn btn--sm btn--primary">Request a Quote</a></td>
-            <td><a href="contact.html#quote" class="btn btn--sm btn--secondary">Request a Quote</a></td>
-          </tr>
+          <tr><td><span class="pr-row-feature">Package Type</span></td><td><span class="pr-cell-pill">Routine Foundation</span></td><td class="pr-featured-cell"><span class="pr-cell-pill">Commercial Standard</span></td><td><span class="pr-cell-pill">Multi-Zone Program</span></td></tr>
+          <tr><td><span class="pr-row-feature">Suitable Facility</span></td><td><span class="pr-cell-pill">Small offices & studios</span></td><td class="pr-featured-cell"><span class="pr-cell-pill">Corporate offices & commercial spaces</span></td><td><span class="pr-cell-pill">Large properties & industrial sites</span></td></tr>
+          <tr><td><span class="pr-row-feature">Cleaning Frequency</span></td><td><span class="pr-cell-pill">Weekly / Scheduled visits</span></td><td class="pr-featured-cell"><span class="pr-cell-pill">Daily / Multi-day weekly</span></td><td><span class="pr-cell-pill">Fully customized multi-shift</span></td></tr>
+          <tr><td><span class="pr-row-feature">Typical Service Scope</span></td><td><span class="pr-cell-pill">General workspace & common areas</span></td><td class="pr-featured-cell"><span class="pr-cell-pill">Offices, floors, washrooms & lobbies</span></td><td><span class="pr-cell-pill">Full facility, deep cleaning & assessment</span></td></tr>
+          <tr><td><span class="pr-row-feature">Customization Options</span></td><td><span class="pr-cell-pill">Frequency & area adjustments</span></td><td class="pr-featured-cell"><span class="pr-cell-pill">Tailored schedules & checklists</span></td><td><span class="pr-cell-pill">Site-wide bespoke coordination</span></td></tr>
+          <tr><td><span class="pr-row-feature">Enquiry</span></td><td><a href="contact.html#quote" class="pr-table-btn">Request a Quote</a></td><td class="pr-featured-cell"><a href="contact.html#quote" class="pr-table-btn pr-table-btn--featured">Request a Quote</a></td><td><a href="contact.html#quote" class="pr-table-btn">Request a Quote</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -411,15 +1580,23 @@
 <!-- ══════════════════════════════════════
      SECTION 6: CUSTOM CLEANING PLAN CTA
 ══════════════════════════════════════ -->
-<section class="section cta-section" aria-label="Custom Cleaning Plan CTA">
+<section class="cta-section cta-section--pricing" aria-label="Custom Cleaning Plan CTA">
   <div class="container">
-    <div class="cta-inner">
-      <span class="section-label section-label--center section-label--light" style="margin-bottom:var(--space-5)">Tailored Proposals</span>
-      <h2 class="cta-title reveal">Need Something More Specific?</h2>
-      <p class="cta-desc reveal reveal--delay-1">Request a customized cleaning proposal and on-site assessment built around your building layout, frequency, and maintenance goals.</p>
-      <div class="cta-buttons reveal reveal--delay-2">
-        <a href="contact.html#quote" class="btn btn--primary btn--lg">Request a Custom Quote</a>
-        <a href="contact.html#visit" class="btn btn--ghost btn--lg">Schedule a Site Visit</a>
+    <div class="pr-cta-box">
+      <div class="pr-cta-ring" aria-hidden="true"></div>
+      <div class="pr-cta-copy">
+        <div class="section-eyebrow" style="color:#a7f3d0;margin-bottom:var(--space-3)">Tailored Proposals</div>
+        <h2 class="pr-cta-title">Need Something More Specific?</h2>
+        <p class="pr-cta-desc">Request a customized cleaning proposal and on-site assessment built around your building layout, frequency, and maintenance goals.</p>
+        <ul class="pr-cta-points">
+          <li>Site-Assessed Scope</li>
+          <li>Transparent Proposal</li>
+          <li>Flexible Service Frequency</li>
+        </ul>
+      </div>
+      <div class="pr-cta-actions">
+        <a href="contact.html#quote" class="pr-cta-btn-lime">Request a Custom Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <a href="contact.html#visit" class="pr-cta-btn-ghost">Schedule a Site Visit</a>
       </div>
     </div>
   </div>
